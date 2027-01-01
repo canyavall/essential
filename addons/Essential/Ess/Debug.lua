@@ -97,6 +97,38 @@ if type(RegisterGameMenuEscHandler) == "function" and hooksecurefunc then
   end)
 end
 
+-- The game's globals that Essential wrote (issecurevariable), leaving out our own names: a Blizzard window loaded from our code
+-- leaves its globals marked as ours (2027-01-01, Esc still blocked, no late Esc registration seen). Saved in ess.debug.taint,
+-- 10 s after the login and whenever an action is forbidden.
+local OWN = { "^OneForAll", "^Essential", "^Ess", "^FLT", "^BINDING_", "^SLASH_", "^OFA", "^Forever", "^StaticPopupDialogs$" }
+function D.TaintScan(why)
+  if not issecurevariable then return end
+  local out = {}
+  for k in pairs(_G) do
+    if type(k) == "string" then
+      local ok, secure, by = pcall(issecurevariable, k)
+      if ok and not secure and by == "Essential" then
+        local own = false
+        for _, p in ipairs(OWN) do own = own or k:find(p) ~= nil end
+        if not own then out[#out + 1] = k end
+      end
+    end
+  end
+  table.sort(out)
+  while #out > 400 do table.remove(out) end
+  FLT.Ess.Sub("debug", {}).taint = { at = date and date("%Y-%m-%d %H:%M:%S") or "", why = why, n = #out, names = out }
+  return out
+end
+do
+  local ev = CreateFrame("Frame")
+  ev:RegisterEvent("PLAYER_LOGIN"); ev:RegisterEvent("ADDON_ACTION_FORBIDDEN")
+  ev:SetScript("OnEvent", function(_, e)
+    if e == "PLAYER_LOGIN" then
+      if C_Timer and C_Timer.After then C_Timer.After(10, function() pcall(D.TaintScan, "login") end) end
+    else pcall(D.TaintScan, "forbidden") end
+  end)
+end
+
 -- Performance log (2026-12-21, user: "set logs to investigate if there are performance issues or bottlenecks"). /ess perf on:
 -- every FLT.SafeCall (the event handlers, timers and ticks of the core and the modules, ~140 places) is timed per tag; a call over
 -- Perf.SLOW ms goes into a list with the time and whether you were in combat. On stays on over /reload, so the login is measured
