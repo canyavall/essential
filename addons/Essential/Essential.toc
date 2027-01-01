@@ -8,8 +8,7 @@
 # X-Curse-Project-ID: fill in the number after creating the CurseForge project
 ## X-Curse-Project-ID: 0
 ## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
-# Blizzard_PlayerChoice: loaded by the game before us, so its Esc handler is not added while Essential taints (Esc blocked SpellStopCasting, 2027-01-01)
-## OptionalDeps: Baganator, Blizzard_PlayerChoice
+## OptionalDeps: Baganator
 ## SavedVariables: OneForAllDB, ForeverCompanionDB, ForeverLibraryTrackerDB, EssAuctionDB, EssSparklesDB, EssGatherDB, EssMobsDB, EssPvPDB
 ## SavedVariablesPerCharacter: OneForAllCharDB, ForeverCompanionCharDB
 
