@@ -20,7 +20,7 @@ local PANEL_W, BTN, GAP, TOP, WEAPONS_H = 350, 38, 46, 12, 52
 local PANEL_MIN = TOP + 7 * GAP + BTN + WEAPONS_H + TOP -- (436: the columns at the planner's spacing, the weapons below them)
 local STATS_W, LV_H = 330, 46 -- the right column: at least the planner's numbers' width; the item level box's height
 local EDGE, FILL = { 0.28, 0.25, 0.20, 0.90 }, { 0.05, 0.05, 0.06, 0.95 }
-local FOOT = "From items, enchants and set bonuses: without talents, buffs and base stats."
+local FOOT = "From items, enchants, set bonuses and talents: without buffs and base stats."
 
 function I.NewDoll(parent)
   local v = CreateFrame("Frame", nil, parent); v:SetAllPoints()
@@ -126,7 +126,15 @@ function I.NewDoll(parent)
     end
     return out
   end
-  local function totals(items, class, lv) return (GS.Totals(items, nil, class, lv, enchants(items))) end
+  -- the gear's numbers and what the talents of the build add (2027-01-01, user: "stats in guild dont count talents"): -> out, from
+  local function totals(items, class, lv, code)
+    return GS.AddTalents((GS.Totals(items, nil, class, lv, enchants(items))), class, lv, GS.TalentRanks(code))
+  end
+  local function myCode(classID)
+    if not (FLT.TalentBuildOf and C_ClassTalents and C_ClassTalents.GetActiveConfigID) then return nil end
+    local ok, b = pcall(function() return FLT.TalentBuildOf(C_ClassTalents.GetActiveConfigID(), classID) end)
+    return ok and b and b.code or nil
+  end
   function box.Tip(c)
     GameTooltip:SetOwner(c, "ANCHOR_RIGHT"); GameTooltip:AddLine(GS.Label(c.key), 1, 0.82, 0.2)
     local them, you = GS.Value(box.them or {}, {}, c.key), box.you and GS.Value(box.you, {}, c.key)
@@ -135,6 +143,12 @@ function I.NewDoll(parent)
       GameTooltip:AddDoubleLine(L["You"], GS.Text(c.key, you), 0.9, 0.9, 0.9, 1, 1, 1)
       local diff, up = GS.DiffText(c.key, you, them or 0)
       if diff then GameTooltip:AddDoubleLine(L["Difference"], diff, 0.9, 0.9, 0.9, up and 0.25 or 1, up and 1 or 0.35, up and 0.25 or 0.35) end
+    end
+    local got = box.themTal and box.themTal[c.key == "sp" and "sp_arcane" or c.key]
+    if got then
+      for _, e in ipairs(got) do
+        GameTooltip:AddDoubleLine(string.format(L["Talent: %s"], L[e[1]]), (e[2] > 0 and "+" or "-") .. GS.Text(c.key, math.abs(e[2])), 0.6, 0.8, 1, 0.6, 0.8, 1)
+      end
     end
     GS.AddEffect(c.key, them, box.class)
     GameTooltip:Show()
@@ -196,9 +210,13 @@ function I.NewDoll(parent)
     lvNum:SetText(avg and string.format("%.1f", avg) or "-")
     lacking:SetText(missing > 0 and ("|cffff734d" .. string.format(L["%d slots without an enchant"], missing) .. "|r") or "")
     -- his numbers from the gear; yours (your gear, your class) beside them as the difference
-    local them = totals(items, rec.class, rec.lv)
-    local you = not rec.mine and totals(I.MyItems(), select(2, UnitClass("player")), UnitLevel("player")) or nil
-    box.them, box.you, box.who, box.class = them, you, rec.name, rec.class
+    local them, themTal = totals(items, rec.class, rec.lv, rec.talents and rec.talents.code)
+    local you
+    if not rec.mine then
+      local _, cls, classID = UnitClass("player")
+      you = totals(I.MyItems(), cls, UnitLevel("player"), myCode(classID))
+    end
+    box.them, box.you, box.who, box.class, box.themTal = them, you, rec.name, rec.class, themTal
     local d
     if you then d = {}; for k, n in pairs(them) do d[k] = n - (you[k] or 0) end end
     box:Set({ v = you or them }, false, GS.Role(rec.class, nil, them), nil, d, L["Stats"])

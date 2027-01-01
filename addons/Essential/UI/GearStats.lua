@@ -99,6 +99,89 @@ function GS.Totals(items, rates, class, level, extra)
   out.mdps = c.mdps + out.ap / 14; out.rdps = c.rdps + out.rap / 14
   return out, open
 end
+-- TALENTS THAT CHANGE THE NUMBERS (2027-01-01, user: "stats in guild dont count talents, it should count them ... as hit or crit").
+-- Per rank. Flat keys add to that number (mhit +1 = +1 % melee hit); str/agi/sta/int/spi/armor/health/mana = + % of it (of the gear
+-- part: another player's base stats are not known); def = defense skill (with its dodge / parry / block); sp_spi = % of spirit as
+-- spell power and healing; ap_int = % of intellect as attack power. The names are WoW Forever's (Data: TalentData.lua); the
+-- numbers are those of the Classic / TBC talents of the same name (TBC where it has one) - Forever may have changed some.
+-- Left out: talents for one spell or school only, damage / threat / cost talents, pet talents, procs.
+GS.TALENT_STATS = {
+  WARRIOR = { ["Cruelty"] = { mcrit = 1, rcrit = 1 }, ["Furious Precision"] = { mhit = 1, rhit = 1 }, ["Deflection"] = { parry = 1 },
+    ["Anticipation"] = { def = 4 }, ["Shield Specialization"] = { block = 1 } },
+  PALADIN = { ["Divine Strength"] = { str = 2 }, ["Divine Intellect"] = { int = 2 }, ["Precision"] = { mhit = 1, rhit = 1 },
+    ["Toughness"] = { armor = 2 }, ["Anticipation"] = { def = 4 }, ["Deflection"] = { parry = 1 }, ["Sacred Duty"] = { sta = 3 },
+    ["Conviction"] = { mcrit = 1, rcrit = 1, scrit = 1 }, ["Holy Power"] = { scrit = 1 } },
+  HUNTER = { ["Lethal Attacks"] = { rcrit = 1 }, ["Surefooted"] = { mhit = 1, rhit = 1 }, ["Lightning Reflexes"] = { agi = 3 },
+    ["Deflection"] = { parry = 1 }, ["Survivalist"] = { health = 2 } },
+  ROGUE = { ["Malice"] = { mcrit = 1, rcrit = 1 }, ["Precision"] = { mhit = 1, rhit = 1 }, ["Lightning Reflexes"] = { dodge = 1 },
+    ["Deflection"] = { parry = 1 } },
+  PRIEST = { ["Mental Strength"] = { int = 2 }, ["Holy Specialization"] = { scrit = 1 }, ["Spiritual Guidance"] = { sp_spi = 5 },
+    ["Shadow Focus"] = { shit = 2 } },
+  SHAMAN = { ["Thundering Strikes"] = { mcrit = 1, rcrit = 1 }, ["Ancestral Knowledge"] = { mana = 1 }, ["Toughness"] = { armor = 2 },
+    ["Anticipation"] = { dodge = 1 }, ["Tidal Mastery"] = { scrit = 1 }, ["Mental Dexterity"] = { ap_int = 33 } },
+  MAGE = { ["Precision"] = { shit = 1 }, ["Arcane Mind"] = { int = 3 }, ["Arcane Instability"] = { scrit = 1 }, ["Critical Mass"] = { scrit = 2 } },
+  WARLOCK = { ["Suppression"] = { shit = 2 }, ["Demonic Embrace"] = { sta = 3 } },
+  DRUID = { ["Sharpened Claws"] = { mcrit = 2 }, ["Thick Hide"] = { armor = 3.33 }, ["Heart of the Wild"] = { int = 4 },
+    ["Living Spirit"] = { spi = 5 }, ["Nature's Majesty"] = { scrit = 2 } },
+}
+local PCT_STAT = { str = "stat1", agi = "stat2", sta = "stat3", int = "stat4", spi = "stat5" }
+-- a build (talent code, as the Talents page reads it) -> { [talent name, lower case] = rank } or nil
+function GS.TalentRanks(code)
+  local TC = FLT.TalentCode
+  if not (TC and type(code) == "string" and code ~= "") then return nil end
+  local ok, classID, trees = pcall(TC.Parse, code)
+  if not (ok and classID and type(trees) == "table") then return nil end
+  return TC.Ranks(classID, trees)
+end
+-- out (GS.Totals) + the talents of ranks -> out, { [CharStats key] = { { name, amount }, ... } } (what each talent added)
+function GS.AddTalents(out, class, level, ranks)
+  local from = {}
+  local list = ranks and GS.TALENT_STATS[class]
+  if not list then return out, from end
+  local g = guess(class, level)
+  local function add(key, v, name)
+    if not out[key] or v == 0 then return end
+    out[key] = out[key] + v
+    local t = from[key] or {}; from[key] = t; t[#t + 1] = { name, v }
+  end
+  local picked = {}
+  for name, eff in pairs(list) do
+    local r = ranks[string.lower(name)]
+    if r and r > 0 then picked[#picked + 1] = { name, eff, r } end
+  end
+  table.sort(picked, function(a, b) return a[1] < b[1] end)
+  for pass = 1, 2 do -- (the % of a stat first, then what is made from stats)
+    for _, p in ipairs(picked) do
+      local name, r = p[1], p[3]
+      for k, v in pairs(p[2]) do
+        local n, stat = v * r, PCT_STAT[k]
+        if pass == 1 and stat then
+          local x = (out[stat] or 0) * n / 100
+          add(stat, x, name)
+          if k == "str" then add("ap", x * g.apStr, name); add("blockv", x / 20, name)
+          elseif k == "agi" then
+            add("ap", x * g.apAgi, name); add("rap", x * g.rapAgi, name); add("mcrit", x * g.critAgi, name); add("rcrit", x * g.critAgi, name)
+            add("dodge", x * g.dodgeAgi, name); add("armor", x * 2, name)
+          elseif k == "sta" then add("health", x * g.hp, name)
+          elseif k == "int" then add("mana", x * 15, name); add("scrit", x * g.critInt, name) end
+        elseif pass == 1 and (k == "armor" or k == "health" or k == "mana") then add(k, (out[k] or 0) * n / 100, name)
+        elseif pass == 2 and k == "sp_spi" then
+          local x = (out.stat5 or 0) * n / 100
+          add("heal", x, name); for sc in pairs(SCHOOL) do add("sp_" .. sc, x, name) end
+        elseif pass == 2 and k == "ap_int" then add("ap", (out.stat4 or 0) * n / 100, name)
+        elseif pass == 2 and k == "def" then add("defense", n, name); add("dodge", n * 0.04, name); add("parry", n * 0.04, name); add("block", n * 0.04, name)
+        elseif pass == 2 and not stat and k ~= "armor" and k ~= "health" and k ~= "mana" then add(k, n, name) end
+      end
+    end
+  end
+  -- the weapons' DPS follows the attack power the talents added
+  local dap, drap = 0, 0
+  for _, e in ipairs(from.ap or {}) do dap = dap + e[2] end
+  for _, e in ipairs(from.rap or {}) do drap = drap + e[2] end
+  if out.mdps and dap ~= 0 then out.mdps = out.mdps + dap / 14 end
+  if out.rdps and drap ~= 0 then out.rdps = out.rdps + drap / 14 end
+  return out, from
+end
 -- what changes from the items `from` to the items `to`: { [CharStats key] = difference }; 2nd value: not all loaded yet
 function GS.Delta(from, to, rates, class, level, extra)
   local a, openA = GS.Totals(from, rates, class, level)

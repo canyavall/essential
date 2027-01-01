@@ -268,6 +268,41 @@ class InspectTest(unittest.TestCase):
         self.assertEqual(r, ("late", None))
 
 
+class TalentStatsPreview(unittest.TestCase):
+    """2027-01-01, user: "stats in guild dont count talents, it should count them ... as hit or crit"."""
+    def game(self, sv=""):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "preview"))
+        import preview as P
+        return P.Game([], None, 'OneForAllDB = { window = { look = "ember" } }\n' + sv, (1920, 1080))
+
+    def test_talents_add_to_the_numbers(self):
+        r = self.game().lua.execute("""
+          local GS, TC = Essential.GearStats, Essential.TalentCode
+          local function base() return { mhit = 2, rhit = 2, mcrit = 5, rcrit = 5, shit = 1, scrit = 3, stat4 = 100, mana = 1500, ap = 200, mdps = 50, rdps = 0 } end
+          local war = TC.Encode(1, { cruelty = 5, ["furious precision"] = 3 })
+          local w, wf = GS.AddTalents(base(), "WARRIOR", 60, GS.TalentRanks(war))
+          local m = GS.AddTalents(base(), "MAGE", 60, GS.TalentRanks(TC.Encode(8, { precision = 3, ["arcane mind"] = 5 })))
+          local n = GS.AddTalents(base(), "WARRIOR", 60, GS.TalentRanks(nil))
+          return w.mhit, w.mcrit, wf.mhit[1][1], m.shit, m.stat4, m.mana, n.mhit, n.mcrit""")
+        self.assertEqual(tuple(r), (5, 10, "Furious Precision", 4, 115, 1725, 2, 5))
+
+    def test_guild_sheet_counts_them_and_names_them_in_the_tooltip(self):
+        sv = InspectFitsPreview.SV.replace('class = "WARRIOR", classID = 1,', 'class = "WARRIOR", classID = 1, talents = { pts = { 0, 8, 0 }, list = {}, code = "%s" },')
+        g = self.game()
+        code = g.lua.execute('return Essential.TalentCode.Encode(1, { cruelty = 5, ["furious precision"] = 3 })')
+        g = self.game(sv % code)
+        r = g.lua.execute("""Essential:OpenPanel("essinspect")
+          local box = Essential.Ess.Inspect._view._pages()._stats
+          local lines = {}
+          local add = GameTooltip.AddDoubleLine
+          GameTooltip.AddDoubleLine = function(self, a, b, ...) lines[#lines + 1] = tostring(a) .. " " .. tostring(b); return add(self, a, b, ...) end
+          box.Tip({ key = "mhit" })
+          GameTooltip.AddDoubleLine = add
+          return box.them and box.them.mhit, table.concat(lines, "|")""")
+        self.assertGreaterEqual(r[0], 3)
+        self.assertIn("Talent: Furious Precision +3", r[1])
+
+
 class InspectFitsPreview(unittest.TestCase):
     """2026-12-31 (coordinator): the armory view fits the page without scrolling, at 1920x1080 and 1365x768, in every look."""
     SV = """EssInspectDB = { players = { ["Grom-Larriane"] = { name = "Grom", realm = "Larriane", key = "Grom-Larriane", lv = 60,
