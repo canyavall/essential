@@ -211,7 +211,7 @@ local function onClick(pin)
     -- opening it again hit "blocked from an action only available to the Blizzard UI" in the pad controls
     -- 6.2.12-beta22: only when the controller cursor clicked (FLT.PadCursor) - a mouse click with a pad plugged in works again
     if FLT.PadCursor and FLT.PadCursor() then
-      if FLT.Msg then FLT.Msg(L["With the controller the map is not switched from Essential (it would block the controller) - pick the zone on the map yourself."]) end
+      if FLT.Msg then FLT.Msg(L["With the controller the map is not switched from Essentials Forever (it would block the controller) - pick the zone on the map yourself."]) end
       return
     end
     if InCombatLockdown and InCombatLockdown() then if FLT.Msg then FLT.Msg(L["Not available in combat"]) end return end -- (see below)
@@ -227,7 +227,7 @@ local function onClick(pin)
     end
     if #options == 0 then return end
     if FLT.PadCursor and FLT.PadCursor() then -- (as for the zone transitions above)
-      if FLT.Msg then FLT.Msg(L["With the controller the map is not switched from Essential (it would block the controller) - pick the zone on the map yourself."]) end
+      if FLT.Msg then FLT.Msg(L["With the controller the map is not switched from Essentials Forever (it would block the controller) - pick the zone on the map yourself."]) end
       return
     end
     -- not in combat (beta26, user 05.12.2026, BugGrabber "tried to call the protected function Button:SetPassThroughButtons()"): the
@@ -260,7 +260,7 @@ local function onEnter(pin)
       GameTooltip:AddLine((FLT.DungeonName and FLT.DungeonName(d.name) or d.name) .. lvl, 1, 0.82, 0.2)
     end
     GameTooltip:AddLine(e.kind == "raid" and L["Raid entrance"] or L["Dungeon entrance"], 0.8, 0.8, 0.8)
-    GameTooltip:AddLine(#e.list > 1 and L["Click: choose one to open in Essential"] or L["Click: open in Essential"], 0.4, 0.8, 1)
+    GameTooltip:AddLine(#e.list > 1 and L["Click: choose one to open in Essentials Forever"] or L["Click: open in Essentials Forever"], 0.4, 0.8, 1)
     -- guild members with OneForAll inside (MapGuild.lua, user 09.11.)
     local GM = FLT.MapGuild
     local inside = GM and GM.Inside and GM.Inside(e.list)

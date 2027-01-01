@@ -757,12 +757,12 @@ function UI.CreateRecipeBrowser(parent)
     end
     if more > 0 then opts[#opts + 1] = { key = 0, label = string.format(L["+%d the game does not name"], more), header = true } end
     UI.OpenDropDown(self, opts, nil, function(i)
-      if not FLT.OpenGuildCrafter(list[i]) and print then print("|cffffd926Essential:|r " .. string.format(L["The recipes of %s can not be opened right now."], list[i].name)) end
+      if not FLT.OpenGuildCrafter(list[i]) and print then print("|cffffd926" .. FLT.DISPLAY_NAME .. ":|r " .. string.format(L["The recipes of %s can not be opened right now."], list[i].name)) end
     end, 200)
   end)
   crafterBtn:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:AddLine(string.format(L["%s in your guild"], L[prof]), 1, 0.82, 0)
-    GameTooltip:AddLine(L["Click a name to open their recipes. Essential remembers them and marks them in this list. A check: already remembered."], 1, 1, 1, true)
+    GameTooltip:AddLine(L["Click a name to open their recipes. Essentials Forever remembers them and marks them in this list. A check: already remembered."], 1, 1, 1, true)
     local st = FLT.GuildScanState and FLT.GuildScanState(prof)
     if type(st) == "table" then GameTooltip:AddLine(string.format(L["Asking the game who knows which recipe: %d of %d"], st[1], st[2]), 0.4, 0.8, 1, true)
     elseif st == "off" then GameTooltip:AddLine(L["The game does not tell who knows a recipe: click the names one by one."], 0.92, 0.58, 0.28, true) end

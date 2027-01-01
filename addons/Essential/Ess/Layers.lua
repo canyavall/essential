@@ -162,7 +162,7 @@ function Y.Ask()
   ask, note = a, nil
   send("A", layer, tostring(map()), cont)
   later(Y.WAIT, function()
-    if ask == a and a.phase == "asking" then finish(L["No guild member with Essential on another layer can help right now."]) end
+    if ask == a and a.phase == "asking" then finish(L["No guild member with Essentials Forever on another layer can help right now."]) end
   end)
   changed()
   return true

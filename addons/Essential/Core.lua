@@ -532,7 +532,7 @@ SlashCmdList.ONEFORALL = function(cmd)
       parts[#parts + 1] = name .. " " .. table.concat(rs, "/")
     end
     table.sort(parts)
-    msg(#parts > 0 and string.format(L["Known pet abilities: %s"], table.concat(parts, ", ")) or L["Open Beast Training once so Essential knows your ranks"])
+    msg(#parts > 0 and string.format(L["Known pet abilities: %s"], table.concat(parts, ", ")) or L["Open Beast Training once so Essentials Forever knows your ranks"])
   elseif cmd == "news" then
     if FLT.ShowNews then FLT.ShowNews() end
   elseif cmd == "setup" then

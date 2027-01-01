@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Loot sparkles
+## Title: |cff66ccffEssentials Forever|r: Loot sparkles
 ## Notes: Sparkles on quest items, herbs, ore, lootable and skinnable corpses.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

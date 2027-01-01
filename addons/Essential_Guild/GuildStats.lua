@@ -167,7 +167,7 @@ function G.NewStats(parent)
 
     y = y - 10
     local raids = G.RaidCounts()
-    section(L["Raid attunements"], L["You and the members who use Essential (they share it). Boss kills are not shared."])
+    section(L["Raid attunements"], L["You and the members who use Essentials Forever (they share it). Boss kills are not shared."])
     for _, r in ipairs(raids) do
       local wr = nb + 1
       row(nil, L[r.name], r.attuned, r.known, string.format(L["%d of %d attuned"], r.attuned, r.known), 0.55, 0.40, 0.85)

@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Inspect
+## Title: |cff66ccffEssentials Forever|r: Inspect
 ## Notes: When you inspect a player: gear with enchants, stat totals next to yours and talents, kept for later.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

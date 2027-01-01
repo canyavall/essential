@@ -607,7 +607,7 @@ local function createGuide()
     local list = {}
     for _, sh in ipairs(gplan and gplan.ah or {}) do list[#list + 1] = sh end
     for _, sh in ipairs(gplan and gplan.other or {}) do local h = haveBuy(sh.id); if h < sh.n then list[#list + 1] = { id = sh.id, n = sh.n - h } end end
-    SU.SendShopping({ ah = list }, "Essential Skill-Up", SU.ReportShopping("Essential Skill-Up"))
+    SU.SendShopping({ ah = list }, "Essentials Forever Skill-Up", SU.ReportShopping("Essentials Forever Skill-Up"))
   end)
   guide:SetScript("OnShow", function(self)
     self:RegisterEvent("BAG_UPDATE_DELAYED")
@@ -1045,7 +1045,7 @@ function UI.CreateSkillUpPage(parent)
     if not plan then
       if why == "done" then empty:SetText(L["You are already at this skill. Set a higher target."])
       elseif why == "stuck" then empty:SetText(string.format(L["No plannable recipe beyond skill %d. Allow patterns from vendors or the auction house above."], reached or 0))
-      elseif not (p.skill and p.skill > 0) then empty:SetText(string.format(L["Open your %s window once so Essential knows your skill and recipes."], L[prof]))
+      elseif not (p.skill and p.skill > 0) then empty:SetText(string.format(L["Open your %s window once so Essentials Forever knows your skill and recipes."], L[prof]))
       else empty:SetText(L["No plan possible."]) end
     end
     if guide and guide:IsShown() and gprof == prof and plan then gplan = plan; refreshGuide() end

@@ -1,4 +1,4 @@
-# Essential
+# Essentials Forever
 
 ## 2026-12-31
 - Armory: rank your gear for Raids & dungeons, PvP or World farming. The PvP ranking follows each spec's PvP stat order from WoW Forever class guides.

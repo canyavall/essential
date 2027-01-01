@@ -218,14 +218,14 @@ function UI.CreateFavorCalc(parent, getFavor)
     paint()
   end)
   toAuc:SetScript("OnClick", function()
-    FLT.FavorCalc.ToShopping(f.plan, FLT.SkillUp.ReportShopping(nil, L["Auctionator shopping list \"Essential Favor\" created."],
+    FLT.FavorCalc.ToShopping(f.plan, FLT.SkillUp.ReportShopping(nil, L["Auctionator shopping list \"Essentials Forever Favor\" created."],
       L["Could not create the Auctionator list - are the item names loaded? Try again in a moment."]))
   end)
   toAuc:SetScript("OnEnter", function(self)
     local tsm = FLT.SkillUp and FLT.SkillUp.ShoppingTarget and FLT.SkillUp.ShoppingTarget() == "tsm"
     GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:AddLine(FLT.SkillUp.ShopLabel(), 1, 0.82, 0)
     GameTooltip:AddLine(tsm and L["Shows the shopping list as one search with the amounts, to copy into TSM's Browse tab."]
-      or FLT.SkillUp.OwnText(L["Puts the shopping list into Auctionator as the list \"Essential Favor\" (Shopping tab at the auction house)."]), 1, 1, 1, true)
+      or FLT.SkillUp.OwnText(L["Puts the shopping list into Auctionator as the list \"Essentials Forever Favor\" (Shopping tab at the auction house)."]), 1, 1, 1, true)
     GameTooltip:Show()
   end)
   toAuc:SetScript("OnLeave", function() GameTooltip:Hide() end)

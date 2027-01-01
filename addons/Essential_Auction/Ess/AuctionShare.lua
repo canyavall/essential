@@ -173,7 +173,7 @@ local function done(r)
   if not cur or r.t > cur then h[key] = { t = r.t, who = r.who } end
   r.finished = true
   if FLT.Msg and r.taken > 0 then
-    FLT.Msg(string.format(L["Essential: auction prices from %s (scan of %s): %d items updated."], r.who, date("%d.%m. %H:%M", r.t), r.taken))
+    FLT.Msg(string.format(L["Essentials Forever: auction prices from %s (scan of %s): %d items updated."], r.who, date("%d.%m. %H:%M", r.t), r.taken))
   end
 end
 local function stream_of(who, t)

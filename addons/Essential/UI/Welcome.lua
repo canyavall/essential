@@ -24,7 +24,7 @@ local PAGES = {
     { N"Move Blizzard windows", N"Drag windows like the character window anywhere.", "moveWindows", rec = true },
     { N"Resize Blizzard windows", N"Hold Ctrl and drag a window with the right mouse button to change its size.", "resizeWindows" }, -- user 01.11.
     { N"Chat font size", N"The same font size for every chat window.", kind = "font" },
-    { N"Logo color", N"The color of the Essential minimap button.", kind = "logo" },
+    { N"Logo color", N"The color of the Essentials Forever minimap button.", kind = "logo" },
     { N"Collect minimap buttons", N"Puts the minimap buttons of other addons into one bar.", "mmCollect", rec = true },
     { N"Short green stats", N"Long \"Equip:\" lines in tooltips as short stats, e.g. \"+1% Hit\".", "shortStats" }, -- user 01.11.
   } },
@@ -43,13 +43,13 @@ local PAGES = {
   } },
   { N"World Map", {
     { N"Map Landmarks", N"Dungeon entrances, flight masters, ships and more on the map.", "mapLandmarks", rec = true },
-    { N"Dungeon & raid entrances", N"Click to open the dungeon in Essential.", "lmDungeons", sub = true, rec = true },
+    { N"Dungeon & raid entrances", N"Click to open the dungeon in Essentials Forever.", "lmDungeons", sub = true, rec = true },
     { N"Flight masters", N"Shows where they fly to.", "lmFlight", sub = true, rec = true },
     { N"Zeppelins, ships & tram", N"Shows where they go.", "lmTransport", sub = true, rec = true },
     { N"Library Books", N"A book icon where each book you still need lies.", "mapBooks", sub = true, rec = true, page = "books" },
     { N"Rare creatures", N"A skull with the name where a rare can appear.", "mapRares", rec = true },
     { N"Remove Fog", N"Shows the parts of a zone you have not explored yet.", "mapFog", rec = true },
-    { N"Dungeon map on M", N"Inside a dungeon, M opens Essential's dungeon map.", rec = true,
+    { N"Dungeon map on M", N"Inside a dungeon, M opens Essentials Forever's dungeon map.", rec = true,
       get = function() return db().dungeonMapKey ~= false end,
       set = function(v) if type(OneForAllDB) == "table" then OneForAllDB.dungeonMapKey = v and true or false end
         if FLT.ApplyDungeonMapKey then FLT.ApplyDungeonMapKey() end end },
@@ -174,9 +174,9 @@ local function textPage(parent, first)
   local b = FLT.NewFS(f, nil, "OVERLAY", "GameFontHighlight"); b:SetPoint("TOP", h, "BOTTOM", 0, -12); b:SetWidth(W - 120)
   b:SetJustifyH("CENTER"); b:SetSpacing(3)
   if first then
-    h:SetText(L["Welcome to Essential"])
+    h:SetText(L["Welcome to Essentials Forever"])
     b:SetText(L["Set up a few Quality of Life helpers now - one page per topic."] .. "\n\n"
-      .. string.format(L["%s switches on what Essential suggests. You can also skip this: everything can be changed later in Essential > Quality of Life."],
+      .. string.format(L["%s switches on what Essentials Forever suggests. You can also skip this: everything can be changed later in Essentials Forever > Quality of Life."],
         "|cffd9a63a" .. L["Recommended settings"] .. "|r"))
   else
     -- the author's waving warrior (user 27.10.) on the left, the text on the right
@@ -185,7 +185,7 @@ local function textPage(parent, first)
     h:ClearAllPoints(); h:SetPoint("TOP", f, "TOPLEFT", 420, -40)
     b:SetWidth(270)
     h:SetText(L["All set!"])
-    b:SetText(L["Thank you for using Essential! Everything can be changed later in Essential > Quality of Life."] .. "\n\n"
+    b:SetText(L["Thank you for using Essentials Forever! Everything can be changed later in Essentials Forever > Quality of Life."] .. "\n\n"
       .. L["Have fun in Azeroth!"])
   end
   return f
@@ -199,7 +199,7 @@ local function create()
   UI.PopupPanel(f)
   local logo = f:CreateTexture(nil, "OVERLAY"); logo:SetSize(30, 30); logo:SetPoint("TOPLEFT", 14, -10)
   logo:SetTexture(FLT.LogoTexture and FLT.LogoTexture("round") or (UI.ASSET_ROOT .. "minimap_icon")); if FLT.TintLogo then FLT.TintLogo(logo) end
-  local title = UI.SmallCaps(f, L["Essential - Setup"], 19, 15, { 1, 0.82, 0.20 }, "GameFontNormalLarge"); title:SetPoint("TOPLEFT", 52, -14)
+  local title = UI.SmallCaps(f, L["Essentials Forever - Setup"], 19, 15, { 1, 0.82, 0.20 }, "GameFontNormalLarge"); title:SetPoint("TOPLEFT", 52, -14)
   -- the page number bottom right above "Next", from the first page on (user 27.10.: "1 / 7" shows there is more)
   local stepText = FLT.NewFS(f, nil, "OVERLAY", "GameFontDisableSmall"); stepText:SetPoint("BOTTOMRIGHT", -20, 44)
   local close = UI.CloseButton(f); close:SetPoint("TOPRIGHT", -12, -12)

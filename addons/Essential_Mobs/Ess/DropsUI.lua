@@ -103,7 +103,7 @@ local function createPanel(parent)
     if #state.text:gsub("%s", "") >= 2 then
       local ok, why = DR.Load() -- (the first search reads the list from disk)
       hits, total = DR.Search(state.text)
-      state.noDrops = not ok and string.format(L["The drop list could not be loaded (%s). Turn on \"Essential: Drop data\" in the AddOns list."], tostring(why or "?")) or nil
+      state.noDrops = not ok and string.format(L["The drop list could not be loaded (%s). Turn on \"Essentials Forever: Drop data\" in the AddOns list."], tostring(why or "?")) or nil
       empty = state.noDrops or L["No item with that name."]
     end
     info:SetText(total > #hits and string.format(L["%d items, the first %d shown"], total, #hits) or total > 0 and string.format(L["%d items"], total) or "")

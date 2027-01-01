@@ -93,7 +93,7 @@ local function makeButton()
   b:SetScript("OnClick", CH.Toggle)
   b:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(hidden and L["Show chat"] or L["Hide chat"], 1, 0.82, 0)
-    GameTooltip:AddLine(L["A key for it: Key Bindings > Essential."], 1, 1, 1, true); GameTooltip:Show()
+    GameTooltip:AddLine(L["A key for it: Key Bindings > Essentials Forever."], 1, 1, 1, true); GameTooltip:Show()
   end)
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   return b

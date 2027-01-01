@@ -279,7 +279,7 @@ local function createPanel(parent)
     if #rows == 0 then
       if state.text ~= "" then empty:SetText(L["Nothing matches the search."])
       elseif picked and state.where == "bank" and not picked.bankAt then
-        empty:SetText(L["Essential has not seen this character's bank yet: open the bank once on that character."])
+        empty:SetText(L["Essentials Forever has not seen this character's bank yet: open the bank once on that character."])
       else empty:SetText(L["Nothing here."]) end
     end
     empty:SetShown(#rows == 0)

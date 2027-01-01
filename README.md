@@ -1,4 +1,4 @@
-# Essential — a WoW Forever addon suite
+# Essentials Forever — a WoW Forever addon suite
 
 Licence: GNU GPL v3.0 or later (`addons/Essential/LICENSE.txt`); third-party notices in `addons/Essential/THIRD_PARTY_LICENSES.txt`. `modules/` is for third-party addons you install yourself next to Essential (deploy copies them); they are not part of this repo.
 

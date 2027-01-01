@@ -20,7 +20,7 @@ local NEW_TAGS = { -- option key = version; since 6.3.0 (user 27.11.2026) a mark
 -- placed left of the checkbox (or of the label when there is none), user 16.10.
 local function newTag(parent, anchor, key, dx)
   if not NEW_TAGS[key] then return end
-  local m = UI.NewMark(parent, string.format(L["New in Essential %s."], NEW_TAGS[key]))
+  local m = UI.NewMark(parent, string.format(L["New in Essentials Forever %s."], NEW_TAGS[key]))
   m:SetPoint("RIGHT", anchor, "LEFT", dx or -2, 0)
   return m
 end
@@ -39,7 +39,7 @@ local PREVIEWS = {
   buffIconOnly = { title = N"Buff reminder - icon only", tex = "preview_bufficononly", w = 158, h = 178, r = 99/128, t = 111/128 },
   buffReminder = { title = N"Buff reminder", tex = "preview_buffreminder", w = 451, h = 124, r = 451/512, t = 124/128 },
   gearValue = { title = N"Gear Value", tex = "preview_gearvalue", w = 352, h = 237, r = 352/512, t = 237/256 },
-  mapButton = { title = N"Essential button on the map", tex = "preview_mapbutton", w = 312, h = 322, r = 312/512, t = 322/512 },
+  mapButton = { title = N"Essentials Forever button on the map", tex = "preview_mapbutton", w = 312, h = 322, r = 312/512, t = 322/512 },
   mapZoneLevel = { title = N"Zone level range", tex = "preview_mapzonelevel", w = 442, h = 82, r = 442/512, t = 82/128 },
   mmCollect = { title = N"Collect minimap buttons", tex = "preview_collector", w = 276, h = 97, r = 276/512, t = 97/128 },
   shortStats = { title = N"Short green stats", tex = "preview_shortstats", w = 465, h = 402, r = 465/512, t = 402/512 },
@@ -413,11 +413,11 @@ local function createQoLPanel(parent)
   check(g, N"Free bag slots on the backpack", N"Shows the number of free slots on your backpack.", N"Counts all normal bags (quivers, ammo and profession bags are not counted).", "bagSlots")
   check(g, N"All ammo on the quiver", N"Your quiver or ammo pouch shows all arrows / bullets in your bags.", N"Instead of only what it holds; the game shows \"*\" for more than 999. On by default for hunters.", "quiverAmmo")
   if FLT.Ess and FLT.Ess.EUI and C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("EllesmereUI") then
-    check(g, N"Let Essential manage EllesmereUI", N"Turns off EllesmereUI's parts that Essential also has, and its unused modules.", N"At every login: EllesmereUI's loot feed, zone levels, quick loot and tooltip ID lines off, its buff reminder, data bars, quickdraw and group finder modules disabled; where both have a feature, EllesmereUI's is the main one. Off: Essential never changes EllesmereUI. A change counts after /reload.", "euiManage")
+    check(g, N"Let Essentials Forever manage EllesmereUI", N"Turns off EllesmereUI's parts that Essentials Forever also has, and its unused modules.", N"At every login: EllesmereUI's loot feed, zone levels, quick loot and tooltip ID lines off, its buff reminder, data bars, quickdraw and group finder modules disabled; where both have a feature, EllesmereUI's is the main one. Off: Essentials Forever never changes EllesmereUI. A change counts after /reload.", "euiManage")
   end
   local T_INFO = tool("infobar")
   g = group(T_INFO, N"Info bar")
-  check(g, N"Info bar", N"A band at the top of the screen with the information you choose.", N"Starts empty: right-click the band to add elements (gold, bags, durability, experience, location, clock, FPS, new trainer spells, Library Books, hearthstone, class reagent, guild, friends, mail, Value spec, the tabs of the Essential window, the Data Broker elements of your other addons) or to pin it. Pinned it stays open; else it folds up to a small tab 3 seconds after the mouse left it and opens while the mouse is on it. Click an element to open what belongs to it.", "infoBar")
+  check(g, N"Info bar", N"A band at the top of the screen with the information you choose.", N"Starts empty: right-click the band to add elements (gold, bags, durability, experience, location, clock, FPS, new trainer spells, Library Books, hearthstone, class reagent, guild, friends, mail, Value spec, the tabs of the Essentials Forever window, the Data Broker elements of your other addons) or to pin it. Pinned it stays open; else it folds up to a small tab 3 seconds after the mouse left it and opens while the mouse is on it. Click an element to open what belongs to it.", "infoBar")
   do -- size of the info bar (user 08.11.)
     local r = row(g, N"Size", N"How large the info bar is.", nil, 24)
     local val = FLT.NewFS(r, nil, "OVERLAY", "GameFontHighlight"); val:SetTextColor(FLT.TextC(1, 0.82, 0.2))
@@ -493,7 +493,7 @@ local function createQoLPanel(parent)
   -- the dungeon tracker (6.2.14): here with the other windows of OneForAll, not under World Map (user 23.11.)
   g = group(tool("tracker"), N"Dungeon tracker")
   do
-    local r = check(g, N"Dungeon tracker", N"A small window in dungeons and raids: time, bosses, XP, quests.", N"Shows the run as a list of its bosses: the next boss on top with a gold bar, the bosses killed folded into one line (with their kill times when unfolded), the rest under \"N more\"; a green triangle when a boss drops an upgrade for you, a star for your wishlist, \"!\" when a quest in your log needs it. The first line counts the bosses killed (3 / 8 defeated), the head holds map, quests and settings; below the time (with your best time), the mobs' XP and the gold. Left-click a boss: target it (a rare also gets a skull) and pick a raid mark in the dropdown, Shift-click: Essential on that boss, right-click: its loot (both close by themselves after 5 s). Drag to move, the corner to resize, /ess tracker hides or shows it. Every run is kept in Dungeons & Raids > History, also with the tracker off.", "runTracker")
+    local r = check(g, N"Dungeon tracker", N"A small window in dungeons and raids: time, bosses, XP, quests.", N"Shows the run as a list of its bosses: the next boss on top with a gold bar, the bosses killed folded into one line (with their kill times when unfolded), the rest under \"N more\"; a green triangle when a boss drops an upgrade for you, a star for your wishlist, \"!\" when a quest in your log needs it. The first line counts the bosses killed (3 / 8 defeated), the head holds map, quests and settings; below the time (with your best time), the mobs' XP and the gold. Left-click a boss: target it (a rare also gets a skull) and pick a raid mark in the dropdown, Shift-click: Essentials Forever on that boss, right-click: its loot (both close by themselves after 5 s). Drag to move, the corner to resize, /ess tracker hides or shows it. Every run is kept in Dungeons & Raids > History, also with the tracker off.", "runTracker")
     -- test button: the same as /ess tracker test (user 23.11.)
     button(r, N"Test", 60, N"Shows a test tracker with made-up values; each click shows the next of five dungeons, after the fifth it closes.", function() if FLT.RunTracker then FLT.RunTracker.Test() end end)
     -- 6.9.0-beta3 (user 03.12.: "beim tracker bitte noch einen setup button ... in die settings vom dungeon tracker")
@@ -529,10 +529,10 @@ local function createQoLPanel(parent)
   -- MINIMAP: its own entry in the list, under World Map (6.9.0-beta9, user 04.12.: "die optionen zu 'Minimap' links als separaten
   -- eintrag in der Liste fuehren unter World Map"; moved there in the list once all categories exist)
   local iface = c
-  c = category("minimap", N"Minimap", "Interface\\Icons\\INV_Misc_Spyglass_02", N"The Essential button and the bar for other addons' minimap buttons.")
+  c = category("minimap", N"Minimap", "Interface\\Icons\\INV_Misc_Spyglass_02", N"The Essentials Forever button and the bar for other addons' minimap buttons.")
   g = group(c, N"Minimap")
   do -- the logo colours as small logos to click (like the welcome setup; user 31.10.: no drop-down)
-    local r = row(g, N"Logo color", N"The color of the Essential minimap button.", N"Also the button of the minimap button collector.")
+    local r = row(g, N"Logo color", N"The color of the Essentials Forever minimap button.", N"Also the button of the minimap button collector.")
     local marks = {}
     for i = #Q.LOGO_COLORS, 1, -1 do
       local o = Q.LOGO_COLORS[i]
@@ -550,7 +550,7 @@ local function createQoLPanel(parent)
     refreshers[#refreshers + 1] = function() local cur = Q.Get("logoColor") for k, m in pairs(marks) do m:SetShown(k == cur) end end
   end
   do -- size of the logo button (6.2.11, user 17.11.): the minimap button and the collector button
-    local r = row(g, N"Logo size", N"How large the Essential minimap button is.", N"Also the button of the minimap button collector.", 24)
+    local r = row(g, N"Logo size", N"How large the Essentials Forever minimap button is.", N"Also the button of the minimap button collector.", 24)
     local val = FLT.NewFS(r, nil, "OVERLAY", "GameFontHighlight"); val:SetTextColor(FLT.TextC(1, 0.82, 0.2))
     val:SetWidth(40); val:SetJustifyH("RIGHT"); place(r, val, 10)
     local sl = UI.Slider(r, 130, 60, 150, 5, function(v)
@@ -572,7 +572,7 @@ local function createQoLPanel(parent)
     look(hideRow, not Q.Get("mmCollect")); look(collectRow, not Q.Get("mmHide"))
   end
   do
-    collectRow = row(g, N"Collect minimap buttons", N"Puts the minimap buttons of other addons into one bar.", N"The bar opens from a bigger Essential button that you can drag anywhere (it is not tied to the minimap). Right-click that button to open Essential. Switching this off puts all buttons back on the minimap. Not together with \"Hide the Essential button\".")
+    collectRow = row(g, N"Collect minimap buttons", N"Puts the minimap buttons of other addons into one bar.", N"The bar opens from a bigger Essentials Forever button that you can drag anywhere (it is not tied to the minimap). Right-click that button to open Essentials Forever. Switching this off puts all buttons back on the minimap. Not together with \"Hide the Essentials Forever button\".")
     switch(collectRow, g, "mmCollect", nil, nil, paintMinimap)
     button(collectRow, N"Reset", 60, N"Puts the minimap button collector back to its default place next to the minimap.", function() if FLT.ResetMinimapCollector then FLT.ResetMinimapCollector() end end)
   end
@@ -592,10 +592,10 @@ local function createQoLPanel(parent)
     end)
     refreshers[#refreshers + 1] = show
   end
-  choice(g, N"Bar opens", N"Where the bar opens next to the Essential button.", N"Automatic: towards the middle of the screen.", "mmDir", Q.MM_DIR_OPTIONS, nil, 24)
+  choice(g, N"Bar opens", N"Where the bar opens next to the Essentials Forever button.", N"Automatic: towards the middle of the screen.", "mmDir", Q.MM_DIR_OPTIONS, nil, 24)
   -- 6.5.0 (Discord, two posts): the bar closes after a few seconds without the mouse on it
-  choice(g, N"Bar closes after", N"The bar closes by itself when the mouse is not on it.", N"Counts while the mouse is neither on the bar nor on the Essential button. Never: the bar stays open until you click the button again.", "mmAutoClose", Q.MM_CLOSE_OPTIONS, nil, 24)
-  hideRow = row(g, N"Hide the Essential button", N"No Essential button at the minimap.", N"Open Essential from the game's AddOns list at the minimap or with /ess. Not together with \"Collect minimap buttons\": the bar needs its button.")
+  choice(g, N"Bar closes after", N"The bar closes by itself when the mouse is not on it.", N"Counts while the mouse is neither on the bar nor on the Essentials Forever button. Never: the bar stays open until you click the button again.", "mmAutoClose", Q.MM_CLOSE_OPTIONS, nil, 24)
+  hideRow = row(g, N"Hide the Essentials Forever button", N"No Essentials Forever button at the minimap.", N"Open Essentials Forever from the game's AddOns list at the minimap or with /ess. Not together with \"Collect minimap buttons\": the bar needs its button.")
   switch(hideRow, g, "mmHide", nil, nil, paintMinimap)
   refreshers[#refreshers + 1] = paintMinimap
   c = iface
@@ -625,11 +625,11 @@ local function createQoLPanel(parent)
     newTag(r, r.label, "junkList")
   end
   -- 6.4.0-beta1 (user 27.11.: TSM as well as Auctionator, "Auto/TSM/Auctionator")
-  choice(g, N"Auction prices from", N"Where Essential takes auction house prices from: its own scans, Auctionator or TradeSkillMaster.", N"Without Auctionator, Essential's own scans (the Auction module) stand in for it. Used by the Skill-Up Helper, Profit, the Crafting List, Farming, Mobs, Bank, the Disenchant value, the loot value of the dungeon tracker, Cheap Upgrades and the Favor calculator. Auto: the fresher price - Auctionator's when you scanned with it within the last hour, else TSM's (its desktop app brings new prices about every hour). TSM / Auctionator: that one first, the other when it has no price. Shopping lists go to Auctionator, or as a search to paste into TSM's Browse tab.", "ahSource", Q.AH_SOURCE_OPTIONS)
+  choice(g, N"Auction prices from", N"Where Essentials Forever takes auction house prices from: its own scans, Auctionator or TradeSkillMaster.", N"Without Auctionator, Essentials Forever's own scans (the Auction module) stand in for it. Used by the Skill-Up Helper, Profit, the Crafting List, Farming, Mobs, Bank, the Disenchant value, the loot value of the dungeon tracker, Cheap Upgrades and the Favor calculator. Auto: the fresher price - Auctionator's when you scanned with it within the last hour, else TSM's (its desktop app brings new prices about every hour). TSM / Auctionator: that one first, the other when it has no price. Shopping lists go to Auctionator, or as a search to paste into TSM's Browse tab.", "ahSource", Q.AH_SOURCE_OPTIONS)
   -- 6.2.13-beta19 (user 21.11.: on by default; off = only the button in the auction house is gone)
   -- 6.7.0-beta21 (user 01.12.: "das hier muessen wir anders nennen, da es jetzt ja einen separaten reiter gibt"): the option is the OFA tab now
   if FLT.Ess.Auction then -- (the tab is the Auction module's)
-  check(g, N"Essential tab in the auction house", N"Cheap Upgrades, Suggested items and the wishlist of each of your characters, with the auction scan - and buy them there.", N"An \"Essential\" tab at the bottom of the auction house, next to the game's tabs (and Auctionator's / TSM's). Left your characters on this server and faction and the lists; on top the slot, level range and filter; a click on an item shows its listings to buy one. The auction scan reads the whole auction house (Blizzard's full scan, once every 15 minutes) and keeps the cheapest price of every Bind on Equip piece of gear, items with a random bonus (\"of the Eagle\") each with their own price - Auctionator has only one price per item. Off: no tab, nothing is read; the Cheap Upgrades then use Auctionator's prices.", "ahScan")
+  check(g, N"Essentials Forever tab in the auction house", N"Cheap Upgrades, Suggested items and the wishlist of each of your characters, with the auction scan - and buy them there.", N"An \"Essentials Forever\" tab at the bottom of the auction house, next to the game's tabs (and Auctionator's / TSM's). Left your characters on this server and faction and the lists; on top the slot, level range and filter; a click on an item shows its listings to buy one. The auction scan reads the whole auction house (Blizzard's full scan, once every 15 minutes) and keeps the cheapest price of every Bind on Equip piece of gear, items with a random bonus (\"of the Eagle\") each with their own price - Auctionator has only one price per item. Off: no tab, nothing is read; the Cheap Upgrades then use Auctionator's prices.", "ahScan")
   end
   g = group(tool("bagsfull"), N"Full bags")
   check(g, N"Bags full helper", N"When loot does not fit, offers to destroy the cheapest item.", N"Suggests the cheapest item in your bags (value x stack), destroys it and loots with one click. Quest items, library books, recipes, set pieces, profession tools and items without value are never suggested. Items better than grey need a second click. /ess cheapest shows it any time.", "bagsFull")
@@ -850,11 +850,11 @@ local function createQoLPanel(parent)
   -- WORLD MAP
   c = category("map", N"World Map", "Interface\\Icons\\INV_Misc_Map_01", N"Icons on the world map.")
   g = group(c, N"Map Landmarks")
-  check(g, N"Map Landmarks", N"Dungeon entrances, flight masters, ships, the tram and Library Books on the map.", N"Your faction and neutral ones. Click an entrance to open that dungeon in Essential. Zeppelins, ships, the tram and flight masters show where they go.", "mapLandmarks")
-  check2(g, { N"Dungeon & raid entrances", N"Click to open the dungeon in Essential.", nil, "lmDungeons" },
+  check(g, N"Map Landmarks", N"Dungeon entrances, flight masters, ships, the tram and Library Books on the map.", N"Your faction and neutral ones. Click an entrance to open that dungeon in Essentials Forever. Zeppelins, ships, the tram and flight masters show where they go.", "mapLandmarks")
+  check2(g, { N"Dungeon & raid entrances", N"Click to open the dungeon in Essentials Forever.", nil, "lmDungeons" },
     { N"Flight masters", N"Shows where they fly to.", nil, "lmFlight" }, 24)
   check(g, N"Flight masters on the continent map", N"Also shows the flight masters when the map is zoomed out to a continent.", N"Smaller icons, with the zone in the tooltip. Flight masters you have not learned yet are red there too.", "lmFlightCont", 24)
-  check(g, N"Flight master reminder", N"A chat line when you enter a zone whose flight master you have not learned yet.", N"Once per zone and session. Flight masters you lack are also red on the map and say so in their tooltip. Essential learns what you know whenever you open a flight map - until then nothing is marked for that continent.", "flightRemind", 24)
+  check(g, N"Flight master reminder", N"A chat line when you enter a zone whose flight master you have not learned yet.", N"Once per zone and session. Flight masters you lack are also red on the map and say so in their tooltip. Essentials Forever learns what you know whenever you open a flight map - until then nothing is marked for that continent.", "flightRemind", 24)
   check2(g, { N"Zeppelins, ships & tram", N"Shows where they go.", nil, "lmTransport" },
     { N"Zone transitions", N"A signpost where a road leads into the next zone.", N"The tooltip names the other zone; a click shows it on the map. Places from the addon Carbonite (GPL).", "lmTransitions" }, 24)
   local BOOKS = { N"Library Books", N"A book icon where each Library Book you still need lies.", N"Books in your bags or bank, turned in or marked by you are not shown. Click a book to see it in the Library Books tab.", "mapBooks" }
@@ -872,10 +872,10 @@ local function createQoLPanel(parent)
   check(g, N"Low level quests (grey)", N"Also a grey ! for quests that are grey for you.", N"They give little or no experience. Needs \"Quest icons\".", "mapQuestsGrey", 24)
   check(g, N"Hide walking routes", N"No yellow lines where quest givers walk around.", N"The icon of a walking quest giver stays; it shows where the giver is in the quest data. Needs \"Quest icons\".", "mapQuestNoRoutes", 24)
   g = group(c, N"Guild") -- (was a category of its own with this one option; 2026-12-23, user)
-  check(g, N"Guild members on the map", N"Guild members with Essential as dots in their class colour - and you on their map.", N"Only guild members who also use Essential and have this switched on. Switched off, your position is not sent any more and you see nobody else either. Inside a dungeon or raid only which one is sent: a green guild flag on its entrance, the names in its tooltip. Members in your group are left out, the game shows them already. Also on the continent map, a little smaller. Guild members who share their position with the addon OpenMap are shown too.", "guildMap")
+  check(g, N"Guild members on the map", N"Guild members with Essentials Forever as dots in their class colour - and you on their map.", N"Only guild members who also use Essentials Forever and have this switched on. Switched off, your position is not sent any more and you see nobody else either. Inside a dungeon or raid only which one is sent: a green guild flag on its entrance, the names in its tooltip. Members in your group are left out, the game shows them already. Also on the continent map, a little smaller. Guild members who share their position with the addon OpenMap are shown too.", "guildMap")
   g = group(c, N"Map button")
   check(g, N"Buttons under the map", N"Herbs, ore, fishing, rares, quests and landmarks on and off, right under the world map.", N"Click a button to show or hide its icons, right click to see only that kind. The arrow next to herbs, ore and fishing picks single nodes. On the full screen map the buttons lie on its lower edge.", "mapBar")
-  check(g, N"Essential button on the map", N"A logo at the top left of the world map with all these switches.", N"Click it for a quick list: Map Landmarks and its parts, Remove Fog and the dungeon map. It sits below other addons' buttons there (RareScanner ...).", "mapButton")
+  check(g, N"Essentials Forever button on the map", N"A logo at the top left of the world map with all these switches.", N"Click it for a quick list: Map Landmarks and its parts, Remove Fog and the dungeon map. It sits below other addons' buttons there (RareScanner ...).", "mapButton")
   g = group(c, N"Exploration")
   do -- with a slider for how visible the unexplored parts are (user 01.11.)
     local r = check(g, N"Remove Fog", N"Shows the parts of a zone you have not explored yet.", N"The world map normally hides the areas you have not visited. With this the whole zone map is shown. The slider sets how visible the unexplored parts are (0 % hidden, 100 % fully shown).", "mapFog")
@@ -897,20 +897,20 @@ local function createQoLPanel(parent)
   check(g, N"Zone level range", N"The zone's level range at the top right of the world map and when you hover a zone.", N"At the top right of a zone map, and behind the zone name when you hover a zone on the continent map. Gold: your level, red: still too low, grey: you are above it.", "mapZoneLevel")
   g = group(c, N"Dungeons")
   -- moved from Settings (5.6.8, user 22.10.); on by default: only an explicit "off" turns it off
-  check(g, N"Dungeon map on M", N"Inside a dungeon, M opens Essential's dungeon map.", N"Inside a dungeon that has a map, the world map key (M) opens Essential's dungeon map instead of the world map. Press it again to close. Takes effect outside combat.", nil, nil,
+  check(g, N"Dungeon map on M", N"Inside a dungeon, M opens Essentials Forever's dungeon map.", N"Inside a dungeon that has a map, the world map key (M) opens Essentials Forever's dungeon map instead of the world map. Press it again to close. Takes effect outside combat.", nil, nil,
     function() return type(OneForAllDB) == "table" and OneForAllDB.dungeonMapKey ~= false end,
     function(v) if type(OneForAllDB) == "table" then OneForAllDB.dungeonMapKey = v and true or false end; if FLT.ApplyDungeonMapKey then FLT.ApplyDungeonMapKey() end end)
   -- 6.4.0-beta10 (user 28.11.: "smaller Dungeon Map"): only the map in its own small window on M
-  check(g, N"Smaller dungeon map", N"M in a dungeon opens only the map, in its own small window.", N"Instead of Essential's window, M opens just the dungeon map in a small window: drag it by its title, size it at the bottom right corner (both are kept). It stays open while you play until you close it or leave the dungeon. Clicking a boss opens its loot in Essential.", "miniDungeonMap")
+  check(g, N"Smaller dungeon map", N"M in a dungeon opens only the map, in its own small window.", N"Instead of Essentials Forever's window, M opens just the dungeon map in a small window: drag it by its title, size it at the bottom right corner (both are kept). It stays open while you play until you close it or leave the dungeon. Clicking a boss opens its loot in Essentials Forever.", "miniDungeonMap")
   -- (its opacity slider of 6.4.0-beta11 was removed again in beta12, user 28.11.)
   -- Your position on the dungeon map (6.4.0 - 6.9.0 from distances; Blizzard's game update of 05.12.2026 ended that, taken out in
   -- 6.10.0-beta17). Back in 6.17.0-beta2 from BEARINGS (DungeonLocator.lua; user 14.12.2026: "so und nun bauen wir wieder die dungeon
   -- positionen"), on by default (user 14.12.2026: "An")
-  check(g, N"Your position on the dungeon map", N"An arrow shows where you are on Essential's dungeon map.",
+  check(g, N"Your position on the dungeon map", N"An arrow shows where you are on Essentials Forever's dungeon map.",
     N"Inside a dungeon an arrow on its map shows where you are and where you look, and the floor you are on stays bright. Stand still for a moment: the position is found from where the game's navigation marker of several flight masters appears on your screen - turning the camera or walking starts the search again. While the map is open, the game's navigation arrow cannot show your quest or waypoint - it comes back when you close the map. Also on the map itself: \"Show own position\".",
     "dungeonPos")
   -- 6.6.0-beta5 (user 30.11.: Forever Dungeon Routes' paths, "standardmaessig an")
-  check(g, N"Path on the dungeon map (beta)", N"The usual way through the dungeon on Essential's dungeon map.", N"A gold line shows the main way from the entrance past the bosses, thinner lines the side ways. Known for most dungeons, approximate for the new WoW Forever dungeons. Also on the map itself (cog): \"Show path (beta)\". Paths: Forever Dungeon Routes by Checkov23.", "dungeonPath")
+  check(g, N"Path on the dungeon map (beta)", N"The usual way through the dungeon on Essentials Forever's dungeon map.", N"A gold line shows the main way from the entrance past the bosses, thinner lines the side ways. Known for most dungeons, approximate for the new WoW Forever dungeons. Also on the map itself (cog): \"Show path (beta)\". Paths: Forever Dungeon Routes by Checkov23.", "dungeonPath")
 
   -- POPUPS & ALERTS (moved from Settings, 5.6.8, user 22.10.)
   c = category("alerts", N"Popups & Alerts", "Interface\\Icons\\INV_Misc_Bell_01", N"Popups that come up on their own while you play.")
@@ -1164,7 +1164,7 @@ local function createQoLPanel(parent)
   g = group(c, N"General")
   check(g, N"Farther camera zoom", N"Lets you zoom the camera out further.", nil, "cameraZoom")
   check(g, N"Hide error messages", N"Hides the red messages in the middle of the screen.", N"Messages like \"Out of range\" or \"Not enough rage\" are no longer shown. Still shown: inventory or bags full, quest log full, not enough money, carrying too many of an item.", "hideErrors")
-  check(g, N"Flight times", N"A bar with the time left while you fly.", N"The time also shows in the tooltip of the destinations on the flight map. Essential measures your flights; routes you never flew are estimated (\"about\").", "flightTimes")
+  check(g, N"Flight times", N"A bar with the time left while you fly.", N"The time also shows in the tooltip of the destinations on the flight map. Essentials Forever measures your flights; routes you never flew are estimated (\"about\").", "flightTimes")
   g = group(c, N"Chat windows")
   do -- chat font size: -, value, +
     local r = row(g, N"Chat font size", N"The same font size for every chat window.", N"Go below 10 to switch it off (then the game's own setting is kept).")
@@ -1181,7 +1181,7 @@ local function createQoLPanel(parent)
     refreshers[#refreshers + 1] = r.show
   end
   check(g, N"Copy chat button", N"Adds a button to every chat window to copy its text.", N"A small button at the top right of every chat window. It opens the chat text so you can select and copy it (Ctrl+C).", "copyChat")
-  check(g, N"Hide chat button", N"A button next to the chat hides and shows it.", N"It sits above the chat menu button. Also as a key: Key Bindings > Essential > Hide / show chat. Pressing Enter to type brings the chat back.", "chatHide")
+  check(g, N"Hide chat button", N"A button next to the chat hides and shows it.", N"It sits above the chat menu button. Also as a key: Key Bindings > Essentials Forever > Hide / show chat. Pressing Enter to type brings the chat back.", "chatHide")
   choice(g, N"Hide chat after", N"Hides the chat after that long without a new message.", N"A new message or typing shows it again. Not while the mouse is on the chat.", "chatAutoHide", Q.CHAT_HIDE_OPTIONS)
   g = group(c, N"Typing")
   check(g, N"Message history", N"Arrow up / down in the chat box brings back your last 5 messages.", N"Type, send, open the chat again and press arrow up: the message is there again, Enter sends it. While typing, the arrow keys no longer turn your character.", "chatHistory")

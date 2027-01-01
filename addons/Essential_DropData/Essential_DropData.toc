@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Drop data
+## Title: |cff66ccffEssentials Forever|r: Drop data
 ## Notes: Which mobs drop an item. Loaded only when you search on the Mobs module's Items page.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

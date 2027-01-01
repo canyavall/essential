@@ -77,14 +77,14 @@ local NEWS = {
     } },
   { icon = "Interface\\Icons\\INV_Misc_Gear_01", title = N"Windows and tooltips like the game's",
     lines = {
-      N"|cff7fd4ffIn front|r - the window you clicked last is in front, and Essential follows the mouse from the first pixel when you drag it.",
+      N"|cff7fd4ffIn front|r - the window you clicked last is in front, and Essentials Forever follows the mouse from the first pixel when you drag it.",
       N"|cff7fd4ffTooltips|r - tooltips of list rows hang at the mouse and move with it, and the auction house tab looks like the game's own pages.",
     } },
  } },
  { ver = "6.15.0", entries = {
   { icon = "Interface\\Icons\\INV_Misc_Note_01", title = N"First and surname",
     lines = {
-      N"|cff7fd4ffEverywhere|r - your characters show with first and surname in every list of Essential, also without a guild.",
+      N"|cff7fd4ffEverywhere|r - your characters show with first and surname in every list of Essentials Forever, also without a guild.",
     } },
  } },
  { ver = "6.14.0", entries = {
@@ -101,7 +101,7 @@ local NEWS = {
     } },
  } },
  { ver = "6.13.0", entries = {
-  { icon = "Interface\\Icons\\INV_Misc_Spyglass_03", title = N"Search all of Essential",
+  { icon = "Interface\\Icons\\INV_Misc_Spyglass_03", title = N"Search all of Essentials Forever",
     lines = {
       N"|cff7fd4ffMagnifier|r - the button at the top of the window opens a search over the whole addon; type two letters, click a hit to jump there.",
       N"|cff7fd4ffFinds|r - pages, dungeons, bosses, loot, quests, recipes, materials, books, hunter pets, talents, trainers, flight masters, settings and every item.",
@@ -113,7 +113,7 @@ local NEWS = {
     } },
   { icon = "Interface\\Icons\\INV_Misc_Map_01", title = N"The game's map pin",
     lines = {
-      N"|cff7fd4ffMap buttons|r - every map button in Essential sets the game's own map pin and tracks it, so you see the way on the minimap and screen.",
+      N"|cff7fd4ffMap buttons|r - every map button in Essentials Forever sets the game's own map pin and tracks it, so you see the way on the minimap and screen.",
     } },
  } },
  { ver = "6.12.0", entries = {
@@ -134,12 +134,12 @@ local NEWS = {
  { ver = "6.10.0", entries = {
   { icon = "Interface\\Icons\\INV_Misc_Gear_01", title = N"Plugins from other addons",
     lines = {
-      N"New tab \"3rd party plugins\" (the jigsaw symbol at the end of the tab bar): other addons can add their own pages to Essential. Addon authors find the description in API.md in Essential's folder.",
+      N"New tab \"3rd party plugins\" (the jigsaw symbol at the end of the tab bar): other addons can add their own pages to Essentials Forever. Addon authors find the description in API.md in Essentials Forever's folder.",
       N"Settings moved: it is now the gear button at the top right of the window, next to Discord.",
     } },
   { icon = "Interface\\Icons\\INV_Misc_Note_01", title = N"Other addons on the info bar",
     lines = {
-      N"Right-click the info bar and open \"Other addons\": elements of addons that support Data Broker (the ones Titan Panel shows) can be put on Essential's info bar. Tooltip and clicks are the addon's own.",
+      N"Right-click the info bar and open \"Other addons\": elements of addons that support Data Broker (the ones Titan Panel shows) can be put on Essentials Forever's info bar. Tooltip and clicks are the addon's own.",
     } },
   { icon = "Interface\\Icons\\Spell_Holy_MagicalSentry", title = N"Buff reminder: buff families and places",
     lines = {
@@ -263,7 +263,7 @@ local function create()
 
   local logo = f:CreateTexture(nil, "OVERLAY"); logo:SetSize(42, 42); logo:SetPoint("TOPLEFT", 12, -8)
   FLT.SetTex(logo, FLT.LogoTexture and FLT.LogoTexture("round") or "Interface\\AddOns\\Essential\\Assets\\minimap_icon"); if FLT.TintLogo then FLT.TintLogo(logo) end
-  local title = UI.SmallCaps(f, L["Essential - Noteworthy changes"], 23, 18, {1, 0.82, 0.20}, "GameFontNormalLarge"); title:SetPoint("TOPLEFT", 64, -9)
+  local title = UI.SmallCaps(f, L["Essentials Forever - Noteworthy changes"], 23, 18, {1, 0.82, 0.20}, "GameFontNormalLarge"); title:SetPoint("TOPLEFT", 64, -9)
   local ver = FLT.NewFS(f, nil, "OVERLAY", "GameFontDisableSmall"); ver:SetPoint("TOPLEFT", 64, -36)
   ver:SetText(L["Version"] .. " " .. addonVersion())
 

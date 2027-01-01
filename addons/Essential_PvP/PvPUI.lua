@@ -127,7 +127,7 @@ local function renderMate(name)
   for _, x in ipairs(B.Mates.List()) do if x.name == name then r = x; break end end
   if not r then return false end
   local kind, m = B.Mates.Kind(name, r.m), r.m
-  local has = m and (m.ess and L["has Essential"] or m.bk and L["has the Revenge Book"])
+  local has = m and (m.ess and L["has Essentials Forever"] or m.bk and L["has the Revenge Book"])
   P.title(FLT.Ess.ClassHex(B.Share.ClassOf(name)) .. name .. "|r", (kind == "friend" and L["Friend"] or L["Guild member"]) .. (has and ("  ·  " .. has) or ""))
   P.stats({ { L["Was killed"], "|cffff5242" .. r.lost .. "|r" }, { L["Killed"], "|cff66d166" .. r.won .. "|r" },
     { L["Last fight"], r.last > 0 and FLT.Ess.Ago(r.last) or "-" } })
@@ -145,7 +145,7 @@ local function renderMate(name)
   P.heading(L["They killed"])
   local kills = B.Mates.Kills(m)
   for _, x in ipairs(kills) do line(x.name, x.k.c, x.k.lv, x.k.t) end
-  if not (m and m.ess) then P.text(L["The Revenge Book only tells of kills of a guild member's or friend's killer. With Essential all their kills are listed here."], "GameFontHighlightSmall", C.GREY)
+  if not (m and m.ess) then P.text(L["The Revenge Book only tells of kills of a guild member's or friend's killer. With Essentials Forever all their kills are listed here."], "GameFontHighlightSmall", C.GREY)
   elseif #kills == 0 then P.text(L["Nothing told yet."], nil, C.GREY) end
   P.finish()
   return true
@@ -157,7 +157,7 @@ local SETTINGS = {
   { "sound", N"Sound", N"Play a sound with the warning.", "alert" },
   { "bg", N"Also in battlegrounds", N"Warnings about players from your book inside a battleground.", "alert" },
   { "lineup", N"Battleground line-up", N"A small window with the enemies from your book and the teammates from your Roster." },
-  { "receive", N"See the fights of others", N"Shows what guild members and friends with the Revenge Book or Essential share." },
+  { "receive", N"See the fights of others", N"Shows what guild members and friends with the Revenge Book or Essentials Forever share." },
   { "share", N"Share mine", N"Guild members and friends see who killed you and whom you killed, when, and their level. Never where you are. Off: nothing is sent, so they are not asked for theirs either." },
   { "friends", N"Also with friends", N"Friends from your friend list and Battle.net, not only the guild." },
 }
@@ -167,7 +167,7 @@ local function renderSettings()
   local nf, ng = 0, 0
   for name, m in pairs(B.DB().mates) do if B.Mates.Kind(name, m) == "friend" then nf = nf + 1 else ng = ng + 1 end end
   P.heading(L["Friends and guild"])
-  P.text(string.format(L["Heard from so far: %d guild members, %d friends. They need the Revenge Book or Essential, and you both have to be online at the same time once."], ng, nf), nil, C.WHITE)
+  P.text(string.format(L["Heard from so far: %d guild members, %d friends. They need the Revenge Book or Essentials Forever, and you both have to be online at the same time once."], ng, nf), nil, C.WHITE)
   P.heading(L["Settings"])
   for _, o in ipairs(SETTINGS) do
     local key = o[1]
@@ -282,7 +282,7 @@ local function createPanel(parent)
       if x.id == state.sel then valid = true end
       if ROW[group] then ROW[group](x) else playerRow(x, group) end
     end
-    P.empty:SetText(state.text ~= "" and L["Nothing matches the search."] or group == "mates" and L["Nobody yet. Guild members and friends with the Revenge Book or Essential show up here."]
+    P.empty:SetText(state.text ~= "" and L["Nothing matches the search."] or group == "mates" and L["Nobody yet. Guild members and friends with the Revenge Book or Essentials Forever show up here."]
       or group == "heard" and L["Nothing told yet."] or L["Nobody yet. Players who kill you in the open world, and those you kill, are listed here."])
     if not valid then state.sel = of[group][1] and of[group][1].id end
     P.selected = not state.settings and state.sel or nil

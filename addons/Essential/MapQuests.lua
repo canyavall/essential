@@ -372,7 +372,7 @@ onEnter = function(pin)
       GameTooltip:AddLine("[" .. q.lvl .. "] " .. title(q) .. (why and ("  |cffff8070" .. reason(why, v) .. "|r") or ""), 0.62, 0.60, 0.57, true)
     end
   end
-  if pin.dq then GameTooltip:AddLine(L["Shift-click: open in Essential"], 0.6, 0.6, 0.6, true) end
+  if pin.dq then GameTooltip:AddLine(L["Shift-click: open in Essentials Forever"], 0.6, 0.6, 0.6, true) end
   GameTooltip:Show()
 end
 onLeave = function() if GameTooltip then GameTooltip:Hide() end end

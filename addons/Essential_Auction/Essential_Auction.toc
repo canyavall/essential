@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Auction
+## Title: |cff66ccffEssentials Forever|r: Auction
 ## Notes: Auction prices from scans: the Auction tab, the auction house's Essential tab, prices on tooltips.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

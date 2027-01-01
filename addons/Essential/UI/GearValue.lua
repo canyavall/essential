@@ -928,7 +928,7 @@ end
 
 -- own arrows (tools/art/arrows.py); the client's Arrow-Up-Up was tiny and odd in the tooltip (beta10)
 local ASSET = (FLT.UI and FLT.UI.ASSET_ROOT) or FLT.ASSET_ROOT or "Interface\\AddOns\\Essential\\Assets\\"
-local OFA = "|cffc8961eEssential|r "  -- dark yellow (user 16.10.)
+local OFA = "|cffc8961eEssentials Forever|r "  -- dark yellow (user 16.10.)
 -- 6.5.0-beta18 (user 29.11.: "Tooltip von Pawn besser ... OFA weg lassen, stattdessen den jeweiligen spec ... in klassenfarbe ... der pfeil
 -- von pawn ... das wort Upgrade kann dann auch weg"): "<spec or profile>: <arrow> +35%"; up = the client's own bag upgrade arrow
 -- (atlas bags-greenarrow, in the Forever client - nothing of Pawn), down = our red arrow
@@ -945,7 +945,7 @@ local nameLine -- (below)
 -- while the Gear Planner plans for another character his name comes first (beta6: "Smoergi Temp - Beast Mastery")
 local function who()
   local d = Who.Data and Who.Data()
-  local n = GV.DisplayName() or "Essential"
+  local n = GV.DisplayName() or FLT.DISPLAY_NAME
   if d then n = (FLT.ShowName(Who.key, d) or "?") .. " - " .. n end -- first and surname (6.15.0-beta2)
   return nameLine(n)
 end

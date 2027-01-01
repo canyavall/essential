@@ -395,7 +395,7 @@ end
 local function junkChanged()
   local api = type(Baganator) == "table" and type(Baganator.API) == "table" and Baganator.API
   if api and api.RegisterJunkPlugin and not bgnPlugin then
-    bgnPlugin = pcall(api.RegisterJunkPlugin, L["Essential junk list"], "oneforall_junk", bgnJunk)
+    bgnPlugin = pcall(api.RegisterJunkPlugin, L["Essentials Forever junk list"], "oneforall_junk", bgnJunk)
   end
   if bgnPlugin and api and api.RequestItemButtonsRefresh then pcall(api.RequestItemButtonsRefresh) end
   if markBags then markBags() end

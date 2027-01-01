@@ -318,8 +318,8 @@ function UI.CreateProfitPage(parent)
       if src == "ah" then items[#items + 1] = { id = id, n = n } end
     end
     table.sort(items, function(a, b) return a.id < b.id end)
-    local msg = SU.ReportShopping("Essential Profit")
-    if #items > 0 then SU.SendShopping({ ah = items }, "Essential Profit", msg) else msg(false, 0) end
+    local msg = SU.ReportShopping("Essentials Forever Profit")
+    if #items > 0 then SU.SendShopping({ ah = items }, "Essentials Forever Profit", msg) else msg(false, 0) end
   end
   sendA:SetScript("OnClick", send)
   addCL:SetScript("OnEnter", function(self)
@@ -331,7 +331,7 @@ function UI.CreateProfitPage(parent)
     local tsm = SU.ShoppingTarget() == "tsm"
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM"); GameTooltip:AddLine(FLT.SkillUp.ShopLabel(), GOLD[1], GOLD[2], GOLD[3])
     GameTooltip:AddLine(tsm and L["The auction house materials for the selected recipes (as many crafts as in their fields), as one search to copy into TSM's Browse tab."]
-      or L["The auction house materials for the selected recipes (as many crafts as in their fields), as the shopping list \"Essential Profit\"."], 1, 1, 1, true)
+      or L["The auction house materials for the selected recipes (as many crafts as in their fields), as the shopping list \"Essentials Forever Profit\"."], 1, 1, 1, true)
     GameTooltip:AddLine((SU.NoOwn and SU.NoOwn() and L["Nothing you already have is taken off."]) or (SU.NoAlts and SU.NoAlts() and L["What you already have (bags, bank) is taken off."]) or L["What you already have (bags, bank, other characters) is taken off."], 0.7, 0.7, 0.7, true); GameTooltip:Show()
   end)
   sendA:SetScript("OnLeave", function() GameTooltip:Hide() end)

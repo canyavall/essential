@@ -97,7 +97,7 @@ end
 -- A future rename only needs to change DISPLAY_NAME / TOC / folder name; asset
 -- paths derive from ADDON automatically. SavedVariables intentionally keep the
 -- legacy names so existing user progress survives that migration.
-FLT.DISPLAY_NAME = FLT.DISPLAY_NAME or "Essential"
+FLT.DISPLAY_NAME = FLT.DISPLAY_NAME or "Essentials Forever"
 FLT.ASSET_ROOT = FLT.ASSET_ROOT or ("Interface\\AddOns\\" .. ADDON .. "\\Assets\\")
 
 FLT.SETS = {

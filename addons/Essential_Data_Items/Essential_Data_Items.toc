@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Item lists
+## Title: |cff66ccffEssentials Forever|r: Item lists
 ## Notes: Reputation and set rewards, reagent sources, gear names. Loaded only when a page needs them.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

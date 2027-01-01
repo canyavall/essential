@@ -276,7 +276,7 @@ function A.ReadReplicate(done)
     A.DB().lastScan[realmKey()] = now
     if A.OnScan then FLT.SafeCall("Auction", A.OnScan, now) end
     reading, lastRead = false, GetTime()
-    if FLT.Msg then FLT.Msg(string.format(L["Essential: auction prices updated for %d items."], n)) end
+    if FLT.Msg then FLT.Msg(string.format(L["Essentials Forever: auction prices updated for %d items."], n)) end
     if done then done(n) end
   end
   part(0)
@@ -317,7 +317,7 @@ function A.SyncButton()
   b:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT")
     GameTooltip:AddLine(L["Sync prices"])
-    GameTooltip:AddLine(L["Reads the whole auction house into Essential: tooltips, Gathering and Mobs use these prices. Blizzard allows one full scan every 15 minutes."], 1, 1, 1, true)
+    GameTooltip:AddLine(L["Reads the whole auction house into Essentials Forever: tooltips, Gathering and Mobs use these prices. Blizzard allows one full scan every 15 minutes."], 1, 1, 1, true)
     local last = A.LastScan()
     GameTooltip:AddLine(last and string.format(L["Last sync: %s"], date("%d.%m. %H:%M", last)) or L["Never synced on this realm."], 0.7, 0.7, 0.7)
     local S = FLT.AHScan
@@ -378,7 +378,7 @@ FLT.Ess.AuctionAPI = {
     end
     A.DB().lists[name] = list
     A.Settings().shopList, A.Settings().shopPanel = name, true -- the new list is the one shown at the auction house
-    if FLT.Msg then FLT.Msg(string.format(L["Essential: shopping list \"%s\" saved - it shows beside the auction house."], name)) end
+    if FLT.Msg then FLT.Msg(string.format(L["Essentials Forever: shopping list \"%s\" saved - it shows beside the auction house."], name)) end
     changed()
     if FLT.Ess.ShopPanel then FLT.Ess.ShopPanel.Update() end
   end,

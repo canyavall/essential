@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Tooltips
+## Title: |cff66ccffEssentials Forever|r: Tooltips
 ## Notes: Item, spell, player and creature tooltips as clear, coloured panels.
 ## Author: canya; FallenShard (PrettyTooltip, MIT)
 ## X-License: GPL-3.0-or-later

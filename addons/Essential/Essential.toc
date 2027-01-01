@@ -1,6 +1,6 @@
 ## Group: Essential
 ## Interface: 16001
-## Title: |cff66ccffEssential|r
+## Title: |cff66ccffEssentials Forever|r
 ## Notes: Based on OneForAll by Smoergi (GPL-3). All-in-one WoW Forever companion: dungeons, quests, loot, item sets and reputation rewards, Library Books, professions, talent planning, hunter pets and quality of life helpers.
 ## Author: canya (based on OneForAll by Smoergi)
 ## X-License: GPL-3.0-or-later

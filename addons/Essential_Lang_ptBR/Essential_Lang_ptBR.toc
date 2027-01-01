@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Portuguese
+## Title: |cff66ccffEssentials Forever|r: Portuguese
 ## Notes: Essential's texts in Portuguese. Loaded only when you pick this language in Essential's settings or your game client speaks it.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

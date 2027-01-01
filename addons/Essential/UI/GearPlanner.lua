@@ -998,7 +998,7 @@ function UI.CreateGearPlanner(parent)
   pawnCb:SetHitRectInsets(-30, 0, 0, 0) -- (the label counts as the switch too)
   pawnCb:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L["Use Pawn"], 1, 0.82, 0)
-    GameTooltip:AddLine(L["Your specs take the weights of Pawn's scale with the same name (e.g. \"Hunter: Beast Mastery\") - here, in tooltips, bags and loot rolls. A change in Pawn counts at once. A spec without such a scale keeps Essential's weights."], 1, 1, 1, true)
+    GameTooltip:AddLine(L["Your specs take the weights of Pawn's scale with the same name (e.g. \"Hunter: Beast Mastery\") - here, in tooltips, bags and loot rolls. A change in Pawn counts at once. A spec without such a scale keeps Essentials Forever's weights."], 1, 1, 1, true)
     GameTooltip:Show()
   end)
   pawnCb:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2288,7 +2288,7 @@ function UI.CreateGearPlanner(parent)
           local e = PW.found[id]
           if not e then
             e = { id = id, name = name, loc = loc, icon = icon, cid = cid, sub = sub, extra = true,
-              src = "|cff9d9d9d" .. L["no source in Essential"] .. "|r" }
+              src = "|cff9d9d9d" .. L["no source in Essentials Forever"] .. "|r" }
             PW.found[id] = e
           end
           out[#out + 1] = e

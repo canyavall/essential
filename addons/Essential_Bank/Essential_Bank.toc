@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Bank
+## Title: |cff66ccffEssentials Forever|r: Bank
 ## Notes: The bags and bank of every character of yours, anywhere, with a search over all of them.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

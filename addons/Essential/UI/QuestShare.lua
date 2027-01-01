@@ -352,7 +352,7 @@ local function createPopup()
   popup:SetClampedToScreen(true)
   popup:SetScript("OnDragStart", popup.StartMoving)
   popup:SetScript("OnDragStop", popup.StopMovingOrSizing)
-  if popup.TitleText then popup.TitleText:SetText(L["Essential - Share dungeon quests"]) end
+  if popup.TitleText then popup.TitleText:SetText(L["Essentials Forever - Share dungeon quests"]) end
   popup:HookScript("OnHide", function()
     if testMode then testMode = false; wipe(shareReplies); wipe(candidates) end
   end)
@@ -413,7 +413,7 @@ render = function()
   if not popup then createPopup() end
   local s = settings()
   popup.auto:SetChecked(s.popup)
-  if popup.TitleText and not testMode then popup.TitleText:SetText(L["Essential - Share dungeon quests"]) end
+  if popup.TitleText and not testMode then popup.TitleText:SetText(L["Essentials Forever - Share dungeon quests"]) end
   if testMode then
     popup.sub:SetText((currentDungeon and currentDungeon.name or "?") .. ": " .. L["test mode - nothing is shared."])
   elseif #candidates == 0 then
@@ -556,7 +556,7 @@ function FLT:QuestShareTest()
     candidates[#candidates + 1] = { quest = inLog[i], missing = { "Testplayer-A", "Testplayer-B" } }
   end
   render()
-  if popup.TitleText then popup.TitleText:SetText(L["Essential - Share dungeon quests"] .. " (TEST)") end
+  if popup.TitleText then popup.TitleText:SetText(L["Essentials Forever - Share dungeon quests"] .. " (TEST)") end
   popup:Show()
 end
 

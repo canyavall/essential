@@ -130,7 +130,7 @@ local function row(i)
     GameTooltip:AddLine(FLT.Name and FLT.Name(self.q.name) or self.q.name, 1, 0.82, 0.2)
     if self.q.objective then GameTooltip:AddLine(FLT.Name and FLT.Name(self.q.objective) or self.q.objective, 0.9, 0.9, 0.9, true) end
     if self.kind == "inside" then GameTooltip:AddLine(L["Starts inside the dungeon."], 0.4, 0.8, 1) end
-    GameTooltip:AddLine(L["Click: open the quest in Essential"], 0.6, 0.6, 0.6)
+    GameTooltip:AddLine(L["Click: open the quest in Essentials Forever"], 0.6, 0.6, 0.6)
     GameTooltip:Show()
   end)
   r:SetScript("OnLeave", function() GameTooltip:Hide() end)

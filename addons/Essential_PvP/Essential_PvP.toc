@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: PvP
+## Title: |cff66ccffEssentials Forever|r: PvP
 ## Notes: Who killed you and whom you killed in the open world, warnings when you meet them again, and who you know in a battleground.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

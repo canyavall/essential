@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Boss tactics
+## Title: |cff66ccffEssentials Forever|r: Boss tactics
 ## Notes: Short tactics for the bosses of Dungeons & Raids. Loaded only when a boss page needs them.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

@@ -605,7 +605,7 @@ local function sendToAuctionator()
   end
   table.sort(items, function(a, b) return a.id < b.id end)
   if #items == 0 then if FLT.Msg then FLT.Msg(L["Nothing to buy at the auction house."]) end return end
-  SU.SendShopping({ ah = items }, "Essential Crafting List", SU.ReportShopping("Essential Crafting List"))
+  SU.SendShopping({ ah = items }, "Essentials Forever Crafting List", SU.ReportShopping("Essentials Forever Crafting List"))
 end
 
 local function create()
@@ -666,7 +666,7 @@ local function create()
       GameTooltip:AddLine(L["Shows the list as one search with the amounts, to copy into TSM's Browse tab. Materials a vendor sells are left out."], 1, 1, 1, true)
     else
       GameTooltip:SetText(FLT.SkillUp.ShopLabel(), GOLD[1], GOLD[2], GOLD[3])
-      GameTooltip:AddLine(FLT.SkillUp.OwnText(L["Puts the missing materials into Auctionator as the shopping list \"Essential Crafting List\". Materials a vendor sells are left out."]), 1, 1, 1, true)
+      GameTooltip:AddLine(FLT.SkillUp.OwnText(L["Puts the missing materials into Auctionator as the shopping list \"Essentials Forever Crafting List\". Materials a vendor sells are left out."]), 1, 1, 1, true)
     end
     GameTooltip:Show()
   end)

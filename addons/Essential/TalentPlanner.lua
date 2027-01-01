@@ -433,7 +433,7 @@ function TC.Parse(text)
     local cls, rest = text:match("talentsforever%.com/(%a+)/%d+/([%w%-]+)")
     token, codes = cls, rest
   else
-    return nil, L["Paste a build link of talentsforever.com or wowforevertalents.com, or an Essential build string."]
+    return nil, L["Paste a build link of talentsforever.com or wowforevertalents.com, or an Essentials Forever build string."]
   end
   local classID = classByToken(token)
   if not classID then return nil, L["Unknown class in the build."] end
@@ -536,7 +536,7 @@ function TC.ShowImport(onImport)
   local f = codeWindow()
   f.readOnly, f.value = false, nil
   f.title:SetText(L["Import build"])
-  f.hint:SetText(L["Paste a build link of talentsforever.com or wowforevertalents.com, or an Essential build string (Ctrl+V)."])
+  f.hint:SetText(L["Paste a build link of talentsforever.com or wowforevertalents.com, or an Essentials Forever build string (Ctrl+V)."])
   f.eb:SetText(""); f.msg:SetText(""); f.go:Show(); f.sites:Show(); f.copyLink = false
   f.go:SetScript("OnClick", function()
     local err = onImport(f.eb:GetText())
@@ -700,7 +700,7 @@ function FLT:CreateTalentPlannerPanel(parent, opts)
   end
   imp:SetScript("OnEnter",function(self)
     GameTooltip:SetOwner(self,"ANCHOR_RIGHT"); GameTooltip:AddLine(L["Import build"],1,0.82,0)
-    GameTooltip:AddLine(L["Load a build from a talentsforever.com or wowforevertalents.com link, or an Essential build string."],1,1,1,true); GameTooltip:Show()
+    GameTooltip:AddLine(L["Load a build from a talentsforever.com or wowforevertalents.com link, or an Essentials Forever build string."],1,1,1,true); GameTooltip:Show()
   end)
   exp:SetScript("OnEnter",function(self)
     GameTooltip:SetOwner(self,"ANCHOR_RIGHT"); GameTooltip:AddLine(L["Export build"],1,0.82,0)

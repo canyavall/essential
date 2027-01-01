@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Quests
+## Title: |cff66ccffEssentials Forever|r: Quests
 ## Notes: The Quests tab: every quest, chains, items, quest items in bags, attunements; quest lines on item tooltips.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

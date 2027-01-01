@@ -70,7 +70,7 @@ class StaticTest(unittest.TestCase):
     def test_toc_metadata(self):
         with open(os.path.join(ESS, "Essential.toc"), encoding="utf-8") as fh:
             toc = fh.read()
-        self.assertIn("## Title: |cff66ccffEssential|r", toc)
+        self.assertIn("## Title: |cff66ccffEssentials Forever|r", toc)
         self.assertIn("## Group: Essential", toc)
         self.assertIn("## SavedVariables: OneForAllDB", toc)   # settings carry over from OneForAll
         self.assertIsNone(re.search(r"AddOns\\+OneForAll\\", toc))

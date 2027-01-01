@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Fishing
+## Title: |cff66ccffEssentials Forever|r: Fishing
 ## Notes: One-button fishing and the automatic lure.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

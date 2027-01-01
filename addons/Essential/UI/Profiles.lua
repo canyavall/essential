@@ -244,7 +244,7 @@ function P.Send(name, target)
   C_Timer.After(5, function()
     if outgoing[id] then
       outgoing[id] = nil
-      FLT.Msg(string.format(L["%s did not answer (offline, or no Essential 6.0.1 or newer)."], target))
+      FLT.Msg(string.format(L["%s did not answer (offline, or no Essentials Forever 6.0.1 or newer)."], target))
     end
   end)
 end
@@ -263,7 +263,7 @@ end
 local function received(sender, data)
   local p, name = decode(data)
   if not p then return end
-  UI.Confirm(string.format(L["|cffffd100%s|r sends you the Essential profile |cffffd100%s|r.\nSave it as a new profile? (Nothing changes until you switch to it.)"], short(sender), name),
+  UI.Confirm(string.format(L["|cffffd100%s|r sends you the Essentials Forever profile |cffffd100%s|r.\nSave it as a new profile? (Nothing changes until you switch to it.)"], short(sender), name),
     function()
       local saved = addProfile(name, p)
       FLT.Msg(string.format(L["Profile \"%s\" saved. Switch to it in Settings > Profiles."], saved))
@@ -422,14 +422,14 @@ end
 function P.Import()
   popup(L["Import profile"], L["Paste a profile text (Ctrl+V). It is saved as a new profile."], { box = "", okLabel = L["Import"], onOK = function(_, text)
     local p, name = decode(text)
-    if not p then FLT.Msg(L["That is not a Essential profile text."]); return false end
+    if not p then FLT.Msg(L["That is not an Essentials Forever profile text."]); return false end
     name = addProfile(name, p); changed()
     offerSwitch(name, string.format(L["Profile \"%s\" imported."], name))
   end })
 end
 function P.SendDialog()
   local name = P.Active()
-  popup(L["Send profile"], string.format(L["Sends the profile \"%s\" to a player who also uses Essential and has \"Receive shared profiles\" switched on. They are asked first and only get a copy."], name),
+  popup(L["Send profile"], string.format(L["Sends the profile \"%s\" to a player who also uses Essentials Forever and has \"Receive shared profiles\" switched on. They are asked first and only get a copy."], name),
     { input = (UnitExists and UnitExists("target") and UnitIsPlayer("target") and FLT.Str(UnitName("target"))) or "", okLabel = L["Send"],
       onOK = function(target)
         target = clean(target)

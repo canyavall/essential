@@ -790,7 +790,7 @@ function QUI.HookChainPopup()
           r:SetScript("OnEnter", function(self)
             if not (self.essQid and Q.Get(self.essQid)) then return end
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:AddLine(L["Click: open in Essential > Quests"], 0.8, 0.8, 0.8)
+            GameTooltip:AddLine(L["Click: open in Essentials Forever > Quests"], 0.8, 0.8, 0.8)
             GameTooltip:Show()
           end)
           r:SetScript("OnLeave", function() GameTooltip:Hide() end)

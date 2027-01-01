@@ -46,7 +46,7 @@ local function buildSample(host, key)
     local deco = CreateFrame("Frame", nil, s); deco:SetAllPoints(); deco:SetFrameLevel(s:GetFrameLevel() + 6)
     paints[#paints + 1] = UI.WindowFrame(deco, s).Paint
     -- the head
-    local name = text(s, "GameFontNormalLarge", "Essential", 17, true)
+    local name = text(s, "GameFontNormalLarge", UI.DISPLAY_NAME, 17, true)
     local line = flat(s, "BORDER", 5); line:SetHeight(1)
     paint(function() name:SetTextColor(1, 0.93, 0.80); line:SetVertexColor(look.rule[1], look.rule[2], look.rule[3], 0.8) end)
     -- the menu where this look has it

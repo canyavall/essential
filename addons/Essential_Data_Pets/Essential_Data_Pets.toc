@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Hunter pets
+## Title: |cff66ccffEssentials Forever|r: Hunter pets
 ## Notes: Pet families, abilities and tameable beasts. Loaded only when a page needs them.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

@@ -418,7 +418,7 @@ local function row(i)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:AddLine(FLT.Name and FLT.Name(e.name) or e.name, 1, 0.82, 0.2)
     if not e.main then GameTooltip:AddLine(string.format(L["A step towards: %s"], forNames(e)), 0.8, 0.8, 0.8, true) end
-    GameTooltip:AddLine(L["Click: open the quest in Essential"], 0.6, 0.6, 0.6)
+    GameTooltip:AddLine(L["Click: open the quest in Essentials Forever"], 0.6, 0.6, 0.6)
     if e.optional then GameTooltip:AddLine(L["Optional: a lead-in. You can take the next step without it."], 0.6, 0.85, 1, true) end
     GameTooltip:Show()
   end)

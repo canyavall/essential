@@ -904,7 +904,7 @@ function FLT._grimoireTip(owner, e)
   if #names > 0 then GameTooltip:AddLine(string.format(L["Sold by: %s"], table.concat(names, ", ")), 1, 1, 1, true) end
   local db = type(OneForAllCharDB) == "table" and OneForAllCharDB or {}
   if e.own and not (db.demonSeen or {})[e.demon] then
-    GameTooltip:AddLine(string.format(L["Summon your %s once so Essential knows what it has learned."], L[e.demon]), 0.65, 0.85, 1, true)
+    GameTooltip:AddLine(string.format(L["Summon your %s once so Essentials Forever knows what it has learned."], L[e.demon]), 0.65, 0.85, 1, true)
   end
   GameTooltip:Show()
 end
@@ -1021,7 +1021,7 @@ local function drawView(f)
   if st.mode == "pet" then
     f.title:SetText(L["Pet training"])
     f.sub:SetText(own and (petScanned() and L["What you can still learn for your pet, and where"]
-      or L["Open Beast Training once so Essential knows your ranks"]) or L["What the pet trainers teach, and where (your faction)"])
+      or L["Open Beast Training once so Essentials Forever knows your ranks"]) or L["What the pet trainers teach, and where (your faction)"])
     f.legend:Hide()
     refreshPet(f, c, own)
     return

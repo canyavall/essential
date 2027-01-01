@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: French
+## Title: |cff66ccffEssentials Forever|r: French
 ## Notes: Essential's texts in French. Loaded only when you pick this language in Essential's settings or your game client speaks it.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

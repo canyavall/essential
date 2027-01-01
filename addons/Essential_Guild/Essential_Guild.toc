@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Guild
+## Title: |cff66ccffEssentials Forever|r: Guild
 ## Notes: Your guild: who plays what and where, their professions and recipes, and the gear and talents of guild members you inspected.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

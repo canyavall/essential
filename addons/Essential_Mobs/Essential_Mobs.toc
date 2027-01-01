@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Mobs
+## Title: |cff66ccffEssentials Forever|r: Mobs
 ## Notes: The Mobs tab: what the mobs you kill drop and are worth. The Items tab: how to get an item: drops, crafting, quests, vendors.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

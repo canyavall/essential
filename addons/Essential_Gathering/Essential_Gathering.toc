@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Gathering
+## Title: |cff66ccffEssentials Forever|r: Gathering
 ## Notes: Farming: gold per hour from kills and gathering, herb, ore and fish nodes on the map and minimap, the tracking ring.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

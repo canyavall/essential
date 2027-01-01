@@ -807,7 +807,7 @@ local function bossTip(self)
   GameTooltip:AddLine(" ")
   -- left-click targets it, killed or not (6.2.17-beta23/24), OneForAll moves to Shift-click
   GameTooltip:AddLine((b.rare and not k) and L["Left-click: target and mark with a skull"] or L["Left-click: target"], 0.8, 0.8, 0.8)
-  GameTooltip:AddLine(L["Shift-click: open in Essential"], 0.8, 0.8, 0.8)
+  GameTooltip:AddLine(L["Shift-click: open in Essentials Forever"], 0.8, 0.8, 0.8)
   GameTooltip:AddLine(L["Right-click: show loot"], 0.8, 0.8, 0.8)
   GameTooltip:Show()
 end

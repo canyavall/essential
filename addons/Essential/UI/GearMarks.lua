@@ -207,7 +207,7 @@ local function hookBaganator()
   local api = Baganator and Baganator.API
   if baganator or not (api and api.RegisterCornerWidget) then return end
   baganator = api
-  pcall(api.RegisterCornerWidget, L["Essential: upgrade"], "oneforall_upgrade", function(t, details)
+  pcall(api.RegisterCornerWidget, L["Essentials Forever: upgrade"], "oneforall_upgrade", function(t, details)
     if not on() then return false end
     local id = details and (details.itemID or itemID(details.itemLink))
     if not id then return false end

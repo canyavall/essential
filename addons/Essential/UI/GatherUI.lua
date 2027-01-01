@@ -379,7 +379,7 @@ function UI.CreateTrainerPage(parent)
       if t[3] and t[3] ~= "" then GameTooltip:AddLine("<" .. t[3] .. ">", 0.8, 0.8, 0.8) end
       GameTooltip:AddLine(string.format("%s (%.1f, %.1f)", ZN(t[8]), t[6], t[7]), 0.85, 0.82, 0.74)
       if self.guess then
-        GameTooltip:AddLine(L["Which ranks this trainer teaches is not known yet - talk to them once and Essential remembers it."], 0.9, 0.7, 0.3, true)
+        GameTooltip:AddLine(L["Which ranks this trainer teaches is not known yet - talk to them once and Essentials Forever remembers it."], 0.9, 0.7, 0.3, true)
       else
         for k = 1, 4 do
           if math.floor(self.mask / BITS[k]) % 2 == 1 then GameTooltip:AddLine(string.format(L["%s (up to %d)"], L[_RANKS[k]], CAPS[k]), 1, 1, 1) end

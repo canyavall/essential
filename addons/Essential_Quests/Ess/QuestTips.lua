@@ -40,7 +40,7 @@ function T.Lines(itemID)
   -- OneForAll already prints its own leftover line for mob drops; do not say it twice
   local ofaLeftover = FLT.QoL and FLT.QoL.IsLeftoverQuestItem and FLT.QoL.IsLeftoverQuestItem(itemID)
   if verdict and not (verdict == "leftover" and ofaLeftover) then out[#out + 1] = { Q.VERDICT_TEXT[verdict], 1, 1, 1 } end
-  if #out > 0 and T.DB().altClick then out[#out + 1] = { L["Alt+click: open in Essential > Quests"], 0.5, 0.5, 0.5 } end
+  if #out > 0 and T.DB().altClick then out[#out + 1] = { L["Alt+click: open in Essentials Forever > Quests"], 0.5, 0.5, 0.5 } end
   return out
 end
 

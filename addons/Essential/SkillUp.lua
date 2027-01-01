@@ -94,7 +94,7 @@ if FLT.QoL and FLT.QoL.On then FLT.QoL.On("ahSource", SU.SourceChanged) end
 -- Shopping list panel beside the auction house (2026-12-22)
 function SU.OwnAH() local a = atr(); return a ~= nil and FLT.Ess ~= nil and a == FLT.Ess.AuctionAPI end
 -- a (translated) text that names Auctionator: Essential's own prices and lists are called by their name
-function SU.OwnText(s) return SU.OwnAH() and (s:gsub("Auctionator", "Essential")) or s end
+function SU.OwnText(s) return SU.OwnAH() and (s:gsub("Auctionator", FLT.DISPLAY_NAME)) or s end
 -- the label of the "send the shopping list" buttons
 function SU.ShopLabel(tgt)
   tgt = tgt or SU.ShoppingTarget()
@@ -1022,7 +1022,7 @@ function SU.TrainersFor(prof, rankName)
   return out
 end
 
--- Auctionator shopping list ("Essential Skill-Up"): exact searches with the amount
+-- Auctionator shopping list ("Essentials Forever Skill-Up"): exact searches with the amount
 -- (plan.ah = { { id, n } }; the Profit page passes its own list and name, 6.2.6-beta28).
 -- 6.2.7-beta3 (user 13.11.: "pruefen ob der skill up guide das richtig uebergibt"): Auctionator searches by name, and an
 -- item the client has not loaded yet has none - it fell out of the list without a word. Missing names are requested and
@@ -1093,7 +1093,7 @@ function SU.SendToAuctionator(plan, listName, done, tries)
       if s then terms[#terms + 1] = s end
     end
   end
-  local ok = #terms > 0 and pcall(a.CreateShoppingList, CALLER, listName or "Essential Skill-Up", terms) or false
+  local ok = #terms > 0 and pcall(a.CreateShoppingList, CALLER, listName or "Essentials Forever Skill-Up", terms) or false
   if done then done(ok, missing, SU.OwnAH() and "essential" or nil) end
   return ok
 end

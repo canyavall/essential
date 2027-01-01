@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cff66ccffEssential|r: Collections
+## Title: |cff66ccffEssentials Forever|r: Collections
 ## Notes: The Collections page: library books, writs, pets and mounts.
 ## Author: canya
 ## X-License: GPL-3.0-or-later

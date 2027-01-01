@@ -163,7 +163,7 @@ function UI.CreateDungeonMap(parent, compact)
         end
         bg:SetAlpha(v / 100); alphaVal:SetText(("%d%%"):format(v))
       end)
-      alphaNew = UI.NewMark(pop, string.format(L["New in Essential %s."], "6.17.0"))
+      alphaNew = UI.NewMark(pop, string.format(L["New in Essentials Forever %s."], "6.17.0"))
     end
     miniCB = row(L["Smaller dungeon map"], function(self)
       local Q, on, d = FLT.QoL, self:GetChecked() and true or false, dungeon

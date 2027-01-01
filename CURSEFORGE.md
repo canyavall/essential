@@ -1,4 +1,4 @@
-# Essential
+# Essentials Forever
 
 An all-in-one companion for **WoW Forever**, in one window. You get dungeons, quests, gear, professions, your guild and more. Every part beyond the core is its own addon, so you can turn off what you don't use (Settings > Modules).
 
@@ -6,7 +6,7 @@ An all-in-one companion for **WoW Forever**, in one window. You get dungeons, qu
 
 ## What's inside
 
-**Essential (core)**
+**Essentials Forever (core)**
 - **Armory and Gear Planner:** your gear, suggested upgrades per slot in categories (raid, dungeon, PvP, auction, quests, reputation, crafted, world drops). Ranks gear for Raids & dungeons, PvP or World farming. Includes a wishlist, cheap upgrades and a BiS list.
 - **Talents:** plan and share builds.
 - **Dungeons & Raids:** bosses, loot, quests, maps, boss tactics, your runs and a "Worth it?" view.
@@ -37,11 +37,11 @@ An all-in-one companion for **WoW Forever**, in one window. You get dungeons, qu
 
 ## Requirements
 - WoW Forever.
-- Optional: EllesmereUI (Essential takes its font and accent colour), Baganator.
+- Optional: EllesmereUI (Essentials Forever takes its font and accent colour), Baganator.
 
 ## Commands
 - `/ess` opens the window.
 - `/ess look ember|grove|onyx|classic` changes the look.
 
 ## Credits and licence
-Essential is based on **OneForAll** by Smoergi and is released under the **GPL-3.0-or-later**. The tooltips come from **PrettyTooltip** by FallenShard (MIT). Quest data comes from QuestieDB. The full list of sources and their licences is in `Essential/THIRD_PARTY_LICENSES.txt`, and the GPL text is in `Essential/LICENSE.txt`.
+Essentials Forever is based on **OneForAll** by Smoergi and is released under the **GPL-3.0-or-later**. The tooltips come from **PrettyTooltip** by FallenShard (MIT). Quest data comes from QuestieDB. The full list of sources and their licences is in `Essential/THIRD_PARTY_LICENSES.txt`, and the GPL text is in `Essential/LICENSE.txt`.

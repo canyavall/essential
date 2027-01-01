@@ -19,7 +19,7 @@ MM.LIST = {
     desc = N"Every quest with chains, items and where to go; quest items in your bags; attunements; quest lines on item tooltips.",
     usedBy = { N"Dungeons & Raids: the Quest details and Go to Attunements buttons" } },
   { key = "auction", folder = "Essential_Auction", label = N"Auction", icon = "Interface\\Icons\\INV_Misc_Coin_02", page = "essauction",
-    desc = N"Auction house prices from full scans: the Auction tab, the auction house's Essential tab and prices on tooltips.",
+    desc = N"Auction house prices from full scans: the Auction tab, the auction house's Essentials Forever tab and prices on tooltips.",
     usedBy = { N"Armory: Cheap Upgrades", N"Professions: Skill-Up costs and the Favor calculator", N"Dungeons: the value of a run's loot" } },
   { key = "gathering", folder = "Essential_Gathering", label = N"Farming", icon = "Interface\\Icons\\INV_Misc_Flower_02", page = "essgather",
     desc = N"Gold per hour from kills and gathering, herb, ore and fish nodes on the map and minimap, the tracking ring.",
@@ -214,7 +214,7 @@ function MM.CreatePage(parent)
   local head = UI.PageHeader(panel, { x = 0, y = 0, right = 46, placeholder = L["Search..."],
     onSearch = function(t) panel.text = t; panel.view = nil; if panel.Refresh then panel:Refresh() end end })
   local function mainHead() head:Set("Interface\\Icons\\INV_Misc_Gear_02", L["Modules"],
-    L["Turn parts of Essential on or off. Some change at once; the others are not loaded at all while off and need a reload."]) end
+    L["Turn parts of Essentials Forever on or off. Some change at once; the others are not loaded at all while off and need a reload."]) end
   panel.text = ""
 
   -- the reload bar: only while a change waits for it

@@ -52,7 +52,7 @@ local function build()
   f.help:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L["Help guild members swap"], 1, 0.82, 0)
     GameTooltip:AddLine(L["Guild members on another layer who ask are invited to your group by itself. Never in combat, in a dungeon, on a flight, in a raid or with a full group."], 1, 1, 1, true)
-    GameTooltip:AddLine(L["While this is on, guild members with Essential see your layer and zone."], 0.75, 0.75, 0.75, true); GameTooltip:Show()
+    GameTooltip:AddLine(L["While this is on, guild members with Essentials Forever see your layer and zone."], 0.75, 0.75, 0.75, true); GameTooltip:Show()
   end)
   f.help:SetScript("OnLeave", function() GameTooltip:Hide() end)
   f.ls = CreateFrame("Frame", nil, f.foot); f.ls:SetSize(w, 48); f.ls:SetPoint("TOPLEFT", 0, -32)
@@ -92,7 +92,7 @@ function Y.Paint()
   local why = not phase and Y.Hindrance()
   f.go:SetLabel(phase == "joined" and L["Leave group"] or phase == "moved" and L["Leave group"] or phase and L["Stop asking"] or L["Swap with guild"])
   f.go:SetEnabled(not why); f.go:SetLook(not why); f.go:SetGreen(not why and (not phase or phase == "moved"))
-  local text = note or why or (phase and string.format(L[WORK[phase] or ""], helper or "?")) or L["Asks guild members with Essential, not in chat."]
+  local text = note or why or (phase and string.format(L[WORK[phase] or ""], helper or "?")) or L["Asks guild members with Essentials Forever, not in chat."]
   if why and not phase then text = why end
   f.note:SetText(text)
   local c = phase == "moved" and GREEN or phase and GOLD or GREY
@@ -116,7 +116,7 @@ function Y.Paint()
   end
   if #list > ROWS then f.rows[ROWS].name:SetText(string.format(L["+%d more"], #list - ROWS + 1)); f.rows[ROWS].zone:SetText(""); f.rows[ROWS].state:SetText("") end
   f.empty:SetShown(#list == 0)
-  f.empty:SetText(L["Nobody seen yet. Members need Essential with \"Help guild members swap\" on."])
+  f.empty:SetText(L["Nobody seen yet. Members need Essentials Forever with \"Help guild members swap\" on."])
 
   local ls = layerSwap()
   local y = -196 - math.max(1.5, math.min(ROWS, #list)) * ROW_H - 8

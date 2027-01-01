@@ -1574,7 +1574,7 @@ function UI.ShowBugReport()
   elseif GetAddOnMetadata then ver = GetAddOnMetadata(ADDON, "Version") end
   local class = UnitClass and UnitClass("player")
   local level = UnitLevel and UnitLevel("player")
-  local lines = { string.format("Essential %s | %s | Level %s | %s", tostring(ver or "?"), tostring(class or "?"),
+  local lines = { string.format("Essentials Forever %s | %s | Level %s | %s", tostring(ver or "?"), tostring(class or "?"),
     tostring(level or "?"), GetLocale and GetLocale() or "?") }
   local errs = type(OneForAllDB) == "table" and OneForAllDB.errors
   if type(errs) == "table" and #errs > 0 then

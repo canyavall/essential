@@ -127,7 +127,7 @@ function UI.CreateAttunements(parent)
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       GameTooltip:SetText(self.title or "", 1, 0.82, 0.20)
       if self.loc and (self.loc.label or self.loc.name) then GameTooltip:AddLine(self.loc.label or self.loc.name, 0.92, 0.90, 0.84, true) end
-      GameTooltip:AddLine(L["Open the world map and mark this location with the golden Essential pin."], 0.72, 0.72, 0.72, true)
+      GameTooltip:AddLine(L["Open the world map and mark this location with the golden Essentials Forever pin."], 0.72, 0.72, 0.72, true)
       GameTooltip:Show()
     end)
     r.map:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -294,7 +294,7 @@ function UI.CreateAttunements(parent)
       add(L["What it is"], e.key.summary)
       local names = cache.attunedNames or {}
       if IsInGuild and IsInGuild() then
-        add(string.format(L["In your guild (%d):"], #names), #names > 0 and table.concat(names, "\n") or ("|cff9d9d9d" .. L["nobody yet (only members with Essential are seen)"] .. "|r"))
+        add(string.format(L["In your guild (%d):"], #names), #names > 0 and table.concat(names, "\n") or ("|cff9d9d9d" .. L["nobody yet (only members with Essentials Forever are seen)"] .. "|r"))
       end
     else
       local s = n.step
@@ -473,7 +473,7 @@ function UI.CreateAttunements(parent)
     for k = nLines + 1, #lines do lines[k]:Hide() end
     y = ry + VG - 10
     det.hint:ClearAllPoints(); det.hint:SetPoint("TOPLEFT", 4, y); det.hint:SetWidth(W - 12)
-    det.hint:SetText(L["Green = done, blue = in your quest log, gold = your next step. The blue number: guild members (with Essential) at that step, the green one on the key: who has it."])
+    det.hint:SetText(L["Green = done, blue = in your quest log, gold = your next step. The blue number: guild members (with Essentials Forever) at that step, the green one on the key: who has it."])
     y = y - 34
     dchild:SetHeight(math.max(1, -y))
     -- the step on the right: the one picked before, else your next step, else the key

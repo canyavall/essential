@@ -295,7 +295,7 @@ end
 local function tooltip(self)
   GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
   GameTooltip:AddLine(L["Scan auction"])
-  GameTooltip:AddLine(L["Reads the whole auction house into Essential: tooltips, Gathering, Mobs, Cheap Upgrades and the Merchant's Favor calculator use these prices."], 1, 1, 1, true)
+  GameTooltip:AddLine(L["Reads the whole auction house into Essentials Forever: tooltips, Gathering, Mobs, Cheap Upgrades and the Merchant's Favor calculator use these prices."], 1, 1, 1, true)
   GameTooltip:AddLine(L["Blizzard allows a full scan only once every 15 minutes, for all addons together. A full scan of another addon is read along."], 0.7, 0.7, 0.7, true)
   local age = AS.Age()
   GameTooltip:AddLine(age and string.format(L["Last scan here: %s ago"], fmtAge(age)) or L["No scan here yet."], 1, 0.82, 0)

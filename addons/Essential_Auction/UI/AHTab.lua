@@ -87,9 +87,9 @@ local function build()
   local box = CreateFrame("Frame", nil, content); box:SetSize(440, 362); box:SetPoint("CENTER", 0, 10)
   inset(box, "auctionhouse-background-index")
 
-  local title = txt(box, "GameFontNormalHuge"); title:SetPoint("TOP", 0, -24); title:SetText("Essential")
+  local title = txt(box, "GameFontNormalHuge"); title:SetPoint("TOP", 0, -24); title:SetText(FLT.DISPLAY_NAME)
   local sub = txt(box, "GameFontHighlight"); sub:SetPoint("TOP", title, "BOTTOM", 0, -10); sub:SetWidth(380); sub:SetWordWrap(true)
-  sub:SetText(L["Reads the whole auction house into Essential: tooltips, Gathering, Mobs, Cheap Upgrades and the Merchant's Favor calculator use these prices."])
+  sub:SetText(L["Reads the whole auction house into Essentials Forever: tooltips, Gathering, Mobs, Cheap Upgrades and the Merchant's Favor calculator use these prices."])
 
   local AS = FLT.AHScan
   scanBtn = AS and AS.MakeButton and AS.MakeButton(box, true)
@@ -97,8 +97,8 @@ local function build()
   status = txt(box, "GameFontHighlightSmall", { 0.8, 0.8, 0.8 }); status:SetWordWrap(true); status:SetWidth(380)
   status:SetPoint("TOP", scanBtn or sub, "BOTTOM", 0, -8)
 
-  local head = txt(box, "GameFontNormal"); head:SetPoint("TOP", status, "BOTTOM", 0, -24); head:SetText(L["Open in Essential"])
-  local a = link(box, N"Auction prices", N"Essential's Auction tab: the prices of every item, their history and your shopping lists.", openAuction)
+  local head = txt(box, "GameFontNormal"); head:SetPoint("TOP", status, "BOTTOM", 0, -24); head:SetText(L["Open in Essentials Forever"])
+  local a = link(box, N"Auction prices", N"Essentials Forever's Auction tab: the prices of every item, their history and your shopping lists.", openAuction)
   a:SetPoint("TOP", head, "BOTTOM", 0, -8)
   local c = link(box, N"Armory: Cheap Upgrades", N"Gear on sale that is an upgrade for you, cheapest first (Armory > Gear Planner > Cheap Upgrades).", openCheap)
   c:SetPoint("TOP", a, "BOTTOM", 0, -6)
@@ -153,7 +153,7 @@ local function makeTab()
   local ok, b = pcall(CreateFrame, "Button", "OneForAllAHTab", ah, "AuctionHouseFrameDisplayModeTabTemplate")
   if not (ok and b) then return end
   tab, own = b, true
-  tab:SetText("Essential")
+  tab:SetText(FLT.DISPLAY_NAME)
   if PanelTemplates_TabResize then pcall(PanelTemplates_TabResize, tab, 20, nil, 70) end
   -- the last tab that is not ours: the template's OnLoad puts the new tab into ah.Tabs itself (6.7.1, "Cannot anchor to itself" -
   -- no OFA tab for players without Auctionator / TSM)
@@ -169,7 +169,7 @@ local function makeTab()
     if ah.SetDisplayMode then pcall(ah.SetDisplayMode, ah, {}) end -- (the game's page frames hidden)
     for _, t in ipairs(tabs) do if PanelTemplates_DeselectTab then pcall(PanelTemplates_DeselectTab, t) end end
     if PanelTemplates_SelectTab then pcall(PanelTemplates_SelectTab, self) end
-    if ah.SetTitle then pcall(ah.SetTitle, ah, "Essential") end
+    if ah.SetTitle then pcall(ah.SetTitle, ah, FLT.DISPLAY_NAME) end
     content:Show()
   end)
   -- one of the game's tabs: ours deselected, its page back
