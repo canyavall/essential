@@ -27,6 +27,9 @@ GetBattlefieldStatus = function(i) return QUEUE[i][1], QUEUE[i][2] end
 GetBattlefieldTimeWaited = function(i) return QUEUE[i][3] end
 GetBattlefieldEstimatedWaitTime = function(i) return QUEUE[i][4] end
 GetBattlefieldPortExpiration = function(i) return QUEUE[i][5] end
+STANDING = 1000
+C_Reputation = { GetFactionDataByID = function(id) return id == 729 and { factionID = 729, currentStanding = STANDING } or nil end }
+function GAIN(n) STANDING = STANDING + n; EV("UPDATE_FACTION") end
 C_Timer = { After = function(_, fn) fn() end, NewTicker = function() return { Cancel = function() end } end }
 FLT.SafeCall = function(_, fn, ...) return fn(...) end
 OneForAllDB = {}
@@ -88,8 +91,8 @@ class BattleTimersTest(unittest.TestCase):
           FACTION_STANDING_INCREASED = "Reputation with %s increased by %d."
           POI = {}; GO("pvp", 30)
           POI = { [1378] = 12, [1353] = 1 }; EV("AREA_POIS_UPDATED")   -- Horde takes Iceblood Tower, Alliance a bunker
-          EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by 100.")
-          EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "You gain 5 honor.")
+          EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by 100. (+10.0 bonus)")
+          GAIN(100)
           T.Update()
           local f, reps = T._frame(), {}
           for _, row in ipairs(T.Rows()) do reps[#reps + 1] = row.name .. "=" .. tostring(row.rep) end
@@ -111,7 +114,7 @@ class BattleTimersTest(unittest.TestCase):
           CLOCK = CLOCK + 201; POI = { [99] = 1 }; EV("AREA_POIS_UPDATED")               -- the tower burns
           for i, n in ipairs({ 100, 100, 125 }) do                      -- (the first with the tower, the others a minute later)
             if i == 2 then CLOCK = CLOCK + 60 end
-            EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by " .. n .. ".")
+            GAIN(n)
           end
           T.Update()
           local c, f = T.RepCounts(), T._frame()
@@ -127,7 +130,7 @@ class BattleTimersTest(unittest.TestCase):
           local T = FLT.Ess.BattleTimers
           UnitFactionGroup = function() return "Horde" end
           FACTION_STANDING_INCREASED = "Reputation with %s increased by %d."
-          local function gain(n) EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by " .. n .. ".") end
+          local gain = GAIN
           POI = { [99] = 1 }; GO("pvp", 30)
           POI = { [99] = 1, [1378] = 12 }; EV("AREA_POIS_UPDATED")
           CLOCK = CLOCK + 300; gain(250)                                 -- the line just before the map

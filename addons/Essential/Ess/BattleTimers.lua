@@ -76,15 +76,6 @@ local function mine()
   return f == "Alliance" and "A" or f == "Horde" and "H" or nil
 end
 
--- "Reputation with Stormpike Guard increased by 100." -> 100 (the game's own text, so every language)
-function T.Gained(text)
-  if type(text) ~= "string" then return nil end
-  local fmt = type(FACTION_STANDING_INCREASED) == "string" and FACTION_STANDING_INCREASED or "Reputation with %s increased by %d."
-  local pat = "^" .. fmt:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.-)"):gsub("%%d", "(%%d+)")
-  local _, n = text:match(pat)
-  return tonumber(n)
-end
-
 -- a base's timer is gone: one of ours that ran out (give or take the map's lag) was taken / destroyed - counted for the list
 local function finish(key)
   local t = cur.timers[key]
@@ -98,7 +89,7 @@ local function finish(key)
     cur.claim = { kind = t.kind, at = now, sum = 0 }
     for _, g in ipairs(cur.pending or {}) do
       if now - g.at <= T.CLAIM then
-        o.other.rep, cur.un[g.gain] = o.other.rep - g.gain, cur.un[g.gain] - 1
+        o.other.rep, cur.un[g.kind] = o.other.rep - g.gain, cur.un[g.kind] - 1
         T.Claim(g.gain)
       end
     end
@@ -134,7 +125,51 @@ end
 function T.RepCounts()
   local d, g = cur and cur.done or {}, cur and cur.un or {} -- (un: the gains no tower or graveyard took)
   local tw, gy = d.tower or 0, d.gy or 0
-  return { tower = tw, gy = gy, mine = g[100] or 0, captain = g[125] or 0, general = g[389] or 0, cmd = g[12] or 0 }
+  return { tower = tw, gy = gy, mine = g.mine or 0, captain = g.captain or 0, general = g.general or 0, cmd = g.cmd or 0 }
+end
+
+-- Alterac Valley's faction of your side; a change of its standing is a gain (2027-01-01: the chat lines were never read - "we killed
+-- captains and destroyed towers and still we show 0" - the standing itself works in every language and with every bonus)
+local AV_FACTION = { A = 730, H = 729 }
+function T.ReadRep()
+  if not (cur and cur.rules.rep and C_Reputation and C_Reputation.GetFactionDataByID) then return false end
+  local id = AV_FACTION[mine() or ""]
+  local f = id and call(C_Reputation.GetFactionDataByID, id)
+  local v = type(f) == "table" and num(f.currentStanding)
+  if not v then return false end
+  local was = cur.standing
+  cur.standing = v
+  if not was or v <= was then return false end
+  T.AddGain(v - was)
+  return true
+end
+-- the objective a gain not taken by a tower / graveyard was, by its size (give or take 12 %: racial and other bonuses)
+local function kindOf(gain)
+  for _, p in ipairs(AV_REP) do
+    if p[3] ~= "tower" and p[3] ~= "gy" and math.abs(gain - p[2]) <= p[2] * 0.12 then return p[3] end
+  end
+  return "rest"
+end
+function T.AddGain(gain)
+  cur.earned = (cur.earned or 0) + gain
+  local o, now = T.Objectives(), GetTime()
+  cur.un = cur.un or {}
+  if cur.claim and now - cur.claim.at <= T.CLAIM then T.Claim(gain)
+  else
+    local k = kindOf(gain)
+    o.other.rep = o.other.rep + gain
+    cur.un[k] = (cur.un[k] or 0) + 1
+    cur.pending = cur.pending or {}
+    table.insert(cur.pending, { gain = gain, at = now, kind = k })
+  end
+  -- (2027-01-01, user: "we got 275 when picking the first fort" - the guides' numbers are wrong: every gain is kept with what
+  -- happened just before it, so the real values can be read from the SavedVariables, ess.battleTimers.repLog)
+  local s, lb, bg = T.Settings(), cur.lastBase, cur.lastMsg
+  s.repLog = s.repLog or {}
+  table.insert(s.repLog, 1, { at = date and date("%Y-%m-%d %H:%M:%S") or "", gain = gain, line = cur.repLine,
+    base = lb and string.format("%s (%s) %ds ago, timer left %s", tostring(lb.name), tostring(lb.side), math.floor(now - lb.at), tostring(lb.early)) or nil,
+    msg = bg and string.format("%s %ds ago", bg.text, math.floor(now - bg.at)) or nil })
+  while #s.repLog > 60 do table.remove(s.repLog) end
 end
 
 -- the bases -------------------------------------------------------------------------------------------------------------------
@@ -380,7 +415,7 @@ end
 -- events ----------------------------------------------------------------------------------------------------------------------
 local ev = CreateFrame("Frame")
 local INSIDE = { "AREA_POIS_UPDATED", "UPDATE_UI_WIDGET", "START_TIMER", "CHAT_MSG_BG_SYSTEM_NEUTRAL", "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORDE",
-  "CHAT_MSG_COMBAT_FACTION_CHANGE" }
+  "CHAT_MSG_COMBAT_FACTION_CHANGE", "UPDATE_FACTION" }
 function T.Enter()
   test = nil
   local inside = IsInInstance and select(2, IsInInstance()) == "pvp"
@@ -393,7 +428,7 @@ function T.Enter()
     cur = rules and { rules = rules, zone = FLT.Str(name) or "?", timers = {}, bases = {} } or nil
   end
   for _, e in ipairs(INSIDE) do pcall(cur and ev.RegisterEvent or ev.UnregisterEvent, ev, e) end
-  if cur then T.ReadBases(); T.ReadScore() end
+  if cur then T.ReadBases(); T.ReadScore(); T.ReadRep() end
   T.ReadQueue(); T.Update()
 end
 function T.OnEvent(event, a, b)
@@ -411,28 +446,10 @@ function T.OnEvent(event, a, b)
     if not id or not (id == R.score or R.flags and (id == R.flags.A or id == R.flags.H)) then return end
     T.ReadScore()
   elseif event == "CHAT_MSG_COMBAT_FACTION_CHANGE" then
-    local gain = cur.rules.rep and T.Gained(FLT.Str(a))
-    if not gain then return end
-    cur.earned = (cur.earned or 0) + gain
-    cur.gains = cur.gains or {}
-    cur.gains[gain] = (cur.gains[gain] or 0) + 1
-    local o, now = T.Objectives(), GetTime()
-    if cur.claim and now - cur.claim.at <= T.CLAIM then T.Claim(gain)
-    else
-      o.other.rep = o.other.rep + gain
-      cur.un = cur.un or {}
-      cur.un[gain] = (cur.un[gain] or 0) + 1
-      cur.pending = cur.pending or {}
-      table.insert(cur.pending, { gain = gain, at = now })
-    end
-    -- (2027-01-01, user: "we got 275 when picking the first fort" - the guides' numbers are wrong: every gain is kept with what
-    -- happened just before it, so the real values can be read from the SavedVariables, ess.battleTimers.repLog)
-    local s, lb, bg = T.Settings(), cur.lastBase, cur.lastMsg
-    s.repLog = s.repLog or {}
-    table.insert(s.repLog, 1, { at = date and date("%Y-%m-%d %H:%M:%S") or "", gain = gain, line = FLT.Str(a),
-      base = lb and string.format("%s (%s) %ds ago, timer left %s", tostring(lb.name), tostring(lb.side), math.floor(GetTime() - lb.at), tostring(lb.early)) or nil,
-      msg = bg and string.format("%s %ds ago", bg.text, math.floor(GetTime() - bg.at)) or nil })
-    while #s.repLog > 60 do table.remove(s.repLog) end
+    cur.repLine = FLT.Str(a) -- (only for the log: its wording differs, with bonuses "(+27.5 bonus)")
+    return
+  elseif event == "UPDATE_FACTION" then
+    if not T.ReadRep() then return end
   elseif event == "START_TIMER" then
     b = num(b)
     if num(a) ~= 0 or not b or b <= 0 then return end -- (0: the start of a battleground)
