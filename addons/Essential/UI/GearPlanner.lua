@@ -1983,11 +1983,20 @@ function UI.CreateGearPlanner(parent)
       GameTooltip:Show()
     end)
     r.pro:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    r.chain = UI.GoldButton(r, L["Chain"], 56, 20, nil, 11); r.chain:SetPoint("RIGHT", r.star, "LEFT", -8, 0)
-    r.chain:SetScript("OnClick", function() FLT.ShowQuestChain(r.e.qid) end)
+    -- a quest's reward: the quest icon opens it in Quests (its chain is shown there); 2027-01-01, user: "remove the dialog and show
+    -- only the icon for quest, on click in any case, show me the quest in quests page" (was a "Chain" button and the chain popup)
+    r.chain = CreateFrame("Button", nil, r); r.chain:SetSize(20, 20); r.chain:SetPoint("RIGHT", r.star, "LEFT", -42, 0)
+    r.chain.tex = r.chain:CreateTexture(nil, "ARTWORK"); r.chain.tex:SetAllPoints(); FLT.SetTex(r.chain.tex, "Interface\\GossipFrame\\AvailableQuestIcon")
+    r.chain:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+    r.chain:SetScript("OnClick", function()
+      local qid, QUI = r.e and r.e.qid, FLT.Ess and FLT.Ess.QuestsUI
+      if not qid then return end
+      if QUI and QUI.OpenQuest then QUI.OpenQuest(qid) else FLT.ShowQuestChain(qid) end -- (Quests module off: the old popup)
+    end)
     r.chain:SetScript("OnEnter", function(self)
-      GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L["Quest chain"], 1, 0.82, 0)
-      GameTooltip:AddLine(string.format(L["%d quests up to this reward. Click to see them all."], self.steps or 0), 1, 1, 1, true); GameTooltip:Show()
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L["Quest"], 1, 0.82, 0)
+      if (self.steps or 0) > 1 then GameTooltip:AddLine(string.format(L["Quest chain: %d quests up to this reward."], self.steps), 1, 1, 1, true) end
+      GameTooltip:AddLine(L["Click to open it in Quests."], 0.6, 0.8, 1, true); GameTooltip:Show()
     end)
     r.chain:SetScript("OnLeave", function() GameTooltip:Hide() end)
     r.name = newText(r, "GameFontHighlight"); r.name:SetPoint("TOPLEFT", 44, -5)
@@ -2581,7 +2590,7 @@ function UI.CreateGearPlanner(parent)
         local atlas = r.go.raid and "raid" or "dungeon"
         for _, t in ipairs({ r.go.tex, r.go.hl }) do if t.SetAtlas then pcall(t.SetAtlas, t, atlas) end end
       end
-      r.chain:SetShown(steps > 1); r.chain.steps = steps
+      r.chain:SetShown(e.qid and not e.dq and true or false); r.chain.steps = steps
       local crafted = e.prof and not d and not e.qid
       r.pro:SetShown(crafted and true or false)
       if crafted then FLT.SetTex(r.pro.tex, FLT.PROFESSION_ICONS and FLT.PROFESSION_ICONS[e.prof] or "Interface\\Icons\\INV_Misc_QuestionMark") end
