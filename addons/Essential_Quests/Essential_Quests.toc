@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Quests
+## Notes: The Quests tab: every quest, chains, items, quest items in bags, attunements; quest lines on item tooltips.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## X-Essential-Module: Quests
+
+Ess\Data\QuestDB.lua
+Ess\QuestCore.lua
+Ess\QuestTags.lua
+Ess\QuestsUI.lua
+Ess\QuestTips.lua

@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Hunter pets
+## Notes: Pet families, abilities and tameable beasts. Loaded only when a page needs them.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## LoadOnDemand: 1
+
+Data\HunterPets.lua
+Data\HunterPetSpells.lua
+Data\HunterPetTames.lua
+Data\HunterPetTeachers.lua

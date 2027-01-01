@@ -1,0 +1,25 @@
+{
+ "_": "tools/bench.py --check fails when an addon's files take more memory than this (MB, before ADDON_LOADED) or a case in bench_cases.lua goes over its budget_ms. Raise a number on purpose, with the reason in the commit.",
+ "addon_mb": {
+  "Essential": 20,
+  "Essential_Quests": 3.5,
+  "Essential_Auction": 0.5,
+  "Essential_Sparkles": 0.5,
+  "Essential_Gathering": 0.5,
+  "Essential_Inspect": 0.3,
+  "Essential_Guild": 0.3,
+  "Essential_PvP": 0.3,
+  "Essential_Mobs": 0.3,
+  "Essential_DropData": 3.5,
+  "Essential_Data_Items": 3,
+  "Essential_Data_Bosses": 0.5,
+  "Essential_Data_Pets": 1.2,
+  "Essential_Lang_deDE": 2.5,
+  "Essential_Lang_frFR": 2.5,
+  "Essential_Lang_esES": 2.5,
+  "Essential_Lang_ptBR": 2.5,
+  "Essential_Books": 0.3,
+  "Essential_Bank": 0.3,
+  "Essential_Fishing": 0.3
+ }
+}

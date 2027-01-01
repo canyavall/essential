@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Mobs
+## Notes: The Mobs tab: what the mobs you kill drop and are worth. The Items tab: how to get an item: drops, crafting, quests, vendors.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## OptionalDeps: Essential_Auction
+## X-Essential-Module: Mobs
+
+Ess\Mobs.lua
+Ess\MobsUI.lua
+Ess\ItemSources.lua
+Ess\Drops.lua
+Ess\DropsUI.lua

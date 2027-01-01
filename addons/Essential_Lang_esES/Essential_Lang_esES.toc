@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Spanish
+## Notes: Essential's texts in Spanish. Loaded only when you pick this language in Essential's settings or your game client speaks it.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## LoadOnDemand: 1
+
+esES.lua
+Names_esES.lua

@@ -1,0 +1,47 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Tooltips
+## Notes: Item, spell, player and creature tooltips as clear, coloured panels.
+## Author: canya; FallenShard (PrettyTooltip, MIT)
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## OptionalDeps: Questie, EllesmereUI, LibSharedMedia-3.0
+## X-Essential-Module: Tooltips
+
+Core\Util.lua
+Core\Palette.lua
+Core\Settings.lua
+Core\TooltipPlacement.lua
+Locale\Locale.lua
+Locale\English.lua
+Locale\deDE.lua
+Locale\esES.lua
+Locale\esMX.lua
+Locale\frFR.lua
+Locale\Portuguese.lua
+Game\Game.lua
+Game\TooltipData.lua
+Data\Schools.lua
+Data\Stats.lua
+Data\Imbues.lua
+Panel\Layout.lua
+Panel\Render.lua
+Tooltips\Item.lua
+Tooltips\Spell.lua
+Tooltips\Object.lua
+Tooltips\Unit.lua
+Tooltips\Aura.lua
+Tooltips\Imbue.lua
+Tooltips\Quest.lua
+Tooltips\Macro.lua
+Tooltips\PetAction.lua
+Tooltips\Collection.lua
+Tooltips\Minimap.lua
+Tooltips\FlightPath.lua
+Tooltips\Mail.lua
+Integration\Native.lua
+Integration\Placement.lua
+Integration\Hooks.lua
+Ess\PrettyTips.lua

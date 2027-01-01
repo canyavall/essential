@@ -1,0 +1,41 @@
+# CurseForge / BigWigs packager: one zip "Essential" holding every addon folder of addons/ side by side.
+# The local equivalent is tools/package.py (same rules, reads this file). modules/LayerSwap is NOT packaged:
+# it is All Rights Reserved and may not be published.
+package-as: Essential
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+move-folders:
+  Essential/addons/Essential: Essential
+  Essential/addons/Essential_Auction: Essential_Auction
+  Essential/addons/Essential_Bank: Essential_Bank
+  Essential/addons/Essential_Books: Essential_Books
+  Essential/addons/Essential_Data_Bosses: Essential_Data_Bosses
+  Essential/addons/Essential_Data_Items: Essential_Data_Items
+  Essential/addons/Essential_Data_Pets: Essential_Data_Pets
+  Essential/addons/Essential_DropData: Essential_DropData
+  Essential/addons/Essential_Fishing: Essential_Fishing
+  Essential/addons/Essential_Gathering: Essential_Gathering
+  Essential/addons/Essential_Guild: Essential_Guild
+  Essential/addons/Essential_Inspect: Essential_Inspect
+  Essential/addons/Essential_Lang_deDE: Essential_Lang_deDE
+  Essential/addons/Essential_Lang_esES: Essential_Lang_esES
+  Essential/addons/Essential_Lang_frFR: Essential_Lang_frFR
+  Essential/addons/Essential_Lang_ptBR: Essential_Lang_ptBR
+  Essential/addons/Essential_Mobs: Essential_Mobs
+  Essential/addons/Essential_PvP: Essential_PvP
+  Essential/addons/Essential_Quests: Essential_Quests
+  Essential/addons/Essential_Sparkles: Essential_Sparkles
+  Essential/addons/Essential_Tooltips: Essential_Tooltips
+
+ignore:
+  - tests
+  - tools
+  - modules
+  - PLAN.md
+  - PLAN-merge.md
+  - README.md
+  - CURSEFORGE.md
+  - .claude

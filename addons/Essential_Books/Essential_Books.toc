@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Collections
+## Notes: The Collections page: library books, writs, pets and mounts.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## X-Essential-Module: Books
+
+Data\Writs.lua
+Data\Pets.lua
+UI\Collections.lua
+UI\Books.lua

@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Inspect
+## Notes: When you inspect a player: gear with enchants, stat totals next to yours and talents, kept for later.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## SavedVariables: EssInspectDB
+## X-Essential-Module: Inspect
+
+Inspect.lua
+InspectUI.lua
+Doll.lua

@@ -1,0 +1,26 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Essential's own code. Loaded last (after UI/Plugins.lua), so FLT.UI, FLT.DUNGEONS and OneForAll_API exist. -->
+  <Script file="Debug.lua"/>
+  <Script file="ViewAs.lua"/>
+  <Script file="Pane.lua"/>
+  <Script file="Sheet.lua"/>
+  <Script file="Creatures.lua"/>
+  <Script file="TrackerWindow.lua"/>
+  <Script file="BattleTracker.lua"/>
+  <Script file="BattleTimers.lua"/>
+  <Script file="CharStats.lua"/>
+  <Script file="StatsUI.lua"/>
+  <Script file="Week.lua"/>
+  <Script file="CalendarUI.lua"/>
+  <Script file="DungeonStats.lua"/>
+  <Script file="DungeonWorth.lua"/>
+  <Script file="RunMeter.lua"/>
+  <Script file="RunRoster.lua"/>
+  <Script file="RosterUI.lua"/>
+  <Script file="EUI.lua"/>
+  <Script file="ModuleManager.lua"/>
+  <Script file="Modules.lua"/>
+  <Script file="Layers.lua"/>
+  <Script file="LayersUI.lua"/>
+  <Script file="LoadDone.lua"/>
+</Ui>

@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Guild
+## Notes: Your guild: who plays what and where, their professions and recipes, and the gear and talents of guild members you inspected.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## OptionalDeps: Essential_Inspect
+## X-Essential-Module: Guild
+
+Guild.lua
+GuildUI.lua
+GuildStats.lua

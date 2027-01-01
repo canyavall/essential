@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+build/
+
+# the preview's downloaded game icons
+tools/preview/.cache/
+
+# tools/package.py output
+dist/
+# third-party addons installed next to Essential (deploy copies them); never in the repo
+modules/*
+!modules/README.md

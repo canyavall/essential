@@ -1,0 +1,332 @@
+-- Essential: battleground timers (2026-12-24, user: "I like the battleground timers, this one is good"): bases being taken, flags on
+-- their way back, the gates, the spirit healer, the score and when it ends; outside, how long you have been in the queue and how long
+-- you can still enter. The game tells no capture time: it is counted from the moment a base changes its picture on the map.
+-- Chat between players is blocked in battlegrounds, so a base already under attack when you come in has no known time ("?").
+-- Numbers (client data 1.60.1 and measurements published by players, 2026-12-24): base 61 s in Arathi Basin, 60 s in the Darkspear
+-- Islands, 301 s in Alterac Valley. The flag's return in Warsong Gulch is told differently everywhere: T.Learn measures it.
+local _, FLT = ...
+local L = FLT.L or setmetatable({}, { __index = function(_, k) return k end })
+local function N(s) return s end
+local TW = FLT.Ess.TrackerWindow
+local T = { MAX_ROWS = 10 }
+FLT.Ess.BattleTimers = T
+
+local DEFAULTS = { enabled = true, queue = true }
+function T.Settings() return FLT.Ess.Sub("battleTimers", DEFAULTS) end
+
+local function num(v) if type(v) == "number" and not FLT.IsSecret(v) then return v end end
+local function call(fn, ...) if type(fn) ~= "function" then return nil end local ok, a, b = pcall(fn, ...); if ok then return a, b end end
+
+-- picture number -> { base, side, state }; side: A / H, nil = nobody; taking: under attack by that side
+local BASES = { N"Gold Mine", N"Lumber Mill", N"Blacksmith", N"Farm", N"Stables" }
+local function set(t, first, name)
+  t[first] = { name }; t[first + 1] = { name, "A", true }; t[first + 2] = { name, "A" }; t[first + 3] = { name, "H", true }; t[first + 4] = { name, "H" }
+end
+local AB = {}
+for i, name in ipairs(BASES) do set(AB, 11 + i * 5, name) end -- 16, 21, 26, 31, 36
+local DS = {}
+set(DS, 31, N"Camp")
+for name, p in pairs({ [N"Ruins"] = { 217, 218, 215, 219, 216 }, [N"Abandoned Tower"] = { 150, 152, 151, 154, 153 }, [N"Shipwreck Cove"] = { 145, 147, 146, 149, 148 } }) do
+  DS[p[1]] = { name }; DS[p[2]] = { name, "A", true }; DS[p[3]] = { name, "A" }; DS[p[4]] = { name, "H", true }; DS[p[5]] = { name, "H" }
+end
+-- Alterac Valley by the point's own ID: { taken by the Alliance, by the Horde, destroyed }
+local AV = {}
+for name, p in pairs({
+  [N"Dun Baldar North Bunker"] = { 1353, 1354 }, [N"Dun Baldar South Bunker"] = { 1356, 1357 }, [N"Icewing Bunker"] = { 1381, 1382 },
+  [N"Stonehearth Bunker"] = { 1390, 1391 }, [N"Iceblood Tower"] = { 1379, 1378 }, [N"Tower Point"] = { 1407, 1406 },
+  [N"West Frostwolf Tower"] = { 1530, 1529 }, [N"East Frostwolf Tower"] = { 1363, 1364 }, [N"Stormpike Aid Station"] = { 1396, 1397 },
+  [N"Stormpike Graveyard"] = { 1399, 1400 }, [N"Stonehearth Graveyard"] = { 1393, 1394 }, [N"Snowfall Graveyard"] = { 1388, 1387 },
+  [N"Iceblood Graveyard"] = { 1375, 1376 }, [N"Frostwolf Graveyard"] = { 1369, 1370 }, [N"Frostwolf Relief Hut"] = { 1373, 1372 },
+}) do AV[p[1]] = { name, "A", true }; AV[p[2]] = { name, "H", true } end
+
+-- instance ID -> its rules; rate[n] = points a second with n bases
+local RULES = {
+  [529] = { map = 1461, take = 61, pictures = AB, score = 7467, rate = { 10 / 12, 10 / 9, 10 / 6, 10 / 3, 30 } },
+  [2997] = { map = 2524, take = 60, pictures = DS, score = 7467, rate = { 1, 1.5, 2, 25 }, jump = 70, flag = 23 },
+  [30] = { map = 1459, take = 301, ids = AV },
+  [489] = { map = 1460, flags = { A = 1891, H = 1892 }, flag = 12, drop = 12 },
+}
+T.RULES = RULES
+
+local cur -- the battleground we are in: { rules, zone, timers = { [key] = { name, side, icon, till } }, bases, score, seen }
+function T.Current() return cur end
+local queue = {}
+local SIDE = { A = "|cff4da6ff", H = "|cffff5040" }
+local BAR = { A = { 0.15, 0.42, 0.85 }, H = { 0.80, 0.18, 0.14 }, none = { 0.62, 0.48, 0.20 } } -- the bar behind a timer
+local FLAG, HOURGLASS, SWORDS, GHOST = "Interface\\Icons\\INV_BannerPVP_02", "Interface\\Icons\\INV_Misc_PocketWatch_01",
+  "Interface\\Icons\\Ability_DualWield", "Interface\\Icons\\Spell_Holy_Resurrection"
+local BANNER = { A = "Interface\\Icons\\INV_BannerPVP_02", H = "Interface\\Icons\\INV_BannerPVP_01" }
+
+-- total: how long it takes from its beginning (sec, unless it is already on its way)
+local function start(key, name, side, icon, sec, total)
+  cur.timers[key] = { name = name, side = side, icon = icon, till = sec and GetTime() + sec or nil, total = total or sec }
+end
+
+-- the bases -------------------------------------------------------------------------------------------------------------------
+function T.ReadBases()
+  local R = cur and cur.rules
+  if not (R and (R.pictures or R.ids) and C_AreaPoiInfo) then return end
+  local list = call(C_AreaPoiInfo.GetAreaPOIForMap, R.map)
+  if type(list) ~= "table" or #list == 0 then return end
+  local now = {}
+  for _, id in ipairs(list) do
+    local b = R.ids and R.ids[id]
+    if R.pictures then
+      local info = call(C_AreaPoiInfo.GetAreaPOIInfo, R.map, id)
+      b = type(info) == "table" and R.pictures[num(info.textureIndex) or -1]
+    end
+    if b then now[b[1]] = b end
+  end
+  for name, b in pairs(now) do
+    local was = cur.bases[name]
+    if b[3] and not (was and was[3] and was[2] == b[2]) then
+      -- (seen before this change: the time is known; the first look after coming in: under attack since who knows when)
+      start("base:" .. name, L[name], b[2], BANNER[b[2]], cur.seen and R.take or nil)
+    end
+  end
+  for key in pairs(cur.timers) do
+    local name = key:match("^base:(.+)")
+    if name then
+      local still = false
+      for n, b in pairs(now) do still = still or n == name and b[3] and true end
+      if not still then cur.timers[key] = nil end
+    end
+  end
+  cur.bases, cur.seen = now, true
+end
+function T.Held()
+  local a, h = 0, 0
+  for _, b in pairs(cur and cur.bases or {}) do
+    if b[2] == "A" and not b[3] then a = a + 1 elseif b[2] == "H" and not b[3] then h = h + 1 end
+  end
+  return a, h
+end
+
+-- score and flags -------------------------------------------------------------------------------------------------------------
+-- the flag's way back, measured: from the capture to "The flags are now placed at their bases."
+function T.Learn(sec)
+  if sec < 5 or sec > 40 then return end
+  T.Settings().flagWait = math.floor(sec + 0.5)
+end
+local function flagBack(sec, name, side) start("flag" .. (side or ""), name, side, FLAG, sec) end
+function T.ReadScore()
+  local R = cur and cur.rules
+  local U = C_UIWidgetManager
+  if not (R and U) then return end
+  if R.score then
+    local w = call(U.GetDoubleStatusBarWidgetVisualizationInfo, R.score)
+    if type(w) ~= "table" then return end
+    local a, h, max = num(w.leftBarValue), num(w.rightBarValue), num(w.leftBarMax)
+    if not (a and h) then return end
+    local was, na, nh = cur.score, T.Held()
+    if was and R.jump then
+      -- a flag brought in: more points at once than the bases give
+      if a - was.A >= R.jump and na < 4 or h - was.H >= R.jump and nh < 4 then flagBack(R.flag, L["Flag is back"]) end
+    end
+    cur.score = { A = a, H = h, max = max and max > 0 and max or 2000 }
+  elseif R.flags then
+    local new, was = {}, cur.score
+    for side, id in pairs(R.flags) do
+      local w = call(U.GetIconAndTextWidgetVisualizationInfo, id)
+      local text = type(w) == "table" and FLT.Str(w.text)
+      new[side] = text and tonumber(text:match("(%d+)%s*/")) or was and was[side] or 0
+      new["carry" .. side] = type(w) == "table" and num(w.state) == 2
+    end
+    cur.score = new
+    if not was then return end
+    if new.A > was.A or new.H > was.H then
+      cur.captured = GetTime()
+      cur.timers.flagA, cur.timers.flagH = nil, nil
+      flagBack(T.Settings().flagWait or R.flag, L["Flags are back"])
+    else
+      for _, side in ipairs({ "A", "H" }) do
+        -- (the widget of a side shows that it carries the other one's flag)
+        local other = side == "A" and "H" or "A"
+        if was["carry" .. side] and not new["carry" .. side] then
+          flagBack(R.drop, other == "A" and L["Alliance flag dropped"] or L["Horde flag dropped"], other)
+        elseif new["carry" .. side] then cur.timers["flag" .. other] = nil end
+      end
+    end
+  end
+end
+-- seconds until somebody has all points, and who, if the bases stay as they are
+function T.Ends()
+  local s, R = cur and cur.score, cur and cur.rules
+  if not (s and s.max and R.rate) then return nil end
+  local a, h = T.Held()
+  local ta, th = a > 0 and (s.max - s.A) / R.rate[a], h > 0 and (s.max - s.H) / R.rate[h]
+  if ta and (not th or ta <= th) then return math.max(0, ta), "A" end
+  if th then return math.max(0, th), "H" end
+end
+
+-- the queue -------------------------------------------------------------------------------------------------------------------
+function T.ReadQueue()
+  queue = {}
+  for i = 1, num(call(GetMaxBattlefieldID)) or 0 do
+    local status, map = call(GetBattlefieldStatus, i)
+    status, map = FLT.Str(status), FLT.Str(map)
+    if status == "queued" or status == "confirm" then queue[#queue + 1] = { i = i, status = status, map = map or "?" } end
+  end
+  return queue
+end
+
+-- the window ------------------------------------------------------------------------------------------------------------------
+local frame, holder, closed, test = nil, {}, false, nil
+-- { { name, side, icon, qty, val, part } } in the order they end; part = how much of its time is over (0..1, nil = no bar)
+function T.Rows()
+  local out = {}
+  if test or cur then
+    for key, t in pairs(cur and cur.timers or {}) do
+      local left = t.till and t.till - GetTime()
+      if left and left <= 0 then cur.timers[key] = nil
+      else out[#out + 1] = { name = t.name, side = t.side, icon = t.icon, left = left, val = left and TW.Clock(math.ceil(left)) or "?",
+        part = left and math.max(0, math.min(1, 1 - left / t.total)) or 0 } end
+    end
+    local heal = num(call(GetAreaSpiritHealerTime))
+    if heal and heal > 0 and UnitIsDeadOrGhost and call(UnitIsDeadOrGhost, "player") then
+      out[#out + 1] = { name = L["Spirit healer"], icon = GHOST, left = heal, val = TW.Clock(heal) }
+    end
+    table.sort(out, function(a, b)
+      local x, y = a.left or 9999, b.left or 9999
+      if x ~= y then return x < y end
+      return a.name < b.name
+    end)
+  elseif T.Settings().queue then
+    for _, q in ipairs(queue) do
+      if q.status == "confirm" then
+        local left = num(call(GetBattlefieldPortExpiration, q.i)) or 0
+        out[#out + 1] = { name = q.map, icon = SWORDS, val = "|cff66e070" .. L["Enter"] .. " " .. TW.Clock(math.max(0, left)) .. "|r" }
+      else
+        local waited, about = num(call(GetBattlefieldTimeWaited, q.i)) or 0, num(call(GetBattlefieldEstimatedWaitTime, q.i)) or 0
+        out[#out + 1] = { name = q.map, icon = HOURGLASS, val = TW.Clock(waited / 1000), about = about > 0 and "~" .. TW.Clock(about / 1000) or nil }
+      end
+    end
+  end
+  return out
+end
+
+-- "Leave" (user 2026-12-31: "can you add there the button to quit?"): at once when the battle is over, else after a question (Deserter)
+StaticPopupDialogs = StaticPopupDialogs or {}
+StaticPopupDialogs.ESSENTIAL_LEAVE_BG = { text = L["Leave the battleground? You get Deserter and can not queue again for a while."],
+  button1 = L["Leave"], button2 = CANCEL or "Cancel", OnAccept = function() if LeaveBattlefield then LeaveBattlefield() end end,
+  timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3 }
+function T.Leave()
+  if test or not cur then return end
+  local over = num(call(GetBattlefieldWinner)) ~= nil
+  if over then if LeaveBattlefield then LeaveBattlefield() end
+  elseif StaticPopup_Show then StaticPopup_Show("ESSENTIAL_LEAVE_BG") end
+end
+
+local function build()
+  frame = TW.New({ name = "EssentialBattleTimers", place = { -760, -220 }, settings = T.Settings, foot = { "Alliance", "Horde", "Ends in" },
+    stop = { label = L["Leave"], fn = function() T.Leave() end, tip = L["Leave the battleground"],
+      note = L["Asks first while the battle goes on (Deserter)."] },
+    onClose = function() if test then T.Test() else closed = true; T.Update() end end,
+    closeTip = L["Hide until the next battleground"], closeNote = L["Switch it off in Settings > Modules > Dungeon tracker."],
+    rowTip = function(r)
+      if not r.e then return false end
+      GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
+      if r.e.val == "?" then GameTooltip:AddLine(L["It was already under attack when you came in: its time is not known."], 0.85, 0.85, 0.85, true)
+      elseif r.e.side then GameTooltip:AddLine(r.e.side == "A" and L["Alliance"] or L["Horde"], 0.85, 0.85, 0.85)
+      elseif r.e.about then GameTooltip:AddLine(string.format(L["The game expects about %s."], r.e.about:sub(2)), 0.85, 0.85, 0.85) end
+    end })
+end
+function T.Wanted()
+  if test then return true end
+  local s = T.Settings()
+  if closed or not s.enabled then return false end
+  return cur ~= nil or (s.queue and #queue > 0)
+end
+function T.Update()
+  local on = T.Wanted()
+  if on then
+    if not frame then build() end
+    local rows = T.Rows()
+    frame.icon:SetTexture(HOURGLASS)
+    frame.stop:SetShown(cur ~= nil) -- (in a battleground; not for the queue alone)
+    frame.title:SetText(cur and cur.zone or L["Battleground queue"])
+    local a, h = T.Held()
+    frame.sub:SetText(cur and ((cur.rules.rate and string.format(L["Bases: %s%d|r to %s%d|r"], SIDE.A, a, SIDE.H, h)) or L["Timers"]) or L["Time waited"])
+    local n = math.min(#rows, T.MAX_ROWS)
+    for i = 1, n do
+      local r, e = frame.Row(i), rows[i]
+      r.e = e
+      r.icon:SetTexture(e.icon)
+      local c = BAR[e.side or "none"]
+      r.Bar(e.part, c[1], c[2], c[3])
+      r.name:SetText("|cffffffff" .. e.name .. "|r") -- (the bar and the banner tell the side)
+      r.qty:SetText(e.about or ""); r.val:SetText(e.val)
+    end
+    frame.Finish(n, n == 0 and L["Nothing is being taken"] or nil, not (cur and cur.score))
+    if cur and cur.score then
+      frame.cells[1]:SetText(SIDE.A .. cur.score.A .. "|r"); frame.cells[2]:SetText(SIDE.H .. cur.score.H .. "|r")
+      local sec, who = T.Ends()
+      frame.cells[3]:SetText(sec and (SIDE[who] .. TW.Clock(sec) .. "|r") or "-")
+    end
+  end
+  TW.Run(holder, frame, on, "BattleTimers", T.Update)
+end
+
+-- made-up values, outside a battleground (Settings > Modules > Dungeon tracker > Test)
+function T.Test()
+  if test then test, cur = nil, nil
+  elseif not cur then
+    test = true
+    cur = { rules = RULES[529], zone = L["Arathi Basin"], timers = {}, seen = true, score = { A = 860, H = 1120, max = 2000 },
+      bases = { Farm = AB[35], Blacksmith = AB[29], Stables = AB[38], ["Lumber Mill"] = AB[25], ["Gold Mine"] = AB[17] } }
+    start("base:Blacksmith", L["Blacksmith"], "H", BANNER.H, 42, 61); start("base:Gold Mine", L["Gold Mine"], "A", BANNER.A, 17, 61)
+  end
+  T.Update()
+end
+
+-- events ----------------------------------------------------------------------------------------------------------------------
+local ev = CreateFrame("Frame")
+local INSIDE = { "AREA_POIS_UPDATED", "UPDATE_UI_WIDGET", "START_TIMER", "CHAT_MSG_BG_SYSTEM_NEUTRAL", "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORDE" }
+function T.Enter()
+  test = nil
+  local inside = IsInInstance and select(2, IsInInstance()) == "pvp"
+  local name, map
+  if inside then name, map = (GetInstanceInfo()), (select(8, GetInstanceInfo())) end
+  local rules = RULES[num(map) or 0]
+  if rules and cur and cur.rules == rules then -- (a loading screen inside: keep what is running)
+  else
+    closed = false
+    cur = rules and { rules = rules, zone = FLT.Str(name) or "?", timers = {}, bases = {} } or nil
+  end
+  for _, e in ipairs(INSIDE) do pcall(cur and ev.RegisterEvent or ev.UnregisterEvent, ev, e) end
+  if cur then T.ReadBases(); T.ReadScore() end
+  T.ReadQueue(); T.Update()
+end
+function T.OnEvent(event, a, b)
+  if event == "PLAYER_ENTERING_WORLD" then return T.Enter() end
+  if event == "UPDATE_BATTLEFIELD_STATUS" then
+    local n = #queue
+    T.ReadQueue()
+    if #queue > n then closed = false end -- (a new queue: the window is back)
+    return T.Update()
+  end
+  if not cur or test then return end
+  if event == "AREA_POIS_UPDATED" then T.ReadBases()
+  elseif event == "UPDATE_UI_WIDGET" then
+    local id, R = type(a) == "table" and num(a.widgetID), cur.rules
+    if not id or not (id == R.score or R.flags and (id == R.flags.A or id == R.flags.H)) then return end
+    T.ReadScore()
+  elseif event == "START_TIMER" then
+    b = num(b)
+    if num(a) ~= 0 or not b or b <= 0 then return end -- (0: the start of a battleground)
+    start("gates", L["Gates open"], nil, HOURGLASS, b)
+  else
+    -- the flag lines (English client; elsewhere the timers just run out)
+    local text = FLT.Str(a)
+    text = text and text:lower() or ""
+    if text:find("flags are now placed", 1, true) then
+      if cur.captured then T.Learn(GetTime() - cur.captured); cur.captured = nil end
+      cur.timers.flag = nil
+    elseif text:find("returned to its base", 1, true) then cur.timers[text:find("alliance", 1, true) and "flagA" or "flagH"] = nil
+    else return end
+  end
+  T.Update()
+end
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "UPDATE_BATTLEFIELD_STATUS" }) do pcall(ev.RegisterEvent, ev, e) end
+ev:SetScript("OnEvent", function(_, event, ...) FLT.SafeCall("BattleTimers", T.OnEvent, event, ...) end)
+T._frame = function() return frame end -- (tests)

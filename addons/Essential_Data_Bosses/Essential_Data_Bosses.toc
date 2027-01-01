@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Boss tactics
+## Notes: Short tactics for the bosses of Dungeons & Raids. Loaded only when a boss page needs them.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## LoadOnDemand: 1
+
+Data\BossGuideRaids.lua
+Data\BossGuideDungeons.lua

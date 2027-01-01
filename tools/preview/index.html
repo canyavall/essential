@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Essential preview</title>
+<style>
+@font-face{font-family:pvserif;src:url(/font/serif)}
+@font-face{font-family:pvnum;src:url(/font/num)}
+@font-face{font-family:pvdeco;src:url(/font/deco)}
+html,body{margin:0;height:100%;background:#202226;color:#ddd;font:13px system-ui,Segoe UI,sans-serif;overflow:hidden}
+#wrap{display:flex;height:100%}
+#stage{flex:1;position:relative;overflow:hidden;background:#3b4148 radial-gradient(circle at 30% 20%,#5a6470,#2b3036 70%)}
+#cv{position:absolute;left:0;top:0;outline:none}
+#side{width:330px;background:#17181b;border-left:1px solid #333;display:flex;flex-direction:column}
+#side h3{margin:10px 12px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c9a55a}
+#bar{padding:10px 12px;border-bottom:1px solid #2c2c30;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{background:#2b2a26;color:#e8d8b0;border:1px solid #5a4a2c;border-radius:4px;padding:4px 9px;cursor:pointer;font:12px system-ui}
+button:hover{background:#3a3628}
+#me{font-size:12px;color:#aaa;width:100%}
+#slash{flex:1;background:#101113;border:1px solid #333;color:#ddd;border-radius:4px;padding:4px 6px;font:12px monospace;min-width:0}
+.list{overflow:auto;padding:0 12px 8px;font:11px/1.35 Consolas,monospace}
+#errs{flex:1;max-height:40%} #chat{flex:1}
+.err{color:#ff8a80;border-bottom:1px solid #2a2a2a;padding:4px 0;white-space:pre-wrap;word-break:break-word}
+.chat{color:#cfd8dc;padding:1px 0;white-space:pre-wrap;word-break:break-word}
+#status{font-size:11px;color:#888;padding:6px 12px;border-top:1px solid #2c2c30}
+#popup{position:absolute;left:50%;top:80px;transform:translateX(-50%);background:#111;border:1px solid #8a6a30;border-radius:6px;padding:14px 18px;display:none;color:#fff;max-width:420px;text-align:center}
+</style></head>
+<body><div id="wrap">
+<div id="stage"><canvas id="cv" tabindex="0"></canvas><div id="popup"></div></div>
+<div id="side">
+  <div id="bar">
+    <div id="me"></div>
+    <button id="reload" title="Load the code again, keeping what you changed (like /reload)">Reload code</button>
+    <button id="fresh" title="Start again from your saved data">Restart</button>
+    <label style="font-size:12px"><input type="checkbox" id="fit" checked> fit</label>
+    <input id="slash" placeholder="/ess ...  (Enter runs it)">
+  </div>
+  <h3>Errors <span id="nerr"></span></h3><div class="list" id="errs"></div>
+  <h3>Chat</h3><div class="list" id="chat"></div>
+  <div id="status"></div>
+</div></div>
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let S = null, gen = -1, W = 1400, H = 860, scale = 1, busy = false, pendingMove = null;
+const imgs = {}, tinted = {};
+const FONTS = {serif: 'pvserif', num: 'pvnum', deco: 'pvdeco'};
+
+function rgba(c, a) { c = c || [1,1,1,1]; const al = (c[3] == null ? 1 : c[3]) * (a == null ? 1 : a);
+  return `rgba(${Math.round(c[0]*255)},${Math.round(c[1]*255)},${Math.round(c[2]*255)},${al})`; }
+function img(src) {
+  let e = imgs[src];
+  if (!e) { e = imgs[src] = {img: new Image(), ok: false, bad: false};
+    e.img.onload = () => { e.ok = true; paint(); }; e.img.onerror = () => { e.bad = true; paint(); };
+    e.img.src = '/tex?p=' + encodeURIComponent(src); }
+  return e;
+}
+// a texture slice, tinted by its vertex colour (cached)
+function slice(e, d) {
+  const iw = e.img.naturalWidth, ih = e.img.naturalHeight;
+  let [l, r, t, b] = d.tc || [0, 1, 0, 1];
+  const w = Math.max(1, Math.round(d.w)), h = Math.max(1, Math.round(d.h));
+  const key = [d.src, l, r, t, b, w, h, d.vc && d.vc.join(','), d.desat ? 1 : 0, d.lying ? 1 : 0].join('|');
+  let c = tinted[key]; if (c) return c;
+  c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  if (d.lying) { // the picture turned by 90 degrees (its left side is on top, its lower end on the left)
+    x.setTransform(0, 1, -1, 0, w, 0); x.drawImage(slice(e, {...d, w: h, h: w, lying: false}), 0, 0); tinted[key] = c; return c;
+  }
+  x.save();
+  const fx = l > r, fy = t > b;
+  if (fx) { x.translate(w, 0); x.scale(-1, 1); [l, r] = [r, l]; }
+  if (fy) { x.translate(0, h); x.scale(1, -1); [t, b] = [b, t]; }
+  const sx = l * iw, sy = t * ih, sw = Math.max(0.01, (r - l) * iw), sh = Math.max(0.01, (b - t) * ih);
+  // coords outside 0..1 repeat the picture (WoW's wrap); draw tiles
+  if (l < 0 || r > 1 || t < 0 || b > 1) {
+    const pat = x.createPattern(e.img, 'repeat');
+    const m = new DOMMatrix().scale(w / sw, h / sh).translate(-sx, -sy);
+    pat.setTransform(m); x.fillStyle = pat; x.fillRect(0, 0, w, h);
+  } else x.drawImage(e.img, sx, sy, sw, sh, 0, 0, w, h);
+  x.restore();
+  if (d.desat) { const g = x.getImageData(0, 0, w, h), p = g.data;
+    for (let i = 0; i < p.length; i += 4) { const v = p[i]*0.3 + p[i+1]*0.59 + p[i+2]*0.11; p[i] = p[i+1] = p[i+2] = v; } x.putImageData(g, 0, 0); }
+  if (d.vc && (d.vc[0] < 1 || d.vc[1] < 1 || d.vc[2] < 1)) {
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = rgba([d.vc[0], d.vc[1], d.vc[2], 1]); x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'destination-in';
+    const m = document.createElement('canvas'); m.width = w; m.height = h; const mx = m.getContext('2d');
+    mx.save(); if (fx) { mx.translate(w, 0); mx.scale(-1, 1); } if (fy) { mx.translate(0, h); mx.scale(1, -1); }
+    if (l < 0 || r > 1 || t < 0 || b > 1) { const pat = mx.createPattern(e.img, 'repeat'); pat.setTransform(new DOMMatrix().scale(w / sw, h / sh).translate(-sx, -sy)); mx.fillStyle = pat; mx.fillRect(0, 0, w, h); }
+    else mx.drawImage(e.img, sx, sy, sw, sh, 0, 0, w, h);
+    mx.restore(); x.drawImage(m, 0, 0);
+  }
+  tinted[key] = c; return c;
+}
+function clipTo(d) { if (d.clip) { ctx.beginPath(); ctx.rect(d.clip.x, d.clip.y, d.clip.w, d.clip.h); ctx.clip(); } }
+function placeholder(d) { ctx.fillStyle = 'rgba(160,160,170,0.10)'; ctx.fillRect(d.x, d.y, d.w, d.h); }
+
+function drawTex(d) {
+  if (d.mask && /circle|portrait|round/i.test(d.mask)) { ctx.beginPath(); ctx.ellipse(d.x + d.w/2, d.y + d.h/2, d.w/2, d.h/2, 0, 0, 7); ctx.clip(); }
+  if (d.blend === 'ADD') ctx.globalCompositeOperation = 'lighter';
+  if (d.rot) { ctx.translate(d.x + d.w/2, d.y + d.h/2); ctx.rotate(-d.rot); ctx.translate(-(d.x + d.w/2), -(d.y + d.h/2)); }
+  if (d.c) {
+    let c = d.c; if (d.vc) c = [c[0]*d.vc[0], c[1]*d.vc[1], c[2]*d.vc[2], (c[3] ?? 1)*(d.vc[3] ?? 1)];
+    if (d.grad) { const [o, a, b] = d.grad; const g = o === 'HORIZONTAL' ? ctx.createLinearGradient(d.x, 0, d.x + d.w, 0) : ctx.createLinearGradient(0, d.y + d.h, 0, d.y);
+      g.addColorStop(0, rgba(a, d.a)); g.addColorStop(1, rgba(b, d.a)); ctx.fillStyle = g; }
+    else ctx.fillStyle = rgba(c, d.a);
+    if (d.round) { ctx.beginPath(); ctx.roundRect(d.x, d.y, d.w, d.h, d.round); ctx.fill(); } else ctx.fillRect(d.x, d.y, d.w, d.h);
+    return;
+  }
+  if (d.atlas) { if (!drawAtlas(d)) placeholder(d); return; }
+  if (d.src == null) return;
+  const e = img(d.src);
+  if (!e.ok) { if (e.bad) placeholder(d); return; }
+  ctx.globalAlpha = d.a * (d.vc ? (d.vc[3] ?? 1) : 1);
+  if (d.grad) {
+    const [o, a, b] = d.grad; const s = slice(e, d);
+    const g = o === 'HORIZONTAL' ? ctx.createLinearGradient(d.x, 0, d.x + d.w, 0) : ctx.createLinearGradient(0, d.y + d.h, 0, d.y);
+    g.addColorStop(0, rgba(a)); g.addColorStop(1, rgba(b));
+    const m = document.createElement('canvas'); m.width = s.width; m.height = s.height; const mx = m.getContext('2d');
+    mx.drawImage(s, 0, 0); mx.globalCompositeOperation = 'source-in'; mx.fillStyle = 'white'; mx.fillRect(0,0,m.width,m.height);
+    mx.globalCompositeOperation = 'multiply'; const g2 = o === 'HORIZONTAL' ? mx.createLinearGradient(0,0,m.width,0) : mx.createLinearGradient(0,m.height,0,0);
+    g2.addColorStop(0, rgba(a)); g2.addColorStop(1, rgba(b)); mx.fillStyle = g2; mx.fillRect(0,0,m.width,m.height);
+    mx.globalCompositeOperation = 'destination-in'; mx.drawImage(s, 0, 0);
+    ctx.drawImage(m, d.x, d.y, d.w, d.h); return;
+  }
+  ctx.drawImage(slice(e, d), d.x, d.y, d.w, d.h);
+}
+
+// a few of the game's atlases drawn by hand (the rest show as faint boxes)
+function star(cx, cy, r) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } ctx.closePath(); }
+function drawAtlas(d) {
+  const n = d.atlas.toLowerCase(), cx = d.x + d.w / 2, cy = d.y + d.h / 2, r = Math.min(d.w, d.h) / 2;
+  const vc = d.vc || [1, 1, 1, 1];
+  if (/favorite|star/.test(n)) {
+    star(cx, cy + r * 0.08, r * 0.95);
+    if (/off|empty|disabled/.test(n)) { ctx.fillStyle = rgba([0.25 * vc[0], 0.24 * vc[1], 0.22 * vc[2], 0.9], d.a); ctx.fill(); ctx.strokeStyle = rgba([0.55, 0.5, 0.42, 1], d.a); ctx.lineWidth = 1; ctx.stroke(); }
+    else { ctx.fillStyle = rgba([1 * vc[0], 0.8 * vc[1], 0.2 * vc[2], 1], d.a); ctx.fill(); }
+    return true;
+  }
+  if (/check/.test(n)) { ctx.strokeStyle = rgba([0.3, 1, 0.3, 1], d.a); ctx.lineWidth = Math.max(2, r / 3); ctx.beginPath(); ctx.moveTo(d.x + d.w * 0.2, cy); ctx.lineTo(d.x + d.w * 0.42, d.y + d.h * 0.78); ctx.lineTo(d.x + d.w * 0.82, d.y + d.h * 0.22); ctx.stroke(); return true; }
+  return false;
+}
+function drawText(d) {
+  const fam = FONTS[d.fk] || 'pvserif';
+  ctx.font = `${d.size}px ${fam}`;
+  ctx.textBaseline = 'alphabetic';
+  let y0 = d.y;
+  if (d.jv === 'MIDDLE') y0 = d.y + (d.h - d.th) / 2; else if (d.jv === 'BOTTOM') y0 = d.y + d.h - d.th;
+  d.lines.forEach((L, i) => {
+    let x = d.x;
+    const wpx = L.w; // measured in the string's own size; d.sk = its scale on screen
+    if (d.jh === 'CENTER') x = d.x + (d.w - wpx * d.sk) / 2; else if (d.jh === 'RIGHT') x = d.x + d.w - wpx * d.sk;
+    const base = y0 + i * d.lh + d.size * 0.86;
+    for (const r of L.runs) {
+      if (r.icon != null) {
+        const iw = r.w * d.sk, ih = r.h * d.sk;
+        if (!r.atlas) { const e = img(r.icon); if (e.ok) { ctx.globalAlpha = d.a; ctx.drawImage(e.img, x, base - ih + (ih - d.size) / 2 + d.size*0.12, iw, ih); } }
+        else { const save = {x, y: base - d.size * 0.8, w: iw, h: ih, a: d.a, atlas: r.icon}; if (!drawAtlas(save)) { ctx.fillStyle = 'rgba(255,210,0,' + 0.8 * d.a + ')'; ctx.beginPath(); ctx.arc(x + iw/2, base - d.size*0.35, Math.min(iw, ih)*0.35, 0, 7); ctx.fill(); } }
+        x += iw; continue;
+      }
+      const t = r.t; if (!t) continue;
+      if (d.outline) { ctx.globalAlpha = d.a; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(t, x, base); }
+      else if (d.shadow) { ctx.globalAlpha = d.a; ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fillText(t, x + 1, base + 1); }
+      ctx.globalAlpha = 1; ctx.fillStyle = rgba(r.c, d.a); ctx.fillText(t, x, base);
+      x += ctx.measureText(t).width;
+    }
+  });
+}
+
+function drawTip(d) {
+  ctx.font = '12px pvserif';
+  const pad = 9, rows = [];
+  let w = 0;
+  d.lines.forEach((L, i) => {
+    const size = i === 0 ? 14 : 12; ctx.font = `${size}px pvserif`;
+    let parts = [L.t];
+    if (L.wrap && !L.t2) { parts = []; let cur = ''; for (const word of L.t.split(' ')) { const nx = cur ? cur + ' ' + word : word; if (ctx.measureText(stripC(nx)).width > 280 && cur) { parts.push(cur); cur = word; } else cur = nx; } parts.push(cur); }
+    for (const p of parts) { const lw = ctx.measureText(stripC(p)).width + (L.t2 ? ctx.measureText(stripC(L.t2)).width + 24 : 0); w = Math.max(w, lw); rows.push({t: p, t2: parts.length === 1 ? L.t2 : null, c: L.c, c2: L.c2, size}); }
+  });
+  const h = rows.reduce((a, r) => a + r.size + 3, 0) + pad * 2 - 3, bw = w + pad * 2;
+  let x = d.ox + d.ow + 4, y = d.oy;
+  const a = d.anchor || '';
+  if (a === 'ANCHOR_LEFT') { x = d.ox - bw - 4; } else if (a === 'ANCHOR_TOP' || a === 'ANCHOR_TOPLEFT' || a === 'ANCHOR_TOPRIGHT') { x = d.ox + (a === 'ANCHOR_TOPRIGHT' ? d.ow - bw : a === 'ANCHOR_TOPLEFT' ? 0 : (d.ow - bw) / 2); y = d.oy - h - 4; }
+  else if (a === 'ANCHOR_BOTTOM' || a === 'ANCHOR_BOTTOMLEFT' || a === 'ANCHOR_BOTTOMRIGHT') { x = d.ox + (a === 'ANCHOR_BOTTOMRIGHT' ? d.ow - bw : a === 'ANCHOR_BOTTOMLEFT' ? 0 : (d.ow - bw) / 2); y = d.oy + d.oh + 4; }
+  else if (a === 'ANCHOR_CURSOR' || a === 'ANCHOR_CURSOR_RIGHT') { x = mouse.x + 16; y = mouse.y + 16; }
+  x += d.ax || 0; y -= d.ay || 0;
+  x = Math.max(2, Math.min(W - bw - 2, x)); y = Math.max(2, Math.min(H - h - 2, y));
+  ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(8,8,12,0.94)'; ctx.strokeStyle = 'rgba(170,150,110,0.9)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(x + 0.5, y + 0.5, bw, h, 4); ctx.fill(); ctx.stroke();
+  let yy = y + pad;
+  for (const r of rows) {
+    yy += r.size; ctx.font = `${r.size}px pvserif`;
+    drawRich(r.t, x + pad, yy, r.c);
+    if (r.t2) { const tw = ctx.measureText(stripC(r.t2)).width; drawRich(r.t2, x + bw - pad - tw, yy, r.c2); }
+    yy += 3;
+  }
+}
+function stripC(s) { return String(s).replace(/\|c[0-9a-fA-F]{8}|\|r|\|T[^|]*\|t|\|A[^|]*\|a|\|H[^|]*\|h|\|h/g, ''); }
+function drawRich(s, x, y, base) {
+  const re = /\|c([0-9a-fA-F]{8})|\|r|\|T[^|]*\|t|\|A[^|]*\|a|\|H[^|]*\|h|\|h|\|n/g;
+  let col = base, last = 0, m;
+  const out = (t) => { if (!t) return; ctx.fillStyle = rgba(col); ctx.fillText(t, x, y); x += ctx.measureText(t).width; };
+  while ((m = re.exec(s))) { out(s.slice(last, m.index)); last = re.lastIndex;
+    if (m[1]) { const h = m[1]; col = [parseInt(h.slice(2,4),16)/255, parseInt(h.slice(4,6),16)/255, parseInt(h.slice(6,8),16)/255]; }
+    else if (m[0] === '|r') col = base; }
+  out(s.slice(last));
+}
+
+function paint() {
+  if (!S || !S.draw) return;
+  W = S.W || W; H = S.H || H;
+  const k = (window.devicePixelRatio || 1) * scale;
+  const cw = Math.round(W * k), ch = Math.round(H * k);
+  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+  cv.style.width = Math.round(W * scale) + 'px'; cv.style.height = Math.round(H * scale) + 'px';
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  for (const d of S.draw) {
+    ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    try {
+      if (d.k !== 'tip') clipTo(d);
+      if (d.k === 'tex') drawTex(d);
+      else if (d.k === 'text') { d.sk = d.sk || 1; drawText(d); }
+      else if (d.k === 'rect') { if (d.c) { ctx.fillStyle = rgba(d.c, d.a); ctx.fillRect(d.x, d.y, d.w, d.h); } if (d.e) { ctx.strokeStyle = rgba(d.e, d.a); ctx.lineWidth = 1; ctx.strokeRect(d.x + 0.5, d.y + 0.5, d.w - 1, d.h - 1); } }
+      else if (d.k === 'line') { ctx.strokeStyle = rgba(d.c, d.a); ctx.lineWidth = d.th; ctx.beginPath(); ctx.moveTo(d.x1, d.y1); ctx.lineTo(d.x2, d.y2); ctx.stroke(); }
+      else if (d.k === 'caret') { if ((Date.now() / 500 | 0) % 2 === 0) { ctx.fillStyle = '#fff'; ctx.fillRect(d.x, d.y, 1, d.h); } }
+      else if (d.k === 'tip') drawTip(d);
+    } catch (err) { console.warn(err, d); }
+    ctx.restore();
+  }
+}
+
+function side() {
+  const me = S.me || {};
+  document.getElementById('me').textContent = `You are ${me.name || '?'} (${me.realm || ''}), level ${me.level} ${(me.class || '').toLowerCase()}`;
+  const errs = S.errors || [];
+  document.getElementById('nerr').textContent = errs.length ? `(${errs.length})` : '';
+  document.getElementById('errs').innerHTML = errs.map(e => `<div class="err">${esc((e.n > 1 ? e.n + 'x ' : '') + e.msg)}</div>`).join('') || '<div class="chat" style="color:#7a7">none</div>';
+  const chat = document.getElementById('chat');
+  chat.innerHTML = (S.chat || []).slice(-80).map(c => `<div class="chat">${colorize(c)}</div>`).join('');
+  chat.scrollTop = chat.scrollHeight;
+  const p = document.getElementById('popup');
+  if (S.popup) { p.style.display = 'block'; p.innerHTML = colorize(S.popup.text) + '<br><small style="color:#999">(a game dialog: not interactive here)</small>'; } else p.style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]); }
+function colorize(s) {
+  let out = '', open = 0;
+  String(s).split(/(\|c[0-9a-fA-F]{8}|\|r|\|T[^|]*\|t|\|A[^|]*\|a|\|H[^|]*\|h|\|h)/).forEach(p => {
+    if (/^\|c/.test(p)) { out += `<span style="color:#${p.slice(4)}">`; open++; }
+    else if (p === '|r') { if (open) { out += '</span>'; open--; } }
+    else if (/^\|[TAHh]/.test(p)) {}
+    else out += esc(p);
+  });
+  return out + '</span>'.repeat(open);
+}
+function take(j) {
+  if (!j) return;
+  if (j.draw) { S = j; gen = j.gen; paint(); side(); }
+  else if (S) { S.errors = j.errors; S.chat = j.chat; S.popup = j.popup; side(); }
+}
+async function post(path, body) {
+  const r = await fetch(path, {method: 'POST', body: JSON.stringify(Object.assign({gen}, body || {}))});
+  return r.json();
+}
+// input
+const mouse = {x: 0, y: 0};
+function pos(ev) { const r = cv.getBoundingClientRect(); return {x: (ev.clientX - r.left) / scale, y: (ev.clientY - r.top) / scale}; }
+function mods(ev) { return {shift: ev.shiftKey, ctrl: ev.ctrlKey, alt: ev.altKey}; }
+let queue = Promise.resolve();
+function send(body) { queue = queue.then(() => post('/input', body).then(take).catch(() => {})); return queue; }
+cv.addEventListener('mousemove', ev => { const p = pos(ev); mouse.x = p.x; mouse.y = p.y;
+  if (pendingMove) { pendingMove = p; return; } pendingMove = p;
+  requestAnimationFrame(() => { const q = pendingMove; send({ev: 'move', x: q.x, y: q.y, mods: mods(ev)}).then(() => { pendingMove = null; }); }); });
+cv.addEventListener('mousedown', ev => { cv.focus(); const p = pos(ev); send({ev: 'down', x: p.x, y: p.y, button: ev.button === 2 ? 'RightButton' : 'LeftButton', mods: mods(ev)}); ev.preventDefault(); });
+cv.addEventListener('mouseup', ev => { const p = pos(ev); send({ev: 'up', x: p.x, y: p.y, button: ev.button === 2 ? 'RightButton' : 'LeftButton', mods: mods(ev)}); });
+cv.addEventListener('contextmenu', ev => ev.preventDefault());
+cv.addEventListener('wheel', ev => { const p = pos(ev); send({ev: 'wheel', x: p.x, y: p.y, delta: ev.deltaY < 0 ? 1 : -1}); ev.preventDefault(); }, {passive: false});
+cv.addEventListener('keydown', ev => {
+  const named = {Enter: 'Enter', Escape: 'Escape', Backspace: 'Backspace', Tab: 'Tab'}[ev.key];
+  if (named) { send({ev: 'key', key: named}); ev.preventDefault(); return; }
+  if (ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey) { send({ev: 'key', key: 'char', text: ev.key}); ev.preventDefault(); }
+});
+document.getElementById('slash').addEventListener('keydown', ev => { if (ev.key === 'Enter') { send({ev: 'slash', text: ev.target.value}); ev.target.value = ''; } });
+document.getElementById('reload').onclick = () => { document.getElementById('status').textContent = 'reloading...'; post('/reload').then(j => { gen = -1; take(j); }); };
+document.getElementById('fresh').onclick = () => { document.getElementById('status').textContent = 'restarting...'; post('/fresh').then(j => { gen = -1; take(j); }); };
+// the game's UI is drawn larger than its units (768 high on a 1080 screen); "fit" makes it fill the space
+function fit() {
+  const st = document.getElementById('stage');
+  if (S) { W = S.W || W; H = S.H || H; }
+  scale = document.getElementById('fit').checked ? Math.min(st.clientWidth / W, st.clientHeight / H) : 1;
+  paint();
+}
+if (/bare/.test(location.search)) { document.getElementById('side').style.display = 'none'; document.getElementById('stage').style.background = '#2b3036'; }
+window.addEventListener('resize', fit); document.getElementById('fit').onchange = fit;
+// time passes: timers and OnUpdate, and the code is reloaded when a file changed
+let lastTick = performance.now();
+async function tick() {
+  const now = performance.now(), dt = (now - lastTick) / 1000; lastTick = now;
+  try { const j = await (queue = queue.then(() => post('/tick', {dt}))); take(j); document.getElementById('status').textContent = 'live - ' + new Date().toLocaleTimeString(); }
+  catch (e) { document.getElementById('status').textContent = 'the preview server is not running (python tools/preview/preview.py)'; }
+  setTimeout(tick, 250);
+}
+setInterval(() => { if (S && S.draw && S.draw.some(d => d.k === 'caret')) paint(); }, 500);
+document.fonts.load('12px pvserif').then(() => document.fonts.load('12px pvnum')).finally(() =>
+  fetch('/state').then(r => r.json()).then(j => { S = j; fit(); take(j); tick(); }));
+</script></body></html>

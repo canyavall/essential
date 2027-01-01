@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Drop data
+## Notes: Which mobs drop an item. Loaded only when you search on the Mobs module's Items page.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential, Essential_Mobs
+## LoadOnDemand: 1
+
+DropData.lua

@@ -1,0 +1,285 @@
+-- Essential: what other gear does to the character's numbers (2026-12-26, user: "armory, I want to see crit, hit and so on ... when
+-- equiping an item from the side panel I should see how numbers change and the plus minus").
+-- The numbers are the character window's (Ess/CharStats.lua: talents and buffs included). A change = the items' stats (without
+-- enchants, like the planner's %, set bonuses included) turned into those numbers with the game's own rates (S.Rates).
+local _, FLT = ...
+local UI = FLT.UI
+local L = FLT.L or setmetatable({}, { __index = function(_, k) return k end })
+local function N(s) return s end
+local GetItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+local GetItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+local getStats = (C_Item and C_Item.GetItemStats) or GetItemStats
+local GS = {}
+FLT.GearStats = GS
+
+local function idOf(link) return type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil end
+local function locOf(link) local id = idOf(link); return id and GetItemInfoInstant and select(4, GetItemInfoInstant(id)) or nil end
+-- the item without its enchant; a random "of the Eagle" bonus stays
+local function bare(link) return (link:gsub("(item:%d+):%d*", "%1:0", 1)) end
+
+-- items { [slot] = link } -> fn(slot or nil, key, value) for every stat of the items, of the set bonuses worn, and of their enchants
+-- when asked for; returns true when an item's stats are not loaded yet (the client asks the server; GET_ITEM_INFO_RECEIVED)
+function GS.Each(items, fn, enchants)
+  local sets, open = {}, false
+  for slot, link in pairs(items or {}) do
+    if type(link) == "string" then
+      local s = getStats and getStats(bare(link))
+      if s then for k, v in pairs(s) do fn(slot, k, v) end
+      else open = true; if GetItemInfo then GetItemInfo(link) end end
+      local e = enchants and tonumber(link:match("item:%d+:(%d+)"))
+      local en = e and FLT.ENCHANTS and FLT.ENCHANTS[e]
+      if en and type(en[2]) == "table" then for k, v in pairs(en[2]) do fn(slot, k, v) end end
+      local id = idOf(link)
+      local set = id and FLT.ITEM_SETS and FLT.ITEM_SETS.items[id]
+      if set then sets[set] = (sets[set] or 0) + 1 end
+    end
+  end
+  for set, n in pairs(sets) do
+    for _, b in ipairs(FLT.ITEM_SETS.bonus[set] or {}) do
+      if b[1] <= n then for k, v in pairs(b[2]) do fn(nil, k, v) end end
+    end
+  end
+  return open
+end
+
+-- a character's rates while the game has not told them (another character not played since): level 60 values of the classic game
+local PER_AGI = { HUNTER = 53, ROGUE = 29 }        -- agility for 1 % critical strike, else 20
+local PER_AGI_DODGE = { HUNTER = 26.5, ROGUE = 14.5 }
+local AP_STR = { WARRIOR = 2, PALADIN = 2, SHAMAN = 2, DRUID = 2 }
+local function guess(class, level)
+  local k = 60 / math.max(1, level or 60) -- (lower levels need less for 1 %)
+  local melee = class == "WARRIOR" or class == "ROGUE"
+  return { critAgi = k / (PER_AGI[class] or 20), dodgeAgi = k / (PER_AGI_DODGE[class] or 20), critInt = melee and 0 or k / 60,
+    apStr = AP_STR[class] or 1, apAgi = (class == "ROGUE" or class == "HUNTER") and 1 or 0, rapAgi = class == "HUNTER" and 2 or 0,
+    hp = 10, regen = 0 }
+end
+
+local SCHOOL = { holy = true, fire = true, nature = true, frost = true, shadow = true, arcane = true }
+local STAT = { str = "stat1", agi = "stat2", sta = "stat3", int = "stat4", spi = "stat5" }
+-- items -> { [CharStats key] = what they give }; 2nd value: something is not loaded yet
+function GS.Totals(items, rates, class, level, extra)
+  local KEYS, RATING = FLT.GEAR_STAT_KEYS or {}, FLT.GEAR_RATING or {}
+  local g = guess(class, level)
+  local r = setmetatable({}, { __index = function(_, k) local v = rates and rates[k]; if v == nil then v = g[k] end return v end })
+  local c = setmetatable({}, { __index = function() return 0 end })
+  local function add(slot, key, v)
+    local pct = key:match("^PCT_(.+)$")
+    local s = KEYS[pct or key]
+    if not s or type(v) ~= "number" then return end
+    if s == "shit" then s = "hit" elseif s == "scrit" then s = "crit" elseif s == "shaste" then s = "haste" end -- (Forever has one of each)
+    if s == "dps" then
+      s = slot == 16 and "mdps" or slot == 18 and "rdps" or nil
+      if not s then return end
+    elseif key == "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT" then s = "dmg" -- (spell power also heals, spell damage does not)
+    elseif not pct and RATING[s] and s ~= "def" then v = v * (r[s] or 1 / RATING[s]) end
+    c[s] = c[s] + v
+  end
+  local open = GS.Each(items, add)
+  for _, e in ipairs(extra or {}) do for k, v in pairs(e[2]) do add(nil, k, v * e[1]) end end -- { 1 or -1, stats }: an enchant
+  if class == "HUNTER" and FLT.GearValue and FLT.GearValue.RangedHit then -- (only the item's tooltip has it)
+    for _, link in pairs(items) do local id = idOf(link); if id then c.rhit = c.rhit + ((FLT.GearValue.RangedHit(id)) or 0) end end
+  end
+  local out = {}
+  for s, key in pairs(STAT) do out[key] = c[s] end
+  out.ap = c.ap + c.str * r.apStr + c.agi * r.apAgi
+  out.rap = c.ap + c.rap + c.agi * r.rapAgi
+  out.mhit = c.hit; out.rhit = c.hit + c.rhit; out.shit = c.hit
+  out.mcrit = c.crit + c.agi * r.critAgi; out.rcrit = out.mcrit; out.scrit = c.crit + c.int * r.critInt
+  out.mhaste, out.rhaste, out.shaste = c.haste, c.haste, c.haste
+  out.defense = c.def
+  out.dodge = c.dodge + c.agi * r.dodgeAgi + c.def * 0.04
+  out.parry = c.parry + c.def * 0.04; out.block = c.block + c.def * 0.04
+  out.blockv = c.bv + c.str / 20
+  out.armor = c.armor + c.agi * 2
+  out.health = c.hp + c.sta * r.hp
+  out.mana = c.mana + c.int * 15
+  out.mp5b = c.mp5; out.mp5a = c.mp5 + c.spi * r.regen
+  out.heal = c.sp + c.heal; out.spen = c.spen
+  for s in pairs(SCHOOL) do out["sp_" .. s] = c.sp + c.dmg + c[s] end
+  out.mdps = c.mdps + out.ap / 14; out.rdps = c.rdps + out.rap / 14
+  return out, open
+end
+-- what changes from the items `from` to the items `to`: { [CharStats key] = difference }; 2nd value: not all loaded yet
+function GS.Delta(from, to, rates, class, level, extra)
+  local a, openA = GS.Totals(from, rates, class, level)
+  local b, openB = GS.Totals(to, rates, class, level, extra)
+  for k, v in pairs(b) do
+    v = v - a[k]
+    b[k] = math.abs(v) >= 0.005 and v or nil
+  end
+  return b, openA or openB
+end
+-- kept.v with a difference on top; "sp" = the highest of the magic schools; a chance the character does not have stays 0
+function GS.Value(v, d, key)
+  if key == "sp" then
+    local best
+    for s in pairs(SCHOOL) do local n = v["sp_" .. s]; if n then n = n + (d["sp_" .. s] or 0); if not best or n > best then best = n end end end
+    return best
+  end
+  local n = v[key]
+  if not n then return nil end
+  if (key == "parry" or key == "block" or key == "blockv" or key == "mana") and n == 0 then return 0 end
+  return math.max(0, n + (d[key] or 0))
+end
+
+-- ITEMS TRIED ON: tried = list of links in the order they were put on, worn(slot) = the link worn there or nil
+-- -> { [slot] = link, or false = empty now }, { [index in tried] = slot it went to }
+function GS.Place(tried, worn)
+  local plan, at = {}, {}
+  local function on(slot) local p = plan[slot]; if p ~= nil then return p or nil end return worn(slot) end
+  for i, link in ipairs(tried) do
+    local id, loc = idOf(link), locOf(link)
+    local slots = loc and FLT.GEAR_LOC_SLOTS and FLT.GEAR_LOC_SLOTS[loc]
+    if slots then
+      local GV, slot, partner = FLT.GearValue, slots[1], nil
+      if loc == "INVTYPE_WEAPONOFFHAND" then slot = 17 end
+      if GV and GV.Upgrade then -- the slot (and the partner of a one-hand weapon) the planner's % is for
+        local _, _, _, _, replaced, _, _, mate, hand = GV.Upgrade(id, link)
+        if hand then slot, partner = 33 - hand, mate elseif replaced then slot = replaced end
+      end
+      if #slots == 2 and (loc ~= "INVTYPE_WEAPON" or (FLT.CanDualWield and FLT.CanDualWield())) and plan[slot] then
+        local other = slot == slots[1] and slots[2] or slots[1]
+        if not plan[other] then slot = other end -- a second ring, trinket or weapon goes to the other place
+      end
+      if slot == 17 and locOf(on(16)) == "INVTYPE_2HWEAPON" then plan[16] = false end
+      if slot == 16 and loc ~= "INVTYPE_2HWEAPON" and locOf(on(16)) ~= "INVTYPE_2HWEAPON" then partner = nil end
+      plan[slot] = link; at[i] = slot
+      if loc == "INVTYPE_2HWEAPON" then plan[17] = false
+      elseif partner and not on(33 - slot) then plan[33 - slot] = "item:" .. partner end
+    end
+  end
+  for i, slot in pairs(at) do if plan[slot] ~= tried[i] then at[i] = nil end end -- (another one took its place)
+  return plan, at
+end
+
+-- WHICH NUMBERS, the most telling ones first (a low window shows five lines)
+local LEFT = { "stat1", "stat2", "stat3", "stat4", "stat5", "health", "mana", "armor" }
+GS.ROLES = {
+  caster = { "sp", "scrit", "shit", "shaste", "mp5a", "heal", "spen", "dodge" },
+  healer = { "heal", "scrit", "mp5a", "shaste", "sp", "shit", "mp5b", "dodge" },
+  melee = { "ap", "mcrit", "mhit", "mhaste", "mdps", "dodge", "parry", "defense" },
+  ranged = { "rap", "rcrit", "rhit", "rhaste", "rdps", "mp5a", "dodge", "defense" },
+  tank = { "defense", "dodge", "parry", "block", "mhit", "mcrit", "ap", "blockv" },
+}
+local LABEL = { sp = N"Spell power", scrit = N"Crit", mcrit = N"Crit", rcrit = N"Crit", shit = N"Hit", mhit = N"Hit", rhit = N"Hit",
+  shaste = N"Haste", mhaste = N"Haste", rhaste = N"Haste", mp5a = N"Mana / 5 sec", mp5b = N"While casting", heal = N"Healing", spen = N"Penetration",
+  ap = N"Attack power", rap = N"Attack power", mdps = N"Weapon DPS", rdps = N"Weapon DPS", defense = N"Defense", blockv = N"Blocked",
+  health = N"Health", mana = N"Mana", armor = N"Armor", dodge = N"Dodge", parry = N"Parry", block = N"Block" }
+local BASE = { N"Strength", N"Agility", N"Stamina", N"Intellect", N"Spirit" }
+for i, n in ipairs(BASE) do LABEL["stat" .. i] = n end
+local CASTER = { MAGE = true, WARLOCK = true, PRIEST = true }
+local SPEC = { Balance = "caster", Elemental = "caster", Shadow = "caster", Restoration = "healer", Holy = "healer", Discipline = "healer",
+  Protection = "tank", ["Feral (Cat)"] = "melee", ["Feral (Bear)"] = "tank", Enhancement = "melee", Retribution = "melee" }
+function GS.Role(class, spec, v)
+  if class == "HUNTER" then return "ranged" end
+  local r = spec and SPEC[spec]
+  if r then return r end
+  if CASTER[class] then return "caster" end
+  if class == "WARRIOR" or class == "ROGUE" then return "melee" end
+  return v and (GS.Value(v, {}, "sp") or 0) > (v.ap or 0) and "caster" or "melee" -- (no talents yet)
+end
+local FMT -- CharStats' format of each number
+local function text(key, v)
+  local S = FLT.Ess.CharStats
+  if not FMT then
+    FMT = { sp = "n" }
+    for _, sheet in ipairs(S.SHEETS) do for _, g in ipairs(sheet.groups) do for _, row in ipairs(g[2]) do FMT[row[1]] = row[3] end end end
+  end
+  return S.Text(FMT[key] or "n", v), FMT[key] or "n"
+end
+GS.Text = function(key, v) return (text(key, v)) end
+function GS.Label(key) return L[LABEL[key] or key] end
+-- "+12" green, "-0.40%" red; nil = no difference that shows
+function GS.DiffText(key, old, new)
+  if not (old and new) then return nil end
+  local d = new - old
+  local s, fmt = text(key, math.abs(d))
+  if math.abs(d) < (fmt == "n" and 0.5 or fmt == "d" and 0.05 or 0.005) then return nil end
+  return (d > 0 and "+" or "-") .. s, d > 0
+end
+
+-- THE BOX under the character panel: box:Fit(room) shows as many lines as fit (false = none), box:Set fills them
+local ROW_MIN, ROW_MAX, HEAD_H = 14, 18, 18
+function UI.GearStatsBox(parent, panel)
+  local box = CreateFrame("Frame", nil, parent); box:Hide()
+  box:SetPoint("TOPLEFT", panel, "BOTTOMLEFT", 0, -4); box:SetPoint("TOPRIGHT", panel, "BOTTOMRIGHT", 0, -4)
+  UI.Card(box, box, 4, { 0.28, 0.25, 0.20, 0.90 }, { 0.05, 0.05, 0.06, 0.95 }, "BACKGROUND", 0)
+  local W = panel:GetWidth() or 350
+  local half = math.floor((W - 26) / 2)
+  local title = UI.NewLine(box, "GameFontNormalSmall", nil, UI.GOLD); title:SetPoint("TOPLEFT", 9, -4); title:SetPoint("RIGHT", -9, 0)
+  local cells, lines, rowH = {}, 0, ROW_MIN
+  local function place(c, i)
+    c:SetSize(half, rowH); c:ClearAllPoints()
+    c:SetPoint("TOPLEFT", 9 + (i - 1) % 2 * (half + 8), -HEAD_H - math.floor((i - 1) / 2) * rowH)
+    for _, fs in ipairs({ c.label, c.value, c.diff }) do
+      local font, _, flags = fs:GetFont(); if font then fs:SetFont(font, rowH >= 17 and 11 or 10, flags) end
+    end
+  end
+  local function cell(i)
+    local c = cells[i]; if c then return c end
+    c = CreateFrame("Frame", nil, box); c:EnableMouse(true)
+    c.label = UI.NewLine(c, "GameFontHighlightSmall"); c.label:SetPoint("LEFT")
+    c.diff = FLT.NewFS(c, nil, "OVERLAY", "GameFontHighlightSmall"); c.diff:SetPoint("RIGHT"); c.diff:SetJustifyH("RIGHT")
+    c.value = FLT.NewFS(c, nil, "OVERLAY", "GameFontHighlightSmall"); c.value:SetPoint("RIGHT", -46, 0); c.value:SetJustifyH("RIGHT")
+    c.label:SetPoint("RIGHT", c.value, "LEFT", -4, 0)
+    c:SetScript("OnEnter", function(self)
+      if not self.key then return end
+      if box.Tip then return box.Tip(self) end -- (another player's numbers: Essential_Inspect/Doll.lua)
+      local stat = tonumber(self.key:match("^stat(%d)$"))
+      if stat and box.own and not self.new and UI.AttributeTip(self, L[LABEL[self.key]], stat) then return end
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L[LABEL[self.key]], 1, 0.82, 0.2)
+      if self.new then GameTooltip:AddLine(string.format(L["Now %s, with these items %s"], (text(self.key, self.old)), (text(self.key, self.new))), 1, 1, 1) end
+      GameTooltip:AddLine(L["Your number from the character window, talents and buffs included. The change counts the items without enchants; talents that raise a stat by a percentage are not in it."], 0.9, 0.9, 0.9, true)
+      GameTooltip:Show()
+    end)
+    c:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    cells[i] = c; place(c, i)
+    return c
+  end
+  -- a width other than the panel's (the box placed on a page that changes its size)
+  function box:SetWide(w)
+    local h = math.floor((w - 26) / 2)
+    if h == half or h < 60 then return end
+    half = h
+    for i, c in ipairs(cells) do place(c, i) end
+  end
+  function box:Fit(room)
+    room = room - 4 - HEAD_H - 3
+    lines = math.min(#LEFT, math.floor(room / ROW_MIN))
+    self:SetShown(lines >= 3)
+    if lines >= 3 then
+      local h = math.max(ROW_MIN, math.min(ROW_MAX, math.floor(room / lines)))
+      if h ~= rowH then rowH = h; for i, c in ipairs(cells) do place(c, i) end end
+      self:SetHeight(HEAD_H + lines * rowH + 4)
+    end
+    return lines >= 3
+  end
+  -- kept: CharStats' numbers; base: what the gear compared with adds to them (nil = it is worn); d: the change; head: what is tried on
+  function box:Set(kept, own, role, base, d, head, open)
+    local S = FLT.Ess.CharStats
+    local v, right = kept and kept.v or {}, GS.ROLES[role]
+    box.own = own
+    local from = base or {}
+    local to = d and setmetatable({}, { __index = function(_, k) return (from[k] or 0) + (d[k] or 0) end }) or from
+    title:SetText(head or (kept and L["Stats"] or L["Stats: log in once with this character to see them."]))
+    for i = 1, math.max(#cells, lines * 2) do
+      local c = cell(i)
+      local key = i <= lines * 2 and (i % 2 == 1 and LEFT or right)[math.ceil(i / 2)] or nil
+      c:SetShown(key ~= nil); c.key, c.new = key, nil
+      if key then
+        local color = S.COLOR_OF[key == "sp" and "sp_arcane" or key] or { 0.9, 0.9, 0.9 }
+        c.label:SetText(L[LABEL[key]]); c.label:SetTextColor(FLT.TextC(color[1], color[2], color[3]))
+        local old, new = GS.Value(v, from, key), GS.Value(v, to, key)
+        local diff, up = GS.DiffText(key, old, new)
+        if d and not kept then diff, up = GS.DiffText(key, 0, d[key == "sp" and "sp_arcane" or key] or 0) end -- (not known: the change alone)
+        c.old = old; if diff and new then c.new = new end
+        c.value:SetText((text(key, new)))
+        c.diff:SetText(diff or (open and d and "..." or ""))
+        local r, g, b = 1, 1, 1
+        if diff then if up then r, g, b = 0.25, 1, 0.25 else r, g, b = 1, 0.35, 0.35 end end
+        c.value:SetTextColor(r, g, b); c.diff:SetTextColor(r, g, b)
+      end
+    end
+  end
+  return box
+end

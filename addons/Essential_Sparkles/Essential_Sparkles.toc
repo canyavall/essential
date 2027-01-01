@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Loot sparkles
+## Notes: Sparkles on quest items, herbs, ore, lootable and skinnable corpses.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## X-Essential-Module: Sparkles
+
+Ess\SparklesGlue.lua
+Ess\Sparkles\Coloring.lua
+Ess\Sparkles\IconHider.lua
+Ess\Sparkles\Sparkles.lua

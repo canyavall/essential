@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Bank
+## Notes: The bags and bank of every character of yours, anywhere, with a search over all of them.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## OptionalDeps: Essential_Auction
+## X-Essential-Module: Bank
+
+Bank.lua

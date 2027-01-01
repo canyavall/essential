@@ -1,0 +1,3 @@
+-- the last file of Essential: LoadTimes.lua measures up to here
+local _, FLT = ...
+if FLT.LoadTimes then FLT.LoadTimes.FilesDone() end

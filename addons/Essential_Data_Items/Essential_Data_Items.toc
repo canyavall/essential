@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Item lists
+## Notes: Reputation and set rewards, reagent sources, gear names. Loaded only when a page needs them.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## LoadOnDemand: 1
+
+Data\Armory.lua
+Data\ReagentSources.lua
+Data\BoeItems.lua
+Data\ItemNames.lua

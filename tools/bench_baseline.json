@@ -1,0 +1,2520 @@
+[
+ {
+  "date": "2026-12-23",
+  "note": "The first baseline (Quests list in folding zones / chains, login recorder)",
+  "numbers": {
+   "Essential": {
+    "src_kb": 11070,
+    "kept_kb": 27345,
+    "kinstr": 720
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5871,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 150,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 63,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 36,
+    "kept_kb": 80,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 1,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 30,
+    "kept_kb": 73,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_NextSteps": {
+    "src_kb": 14,
+    "kept_kb": 32,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_NextSteps": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1769,
+    "kept_kb": 7711,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 138,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 3,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 373,
+    "kinstr": 156
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 7
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 959,
+    "kinstr": 272
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4254,
+    "kinstr": 1968
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 122
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 892
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 931
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Classes tab, tooltip at the mouse and the Spells options removed; shared folding list and player sheet (total down; ADDON_LOADED frees less because less is loaded)",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10791,
+    "kept_kb": 26850,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5759,
+    "kinstr": 3
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_NextSteps": {
+    "src_kb": 14,
+    "kept_kb": 32,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_NextSteps": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1762,
+    "kept_kb": 7696,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 138,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 155
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 7
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 956,
+    "kinstr": 268
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 81
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 892
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 931
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Next steps removed; Modules page inside Settings",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10791,
+    "kept_kb": 26850,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5759,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1762,
+    "kept_kb": 7697,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 138,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 956,
+    "kinstr": 267
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4252,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 122
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 891
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 931
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Reputation is its own tab, special quests moved to Quests, new icon",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10772,
+    "kept_kb": 26813,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5756,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 39,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1763,
+    "kept_kb": 7699,
+    "kinstr": 236
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 138,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 3
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 7
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 956,
+    "kinstr": 267
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 891
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 930
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Reputation in the game's groups; Guild options under World Map",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10777,
+    "kept_kb": 26826,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5758,
+    "kinstr": 3
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1764,
+    "kept_kb": 7699,
+    "kinstr": 236
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 138,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 3
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 956,
+    "kinstr": 266
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1968
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 891
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 931
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Second herb and ore sparkle removed",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10755,
+    "kept_kb": 26793,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5753,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1764,
+    "kept_kb": 7699,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 139,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 955,
+    "kinstr": 266
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 891
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 930
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Shown tabs, seasonal banner and second quest sparkle removed",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10735,
+    "kept_kb": 26760,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5745,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1764,
+    "kept_kb": 7699,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 139,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 955,
+    "kinstr": 265
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 122
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 891
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 931
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Armory > Characters, Shown tabs, seasonal banner and second quest sparkle removed",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10700,
+    "kept_kb": 26689,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5737,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 85,
+    "kept_kb": 182,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 18,
+    "kept_kb": 38,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 69,
+    "kept_kb": 151,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 29,
+    "kept_kb": 68,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 48,
+    "kept_kb": 107,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 32,
+    "kept_kb": 76,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1764,
+    "kept_kb": 7699,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 140,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 3
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 369,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 7
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 955,
+    "kinstr": 266
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 891
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 930
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "note": "Farming tracker; pretty tooltips module",
+  "numbers": {
+   "Essential": {
+    "src_kb": 10675,
+    "kept_kb": 26653,
+    "kinstr": 717
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": -5723,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 84,
+    "kept_kb": 180,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 16,
+    "kept_kb": 35,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_DropData": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 80,
+    "kept_kb": 178,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Guild": {
+    "src_kb": 27,
+    "kept_kb": 63,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Inspect": {
+    "src_kb": 46,
+    "kept_kb": 102,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 30,
+    "kept_kb": 70,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1759,
+    "kept_kb": 7688,
+    "kinstr": 237
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 139,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 2
+   },
+   "Essential_Tooltips": {
+    "src_kb": 809,
+    "kept_kb": 551,
+    "kinstr": 28
+   },
+   "login: ADDON_LOADED Essential_Tooltips": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 370,
+    "kinstr": 154
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 8,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 956,
+    "kinstr": 264
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1967
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 79
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 878
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 918
+   }
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "note": "Performance pass: QuestDB as text lines, languages and page data load on demand, tooltip indexes warmed after the login; DropData no longer counted at the login. Up: ADDON_LOADED Essential no longer frees the unused languages, login timers build the tooltip indexes (before: in the first tooltip), Quests page decodes its lines, Gathering takes over a growth of Lua's string table",
+  "numbers": {
+   "Essential": {
+    "src_kb": 6194,
+    "kept_kb": 17267,
+    "kinstr": 627
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": 6,
+    "kinstr": 2
+   },
+   "Essential_Auction": {
+    "src_kb": 92,
+    "kept_kb": 194,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 17,
+    "kept_kb": 36,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Gathering": {
+    "src_kb": 85,
+    "kept_kb": 443,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 27,
+    "kept_kb": 63,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 46,
+    "kept_kb": 102,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 1,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 30,
+    "kept_kb": 70,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1485,
+    "kept_kb": 2798,
+    "kinstr": 73
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 140,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 3
+   },
+   "Essential_Tooltips": {
+    "src_kb": 809,
+    "kept_kb": 554,
+    "kinstr": 28
+   },
+   "login: ADDON_LOADED Essential_Tooltips": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 376,
+    "kinstr": 155
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 9,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 1377,
+    "kinstr": 528
+   },
+   "Essential_Data_Items": {
+    "src_kb": 828,
+    "kept_kb": 2142,
+    "kinstr": 68
+   },
+   "Essential_Data_Pets": {
+    "src_kb": 225,
+    "kept_kb": 666,
+    "kinstr": 27
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 3
+   },
+   "Essential_Lang_deDE": {
+    "src_kb": 821,
+    "kept_kb": 1946,
+    "kinstr": 3
+   },
+   "Essential_Lang_esES": {
+    "src_kb": 855,
+    "kept_kb": 1447,
+    "kinstr": 3
+   },
+   "Essential_Lang_frFR": {
+    "src_kb": 847,
+    "kept_kb": 1393,
+    "kinstr": 3
+   },
+   "Essential_Lang_ptBR": {
+    "src_kb": 853,
+    "kept_kb": 1435,
+    "kinstr": 2
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4252,
+    "kinstr": 1968
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1476
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1516
+   },
+   "case: Item tooltip: the indexes": {
+    "src_kb": 0,
+    "kept_kb": 679,
+    "kinstr": 737
+   },
+   "case: Gathering pins: 300, near check x 40, standing": {
+    "src_kb": 0,
+    "kept_kb": 435,
+    "kinstr": 317
+   },
+   "case: Gathering pins: 300, near check x 40, walking": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 730
+   },
+   "case: Cheap Upgrades: list and bonuses": {
+    "src_kb": 0,
+    "kept_kb": 2611,
+    "kinstr": 2252
+   }
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "note": "New module Essential_PvP (own revenge book, battleground line-up)",
+  "numbers": {
+   "Essential": {
+    "src_kb": 6251,
+    "kept_kb": 17364,
+    "kinstr": 627
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": 6,
+    "kinstr": 3
+   },
+   "Essential_Auction": {
+    "src_kb": 92,
+    "kept_kb": 194,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 17,
+    "kept_kb": 36,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Gathering": {
+    "src_kb": 85,
+    "kept_kb": 443,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 27,
+    "kept_kb": 63,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 46,
+    "kept_kb": 102,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 1,
+    "kinstr": 1
+   },
+   "Essential_Mobs": {
+    "src_kb": 30,
+    "kept_kb": 70,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_PvP": {
+    "src_kb": 65,
+    "kept_kb": 164,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_PvP": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1485,
+    "kept_kb": 2800,
+    "kinstr": 73
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 140,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 2
+   },
+   "Essential_Tooltips": {
+    "src_kb": 809,
+    "kept_kb": 551,
+    "kinstr": 28
+   },
+   "login: ADDON_LOADED Essential_Tooltips": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 383,
+    "kinstr": 156
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 10,
+    "kinstr": 8
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 1378,
+    "kinstr": 530
+   },
+   "Essential_Data_Items": {
+    "src_kb": 828,
+    "kept_kb": 2142,
+    "kinstr": 68
+   },
+   "Essential_Data_Pets": {
+    "src_kb": 225,
+    "kept_kb": 666,
+    "kinstr": 28
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 3
+   },
+   "Essential_Lang_deDE": {
+    "src_kb": 821,
+    "kept_kb": 1946,
+    "kinstr": 3
+   },
+   "Essential_Lang_esES": {
+    "src_kb": 855,
+    "kept_kb": 1447,
+    "kinstr": 3
+   },
+   "Essential_Lang_frFR": {
+    "src_kb": 847,
+    "kept_kb": 1393,
+    "kinstr": 2
+   },
+   "Essential_Lang_ptBR": {
+    "src_kb": 853,
+    "kept_kb": 1435,
+    "kinstr": 3
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1968
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1477
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1515
+   },
+   "case: Item tooltip: the indexes": {
+    "src_kb": 0,
+    "kept_kb": 679,
+    "kinstr": 737
+   },
+   "case: Gathering pins: 300, near check x 40, standing": {
+    "src_kb": 0,
+    "kept_kb": 435,
+    "kinstr": 317
+   },
+   "case: Gathering pins: 300, near check x 40, walking": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 730
+   },
+   "case: Cheap Upgrades: list and bonuses": {
+    "src_kb": 0,
+    "kept_kb": 2611,
+    "kinstr": 2252
+   }
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "note": "PvP friends and guild, map bar, statistics, calendar, battleground timers, boss tactics (Essential_Data_Bosses)",
+  "numbers": {
+   "Essential": {
+    "src_kb": 6333,
+    "kept_kb": 17592,
+    "kinstr": 631
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": 6,
+    "kinstr": 3
+   },
+   "Essential_Auction": {
+    "src_kb": 92,
+    "kept_kb": 450,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Bank": {
+    "src_kb": 17,
+    "kept_kb": 36,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 24,
+    "kept_kb": 46,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Gathering": {
+    "src_kb": 87,
+    "kept_kb": 194,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 27,
+    "kept_kb": 63,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 46,
+    "kept_kb": 103,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 1,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 30,
+    "kept_kb": 70,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_PvP": {
+    "src_kb": 91,
+    "kept_kb": 227,
+    "kinstr": 3
+   },
+   "login: ADDON_LOADED Essential_PvP": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1485,
+    "kept_kb": 2797,
+    "kinstr": 73
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 139,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 3
+   },
+   "Essential_Tooltips": {
+    "src_kb": 809,
+    "kept_kb": 551,
+    "kinstr": 28
+   },
+   "login: ADDON_LOADED Essential_Tooltips": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 385,
+    "kinstr": 156
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 10,
+    "kinstr": 9
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 1380,
+    "kinstr": 532
+   },
+   "Essential_Data_Bosses": {
+    "src_kb": 92,
+    "kept_kb": 207,
+    "kinstr": 8
+   },
+   "Essential_Data_Items": {
+    "src_kb": 828,
+    "kept_kb": 2142,
+    "kinstr": 68
+   },
+   "Essential_Data_Pets": {
+    "src_kb": 225,
+    "kept_kb": 666,
+    "kinstr": 28
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 3
+   },
+   "Essential_Lang_deDE": {
+    "src_kb": 821,
+    "kept_kb": 1946,
+    "kinstr": 3
+   },
+   "Essential_Lang_esES": {
+    "src_kb": 855,
+    "kept_kb": 1447,
+    "kinstr": 3
+   },
+   "Essential_Lang_frFR": {
+    "src_kb": 847,
+    "kept_kb": 1394,
+    "kinstr": 3
+   },
+   "Essential_Lang_ptBR": {
+    "src_kb": 853,
+    "kept_kb": 1435,
+    "kinstr": 3
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4254,
+    "kinstr": 1968
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 81
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1476
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1516
+   },
+   "case: Item tooltip: the indexes": {
+    "src_kb": 0,
+    "kept_kb": 679,
+    "kinstr": 737
+   },
+   "case: Gathering pins: 300, near check x 40, standing": {
+    "src_kb": 0,
+    "kept_kb": 435,
+    "kinstr": 317
+   },
+   "case: Gathering pins: 300, near check x 40, walking": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 730
+   },
+   "case: Cheap Upgrades: list and bonuses": {
+    "src_kb": 0,
+    "kept_kb": 2611,
+    "kinstr": 2252
+   }
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "note": "new case: guild professions (600 lines, 500 members)",
+  "numbers": {
+   "Essential": {
+    "src_kb": 6395,
+    "kept_kb": 18009,
+    "kinstr": 633
+   },
+   "login: ADDON_LOADED Essential": {
+    "src_kb": 0,
+    "kept_kb": 6,
+    "kinstr": 3
+   },
+   "Essential_Auction": {
+    "src_kb": 92,
+    "kept_kb": 194,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Auction": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Bank": {
+    "src_kb": 17,
+    "kept_kb": 36,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Bank": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Books": {
+    "src_kb": 66,
+    "kept_kb": 118,
+    "kinstr": 0
+   },
+   "login: ADDON_LOADED Essential_Books": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Fishing": {
+    "src_kb": 8,
+    "kept_kb": 17,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Fishing": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1
+   },
+   "Essential_Gathering": {
+    "src_kb": 87,
+    "kept_kb": 194,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Gathering": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Guild": {
+    "src_kb": 31,
+    "kept_kb": 69,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Guild": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Inspect": {
+    "src_kb": 47,
+    "kept_kb": 102,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Inspect": {
+    "src_kb": 0,
+    "kept_kb": 1,
+    "kinstr": 2
+   },
+   "Essential_Mobs": {
+    "src_kb": 43,
+    "kept_kb": 103,
+    "kinstr": 1
+   },
+   "login: ADDON_LOADED Essential_Mobs": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_PvP": {
+    "src_kb": 84,
+    "kept_kb": 207,
+    "kinstr": 3
+   },
+   "login: ADDON_LOADED Essential_PvP": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Quests": {
+    "src_kb": 1485,
+    "kept_kb": 2797,
+    "kinstr": 73
+   },
+   "login: ADDON_LOADED Essential_Quests": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "Essential_Sparkles": {
+    "src_kb": 94,
+    "kept_kb": 139,
+    "kinstr": 2
+   },
+   "login: ADDON_LOADED Essential_Sparkles": {
+    "src_kb": 0,
+    "kept_kb": 4,
+    "kinstr": 3
+   },
+   "Essential_Tooltips": {
+    "src_kb": 809,
+    "kept_kb": 551,
+    "kinstr": 28
+   },
+   "login: ADDON_LOADED Essential_Tooltips": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 2
+   },
+   "login: PLAYER_LOGIN": {
+    "src_kb": 0,
+    "kept_kb": 385,
+    "kinstr": 157
+   },
+   "login: PLAYER_ENTERING_WORLD": {
+    "src_kb": 0,
+    "kept_kb": 11,
+    "kinstr": 9
+   },
+   "login: timers": {
+    "src_kb": 0,
+    "kept_kb": 1413,
+    "kinstr": 557
+   },
+   "Essential_Data_Bosses": {
+    "src_kb": 92,
+    "kept_kb": 207,
+    "kinstr": 7
+   },
+   "Essential_Data_Items": {
+    "src_kb": 828,
+    "kept_kb": 2142,
+    "kinstr": 68
+   },
+   "Essential_Data_Pets": {
+    "src_kb": 225,
+    "kept_kb": 666,
+    "kinstr": 28
+   },
+   "Essential_DropData": {
+    "src_kb": 2500,
+    "kept_kb": 2499,
+    "kinstr": 3
+   },
+   "Essential_Lang_deDE": {
+    "src_kb": 819,
+    "kept_kb": 1945,
+    "kinstr": 3
+   },
+   "Essential_Lang_esES": {
+    "src_kb": 854,
+    "kept_kb": 1445,
+    "kinstr": 3
+   },
+   "Essential_Lang_frFR": {
+    "src_kb": 846,
+    "kept_kb": 1392,
+    "kinstr": 3
+   },
+   "Essential_Lang_ptBR": {
+    "src_kb": 851,
+    "kept_kb": 1433,
+    "kinstr": 3
+   },
+   "case: Search: build the index": {
+    "src_kb": 0,
+    "kept_kb": 4253,
+    "kinstr": 1968
+   },
+   "case: Search: one key press": {
+    "src_kb": 0,
+    "kept_kb": -1,
+    "kinstr": 121
+   },
+   "case: Item names: search 'of the'": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 78
+   },
+   "case: L[] x 10000": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 80
+   },
+   "case: Quests: all quests, by zone": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1476
+   },
+   "case: Quests: all quests, by chain": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 1516
+   },
+   "case: Item tooltip: the indexes": {
+    "src_kb": 0,
+    "kept_kb": 679,
+    "kinstr": 737
+   },
+   "case: Guild professions: 600 lines, 500 members": {
+    "src_kb": 0,
+    "kept_kb": 572,
+    "kinstr": 127
+   },
+   "case: Gathering pins: 300, near check x 40, standing": {
+    "src_kb": 0,
+    "kept_kb": 435,
+    "kinstr": 316
+   },
+   "case: Gathering pins: 300, near check x 40, walking": {
+    "src_kb": 0,
+    "kept_kb": 0,
+    "kinstr": 731
+   },
+   "case: Cheap Upgrades: list and bonuses": {
+    "src_kb": 0,
+    "kept_kb": 2610,
+    "kinstr": 2252
+   }
+  }
+ }
+]

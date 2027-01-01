@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: |cff66ccffEssential|r: Auction
+## Notes: Auction prices from scans: the Auction tab, the auction house's Essential tab, prices on tooltips.
+## Author: canya
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
+## Version: @project-version@
+## Group: Essential
+## Dependencies: Essential
+## X-Essential-Module: Auction
+
+AHScan.lua
+UI\AHTab.lua
+Ess\Auction.lua
+Ess\AuctionUI.lua
+Ess\AuctionShare.lua
+Ess\ShopPanel.lua
