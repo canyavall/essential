@@ -526,22 +526,30 @@ class TabTest(unittest.TestCase):
           P.Add("w", { guid = "Player-1-0B", name = "Elira Dawn", class = "WARRIOR", level = 30 }, { t = now - 90000 })
           P.Share.Store({ key = "Zed-Moor", t = now - 60, victim = "Annika Reed", class = "ROGUE" })
           Essential:OpenPanel("esspvp")
-          local f, F = P._panel, P._pane.fold
-          local all = F.asText("key")
-          F.toggle("You killed"); local folded = F.asText("key"); F.toggle("You killed")
-          P._state.text = "elira"; f:Refresh(); local found = F.asText("key"); P._state.text = ""
-          P._state.sel = "r:Zed-Moor"; f:Refresh()
-          P._state.sel = "m:Annika Reed"; f:Refresh(); assert(P._state.sel == "m:Annika Reed")
-          P._state.settings = true; f:Refresh(); P._state.settings = nil
-          SlashCmdList.ESSENTIAL("pvp mordak"); local slash = F.asText("key"); P._panel.box:SetText("")
+          -- three columns (2027-01-01): the kinds in the side list with their counts, the names of the chosen one, the player
+          local f, F, S = P._panel, P._pane.fold, P._state
+          local function counts() local o = {} for _, k in ipairs({ "lost", "won", "mates", "heard" }) do o[#o + 1] = P._nav[k].count:GetText() end return table.concat(o, ",") end
+          local first, n = S.group .. " " .. F.asText("key") .. " " .. tostring(S.sel), counts()
+          P._nav.won:GetScript("OnClick")(P._nav.won); local won = S.group .. " " .. F.asText("key")
+          P._nav.lost:GetScript("OnClick")(P._nav.lost)
+          S.text = "elira"; f:Refresh(); local found = S.group .. " " .. F.asText("key") .. " " .. counts(); S.text = ""
+          S.sel, S.group = "r:Zed-Moor", nil; f:Refresh(); local rep = S.group .. " " .. S.sel
+          S.sel, S.group = "m:Annika Reed", nil; f:Refresh(); assert(S.sel == "m:Annika Reed" and S.group == "mates")
+          S.settings = true; f:Refresh(); S.settings = nil
+          P._nav.lost:GetScript("OnClick")(P._nav.lost)
+          SlashCmdList.ESSENTIAL("pvp mordak"); local slash = S.group .. " " .. F.asText("key"); P._panel.box:SetText("")
+          P.Open("Player-1-0B"); local opened = S.group .. " " .. S.sel
           P.Remove("Player-1-0B", true); P.Changed(); f:Refresh()
-          return all, folded, found, slash, P.DB().tot.won
+          return first, n, won, found, rep, slash, opened, P.DB().tot.won
         """)
-        self.assertEqual(r[0], "-Killed you Player-1-0A -You killed Player-1-0A Player-1-0B -Friends and guild m:Annika Reed -Who killed them r:Zed-Moor")
-        self.assertEqual(r[1], "-Killed you Player-1-0A +You killed -Friends and guild m:Annika Reed -Who killed them r:Zed-Moor")
-        self.assertEqual(r[2], "-You killed Player-1-0B")
-        self.assertEqual(r[3], "-Killed you Player-1-0A -You killed Player-1-0A")
-        self.assertEqual(r[4], 1)
+        self.assertEqual(r[0], "lost Player-1-0A Player-1-0A")
+        self.assertEqual(r[1], "1,2,1,1")
+        self.assertEqual(r[2], "won Player-1-0A Player-1-0B")
+        self.assertEqual(r[3], "won Player-1-0B ,1,,")
+        self.assertEqual(r[4], "heard r:Zed-Moor")
+        self.assertEqual(r[5], "lost Player-1-0A")
+        self.assertEqual(r[6], "won Player-1-0B")
+        self.assertEqual(r[7], 1)
         import json
         self.assertEqual([e["msg"] for e in json.loads(g.state(True))["errors"]], [])
 

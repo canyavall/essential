@@ -360,6 +360,8 @@ function FLT.Ess.NewDetail(P, dsf, opts)
     y = y - 14
   end
   function P.reset()
+    -- (the width again: a narrow detail, beside a side list and a list as on PvP, must not keep the 600 it starts with)
+    local w = dsf:GetWidth(); if w and w > 0 then dchild:SetWidth(math.max(300, w)) end
     for i = 1, nfs do fsPool[i]:Hide() end
     for i = 1, nlinks do linkPool[i]:Hide() end
     for i = 1, nbox do boxPool[i]:Hide() end

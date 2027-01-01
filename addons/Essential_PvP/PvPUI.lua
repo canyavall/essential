@@ -1,6 +1,7 @@
--- Essential: the PvP tab. Left three lists that fold: who killed you (red: ganking you now), whom you killed, and who killed guild members
--- and friends (reported by others); and your friends and guild members, with what they share. Right the player: totals, every fight with when, where and both levels (a click shows the place on the map),
--- what others reported; or the settings.
+-- Essential: the PvP tab. Three columns as on Professions (user 2027-01-01: "3 sidebars one after the other"): the side list with the
+-- kinds - who killed you (red: ganking you now), whom you killed, your friends and guild members with what they share, who killed
+-- them (reported by others); the names of the chosen kind; the player: totals, every fight with when, where and both levels (a click
+-- shows the place on the map), what others reported; or the settings.
 local _, FLT = ..., Essential
 local UI = FLT.UI
 local L = FLT.L or setmetatable({}, { __index = function(_, k) return k end })
@@ -10,15 +11,15 @@ local C = FLT.Ess.COLORS
 
 local RED, GREEN, ORANGE, BLUE = { 1, 0.32, 0.26 }, { 0.40, 0.82, 0.40 }, { 0.95, 0.62, 0.25 }, { 0.45, 0.72, 1 }
 local ICON = "Interface\\Icons\\INV_BannerPVP_02"
-local state = { text = "", open = {} }
+local state = { text = "" }
 local panel, P
 B._state = state
 
 local GROUPS = {
-  { key = "lost", label = N"Killed you" },
-  { key = "won", label = N"You killed" },
-  { key = "mates", label = N"Friends and guild" },
-  { key = "heard", label = N"Who killed them" },
+  { key = "lost", label = N"Killed you", icon = "Interface\\Icons\\Spell_Shadow_DeathScream" },
+  { key = "won", label = N"You killed", icon = "Interface\\Icons\\INV_Sword_04" },
+  { key = "mates", label = N"Friends and guild", icon = "Interface\\Icons\\Ability_Warrior_BattleShout" },
+  { key = "heard", label = N"Who killed them", icon = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01" },
 }
 -- the reports as rows of the list: { id = "r:" .. key, h = report }
 local function heardRows(text)
@@ -133,7 +134,7 @@ local function renderMate(name)
   local function line(who, class, level, times, zones)
     local id = idOf(who)
     P.link(string.format("%s%s|r  |cffd8d0c0%s%dx, last %s|r", FLT.Ess.ClassHex(class), who, level and (string.format(L["Level %d"], level) .. "  ·  ") or "",
-      #times, FLT.Ess.Ago(times[1])), id and function() state.sel = id; panel:Refresh() end or nil, function(tt)
+      #times, FLT.Ess.Ago(times[1])), id and function() state.sel, state.group = id, nil; panel:Refresh() end or nil, function(tt)
       for _, t in ipairs(times) do tt:AddLine(stamp(t) .. (zones and zones[t] and ("  ·  " .. zones[t]) or ""), 0.9, 0.9, 0.9) end
       if id then tt:AddLine(L["Also in your book. Click: show."], 1, 0.82, 0.2) end
     end)
@@ -186,17 +187,28 @@ end
 local function createPanel(parent)
   panel = CreateFrame("Frame", nil, parent)
   UI.PlacePanel(panel, parent)
-  local head = UI.PageHeader(panel, { x = 0, y = 0, right = 46, placeholder = L["Name, class, guild, zone..."],
+  -- the side list from the top and the head beside it (as Statistics); its entries are the kinds, the names in the middle column
+  UI.TitleBand(panel)
+  local nav, ny = UI.SideNav(panel, -74)
+  local navBtn = {}
+  for _, g in ipairs(GROUPS) do
+    local b; b, ny = UI.NavEntry(nav, ny, L[g.label], g.icon)
+    UI.NavCount(b)
+    b:SetScript("OnClick", function() state.group, state.settings, state.sel = g.key, nil, nil; panel:Refresh() end)
+    navBtn[g.key] = b
+  end
+  local body = UI.NavBody(panel, nav)
+  local head = UI.PageHeader(body, { x = 0, y = 0, right = 46, placeholder = L["Name, class, guild, zone..."],
     onSearch = function(t) state.text = t or ""; if P then panel:Refresh() end end })
   panel.box = head.box
 
-  local sortBtn = UI.GoldButton(panel, "", 130, 22, nil, 11); sortBtn:SetPoint("TOPLEFT", 8, -62)
+  local sortBtn = UI.GoldButton(body, "", 130, 22, nil, 11); sortBtn:SetPoint("TOPLEFT", 8, -62)
   sortBtn:SetScript("OnClick", function() state.sort = state.sort ~= "most" and "most" or nil; panel:Refresh() end)
-  local setBtn = UI.GoldButton(panel, L["Settings"], 100, 22, nil, 11); setBtn:SetPoint("LEFT", sortBtn, "RIGHT", 6, 0)
+  local setBtn = UI.GoldButton(body, L["Settings"], 100, 22, nil, 11); setBtn:SetPoint("LEFT", sortBtn, "RIGHT", 6, 0)
   setBtn:SetScript("OnClick", function() state.settings = not state.settings; panel:Refresh() end)
-  local info = UI.NewLine(panel, nil, nil, C.GREY); info:SetPoint("LEFT", setBtn, "RIGHT", 12, 0)
+  local info = UI.NewLine(body, nil, nil, C.GREY); info:SetPoint("LEFT", setBtn, "RIGHT", 12, 0)
 
-  P = FLT.Ess.NewPane(panel, { top = -92, fold = true, onRow = function(r) state.settings = nil; state.sel = r.key; panel:Refresh() end })
+  P = FLT.Ess.NewPane(body, { top = -92, listW = 250, fold = true, onRow = function(r) state.settings = nil; state.sel = r.key; panel:Refresh() end })
   P.showBar(false)
 
   local function playerRow(x, field)
@@ -248,23 +260,31 @@ local function createPanel(parent)
     setBtn:SetActive(state.settings and true or false)
     local tot = B.DB().tot
     info:SetText(string.format(L["%d players  ·  killed you %d times  ·  you killed %d"], B.Count(), tot.lost or 0, tot.won or 0))
-    local F, first, valid = P.fold, nil, false
-    F.clear()
+    -- every kind's names (for the counts); the chosen kind: as picked, else the one with the player asked for (state.group nil:
+    -- B.Open, a click on a name in a friend's list), else the first with names; the search moves to a kind that has hits
+    local of, has = {}, nil
     for _, g in ipairs(GROUPS) do
-      local rows = g.key == "heard" and heardRows(state.text) or g.key == "mates" and mateRows(state.text) or not ROW[g.key] and B.List(g.key, state.text, state.sort) or {}
-      if #rows > 0 then
-        local open = state.text ~= "" or state.open[g.key] ~= false
-        local ids = {}
-        for i, x in ipairs(rows) do ids[i] = x.id; if x.id == state.sel then valid = true end end
-        F.addHead(L[g.label], open, nil, nil, function() state.open[g.key] = not open; panel:Refresh() end, ids, tostring(#rows))
-        if open then
-          first = first or ids[1]
-          for _, x in ipairs(rows) do if ROW[g.key] then ROW[g.key](x) else playerRow(x, g.key) end end
-        end
-      end
+      local rows = g.key == "heard" and heardRows(state.text) or g.key == "mates" and mateRows(state.text) or B.List(g.key, state.text, state.sort)
+      of[g.key] = rows
+      navBtn[g.key].count:SetText(#rows > 0 and tostring(#rows) or "")
+      if not has and state.sel then for _, x in ipairs(rows) do if x.id == state.sel then has = g.key; break end end end
     end
-    P.empty:SetText(state.text ~= "" and L["Nothing matches the search."] or L["Nobody yet. Players who kill you in the open world, and those you kill, are listed here."])
-    if not valid then state.sel = first end
+    local group = state.group
+    if not group or (#of[group] == 0 and state.text ~= "") then
+      group = has or group
+      if not group or #of[group] == 0 then for _, g in ipairs(GROUPS) do if #of[g.key] > 0 then group = g.key; break end end end
+    end
+    group = group or "lost"; state.group = group
+    for k, b in pairs(navBtn) do b:SetActive(k == group) end
+    local F, valid = P.fold, false
+    F.clear()
+    for _, x in ipairs(of[group]) do
+      if x.id == state.sel then valid = true end
+      if ROW[group] then ROW[group](x) else playerRow(x, group) end
+    end
+    P.empty:SetText(state.text ~= "" and L["Nothing matches the search."] or group == "mates" and L["Nobody yet. Guild members and friends with the Revenge Book or Essential show up here."]
+      or group == "heard" and L["Nothing told yet."] or L["Nobody yet. Players who kill you in the open world, and those you kill, are listed here."])
+    if not valid then state.sel = of[group][1] and of[group][1].id end
     P.selected = not state.settings and state.sel or nil
     F.show()
     P.reset()
@@ -281,7 +301,7 @@ local function createPanel(parent)
     due = true
     C_Timer.After(0.5, function() due = false; if panel:IsVisible() then panel:Refresh() end end)
   end)
-  B._panel, B._pane = panel, P
+  B._panel, B._pane, B._nav = panel, P, navBtn
   panel:Hide()
   return panel
 end
@@ -292,7 +312,7 @@ UI.RegisterPanel({ key = "esspvp", glyph = ICON, label = N"PvP", order = 16, tab
 function B.Open(id)
   FLT:OpenPanel("esspvp")
   if not B._panel then return end
-  if id and B.DB().people[id] then state.settings, state.sel = nil, id; B._panel:Refresh() end
+  if id and B.DB().people[id] then state.settings, state.sel, state.group = nil, id, nil; B._panel:Refresh() end
 end
 function B.Slash(rest)
   rest = (rest or ""):lower()
