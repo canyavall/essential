@@ -1613,7 +1613,11 @@ function UI.CreateGearPlanner(parent)
   -- "All slots": Raids & dungeons / PvP / World farming (GV.SetActivity; also the tooltips' and bags' upgrades)
   local actBtn = UI.GoldButton(right, "", 74, 22, nil, 11); actBtn:SetPoint("TOPLEFT", 12, -44)
   local ACT_SHORT = { raid = N"PvE", pvp = N"PvP", farm = N"Farming" }
-  function actBtn.Paint() local GV = FLT.GearValue; actBtn:SetText(L[ACT_SHORT[GV and GV.Activity and GV.Activity() or "raid"] or "PvE"]) end
+  -- (SetLabel: a GoldButton's text; 2027-01-01, user: "the button don't show the text, so I really don't know what is it for")
+  function actBtn.Paint()
+    local GV = FLT.GearValue
+    actBtn:SetLabel(L["Rank for"] .. ": " .. L[ACT_SHORT[GV and GV.Activity and GV.Activity() or "raid"] or "PvE"])
+  end
   actBtn:SetScript("OnClick", function(self)
     local GV = FLT.GearValue
     if not (GV and GV.ACTIVITIES and UI.OpenDropDown) then return end
@@ -2468,7 +2472,9 @@ function UI.CreateGearPlanner(parent)
     showPrice(tab == "cheap"); showScanInfo(tab == "cheap")
     local act = not enchMode and search == "" and (tab == "suggest" or tab == "cheap")
     actBtn:SetShown(act); actBtn.Paint()
-    suggestAllBtn:SetShown(sa); title:ClearAllPoints(); title:SetPoint("TOPLEFT", act and 94 or 16, -48); title:SetWidth(act and 146 or 170)
+    suggestAllBtn:SetShown(sa); title:ClearAllPoints()
+    if act then title:SetPoint("LEFT", actBtn, "RIGHT", 10, 0) else title:SetPoint("TOPLEFT", 16, -48) end
+    title:SetWidth(act and math.max(60, 240 - actBtn:GetWidth()) or 170)
     local bis = tab == "bis"
     if not bis then showBis(false) end
     -- the enchant list waits for any item (no list of its own); the item lists fill "wanted" anew on every pass

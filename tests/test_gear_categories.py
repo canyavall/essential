@@ -31,6 +31,15 @@ class GearCategories(unittest.TestCase):
           return 0""")
         self.assertEqual(errors, 0)
         self.assertEqual([e["msg"] for e in json.loads(g.state(True))["errors"]], [])
+        # 2027-01-01, user: "the button don't show the text" - the Rank for button says what it is and the pick
+        shown = g.lua.execute("""
+          local n = 0
+          local function walk(f)
+            if f._label and f:IsVisible() and (f._label:GetText() or ""):find("^Rank for: ") then n = n + 1 end
+            for _, c in ipairs({ f:GetChildren() }) do walk(c) end
+          end
+          walk(OneForAllFrame); return n""")
+        self.assertEqual(shown, 1)
 
     def test_activity_weights(self):
         """2026-12-31, user: "world farming, raid/dungeon and pvp required different items" - PvP from the spec's guide order,
