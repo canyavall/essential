@@ -75,17 +75,25 @@ end
 -- Esc blocked (2027-01-01, taint log: "(for generator)" in Blizzard_GameMenuEsc's TryHandleGameMenuEsc): its list of handlers is
 -- tainted when a Blizzard window that registers one (Professions, Calendar, TimeManager ...) loads while addon code runs. Every
 -- registration after the login is kept with its stack, so the path that loaded it shows in /ess errors and the SavedVariables.
-do
+-- (hooked when Essential loads, not at the login: 2027-01-01 the list was already tainted before it - a window loaded while the
+-- addons themselves were loading)
+local early = {}
+if type(RegisterGameMenuEscHandler) == "function" and hooksecurefunc then
+  hooksecurefunc("RegisterGameMenuEscHandler", function()
+    local stack = debugstack and debugstack(2, 30, 0) or ""
+    local who
+    for a in stack:gmatch("AddOns/(Blizzard_[%w_]+)/") do if a ~= "Blizzard_GameMenuEsc" then who = a; break end end
+    local msg = "Esc handler registered after Essential loaded by " .. tostring(who or "?")
+      .. (stack:find("AddOns/Essential") and " (Essential in the stack)" or "") .. (IsLoggedIn and IsLoggedIn() and "" or " (before login)")
+    if early then early[#early + 1] = { msg, stack } else pcall(D.Add, msg, stack) end
+  end)
+  -- (before the saved data is loaded, D.Add would write into a table the game replaces: kept until the login)
   local ev = CreateFrame("Frame")
   ev:RegisterEvent("PLAYER_LOGIN")
   ev:SetScript("OnEvent", function()
-    if type(RegisterGameMenuEscHandler) ~= "function" or not hooksecurefunc then return end
-    hooksecurefunc("RegisterGameMenuEscHandler", function()
-      local stack = debugstack and debugstack(2, 30, 0) or ""
-      local who
-      for a in stack:gmatch("AddOns/(Blizzard_[%w_]+)/") do if a ~= "Blizzard_GameMenuEsc" then who = a; break end end
-      pcall(D.Add, "Esc handler registered after login by " .. tostring(who or "?") .. (stack:find("AddOns/Essential") and " (Essential in the stack)" or ""), stack)
-    end)
+    local list = early
+    early = nil
+    for _, e in ipairs(list or {}) do pcall(D.Add, e[1], e[2]) end
   end)
 end
 

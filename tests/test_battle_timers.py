@@ -97,8 +97,8 @@ class BattleTimersTest(unittest.TestCase):
           local f, reps = T._frame(), {}
           for _, row in ipairs(T.Rows()) do reps[#reps + 1] = row.name .. "=" .. tostring(row.rep) end
           table.sort(reps)
-          return table.concat(reps, ","), T.Current().earned, f.sub:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""),
-            f.rows[3].e.repRow, (f.rows[3].val:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+          return table.concat(reps, ","), T.Current().earned, f.rows[3].name:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") .. ": " .. f.rows[3].val:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""),
+            f.rows[4].e.repRow, (f.rows[4].val:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
         """)
         self.assertEqual(r, ("Dun Baldar North Bunker=nil,Iceblood Tower=100", 100, "Reputation this battle: +100", True, "+0"))
 
@@ -119,7 +119,7 @@ class BattleTimersTest(unittest.TestCase):
           T.Update()
           local c, f = T.RepCounts(), T._frame()
           local strip = function(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
-          return c.tower, c.gy, c.mine, c.captain, c.general, f.rows[1].qty:GetText(), strip(f.rows[1].val:GetText()), f.rows[3].qty:GetText()
+          return c.tower, c.gy, c.mine, c.captain, c.general, f.rows[2].qty:GetText(), strip(f.rows[2].val:GetText()), f.rows[4].qty:GetText()  -- (row 1: this battle's reputation)
         """)
         self.assertEqual(r, (1, 0, 1, 1, 0, "1/4", "+100", "1/2"))
 
@@ -153,14 +153,17 @@ class BattleTimersTest(unittest.TestCase):
           FLAGS = { [1891] = { 0, 1 }, [1892] = { 0, 1 } }; GO("pvp", 489)
           T.Update()
           local f = T._frame()
-          local inside = { f.sub:GetText(), f.rows[1].name:GetText(), f.rows[1].qty:GetText(), f.labels[2]:GetText(), f.cells[2]:GetText() }
+          local strip = function(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+          local inside = { f.sub:GetText(), strip(f.rows[1].name:GetText()) .. " " .. f.rows[1].val:GetText(),
+            strip(f.rows[2].name:GetText()) .. " " .. strip(f.rows[2].val:GetText()), f.rows[3].name:GetText(), f.rows[3].qty:GetText(),
+            f.labels[2]:GetText(), f.cells[2]:GetText() }
           RUN.out = 1; GO("none", 0)                                  -- left: the result stays
           local after = { T.Wanted(), f.title:GetText(), f.sub:GetText() }
           return table.concat(inside, "|"), tostring(after[1]) .. "|" .. after[2] .. "|" .. after[3]
         """)
         # (Warsong has a score: the foot keeps it, the honor goes up to the line below the title)
-        self.assertEqual(r, ("3 honorable kills  ·  240 honor|Warsong Outriders|+50|Horde||cffff50400|r",
-                             "true|Warsong Gulch|3 honorable kills  ·  finished"))
+        self.assertEqual(r, ("240 honor|Honorable kills 3|Reputation this battle +50|Warsong Outriders|+50|Horde||cffff50400|r",
+                             "true|Warsong Gulch|finished"))
 
     def test_bar_fills_with_the_time(self):
         r = self.env.run("""

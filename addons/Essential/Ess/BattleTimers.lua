@@ -396,11 +396,7 @@ function T.Update()
     local score = cur and cur.score
     local parts = {}
     if cur and cur.rules.rate then parts[#parts + 1] = string.format(L["Bases: %s%d|r to %s%d|r"], SIDE.A, a, SIDE.H, h) end
-    if sum then
-      parts[#parts + 1] = string.format(sum.kills == 1 and L["%d honorable kill"] or L["%d honorable kills"], sum.kills)
-      if score then parts[#parts + 1] = big(sum.honor) .. " " .. L["honor"] end -- (the foot shows the score then)
-    end
-    if cur and cur.rules.rep then parts[#parts + 1] = string.format(L["Reputation this battle: |cff66e070+%d|r"], cur.earned or 0) end
+    if sum and score then parts[#parts + 1] = big(sum.honor) .. " " .. L["honor"] end -- (the foot shows the score then)
     if r0 and r0.out then parts[#parts + 1] = L["finished"] end
     frame.sub:SetText(#parts > 0 and table.concat(parts, "  ·  ") or cur and L["Timers"] or L["Time waited"])
     local n = math.min(#rows, T.MAX_ROWS)
@@ -413,7 +409,23 @@ function T.Update()
       r.name:SetText("|cffffffff" .. e.name .. "|r") -- (the bar and the banner tell the side)
       r.qty:SetText(e.about or (e.rep and "+" .. e.rep .. " " .. L["rep"]) or ""); r.val:SetText(e.val)
     end
-    -- below the timers: what each objective gives (Alterac Valley)
+    -- then kills and the reputation of this battle, a row each (user: "honorable kills in one row, reputation in this battle in another")
+    local repNow = cur and cur.rules.rep and cur.earned
+    if not repNow and sum then
+      repNow = 0
+      for _, f in ipairs(sum.rows) do if f.gain > 0 then repNow = repNow + f.gain end end
+    end
+    local extra = {}
+    if sum then extra[#extra + 1] = { L["Honorable kills"], tostring(sum.kills), SWORDS } end
+    if sum or repNow then extra[#extra + 1] = { L["Reputation this battle"], "|cff66e070+" .. big(repNow or 0) .. "|r", REP_ICON[side or "A"] } end
+    for _, x in ipairs(extra) do
+      n = n + 1
+      local r = frame.Row(n)
+      r.e = nil
+      r.icon:SetTexture(x[3]); r.Bar(nil)
+      r.name:SetText("|cffffd100" .. x[1] .. "|r"); r.qty:SetText(""); r.val:SetText(x[2])
+    end
+    -- below: what each objective gives (Alterac Valley)
     local got = T.RepCounts()
     for i, p in ipairs(repList) do
       local r, k, each = frame.Row(n + i), got[p[3]], T.RepFor(p[3], p[2])
