@@ -89,6 +89,7 @@ end
 local function finish(key)
   local t = cur.timers[key]
   cur.timers[key] = nil
+  if t then cur.lastBase = { name = t.name, side = t.side, at = GetTime(), early = t.till and math.floor(t.till - GetTime()) or "?" } end
   if t and t.rep and t.till and t.till - GetTime() <= 15 then
     cur.done = cur.done or {}
     cur.done[t.kind] = (cur.done[t.kind] or 0) + 1
@@ -378,6 +379,14 @@ function T.OnEvent(event, a, b)
     cur.earned = (cur.earned or 0) + gain
     cur.gains = cur.gains or {}
     cur.gains[gain] = (cur.gains[gain] or 0) + 1
+    -- (2027-01-01, user: "we got 275 when picking the first fort" - the guides' numbers are wrong: every gain is kept with what
+    -- happened just before it, so the real values can be read from the SavedVariables, ess.battleTimers.repLog)
+    local s, lb, bg = T.Settings(), cur.lastBase, cur.lastMsg
+    s.repLog = s.repLog or {}
+    table.insert(s.repLog, 1, { at = date and date("%Y-%m-%d %H:%M:%S") or "", gain = gain, line = FLT.Str(a),
+      base = lb and string.format("%s (%s) %ds ago, timer left %s", tostring(lb.name), tostring(lb.side), math.floor(GetTime() - lb.at), tostring(lb.early)) or nil,
+      msg = bg and string.format("%s %ds ago", bg.text, math.floor(GetTime() - bg.at)) or nil })
+    while #s.repLog > 60 do table.remove(s.repLog) end
   elseif event == "START_TIMER" then
     b = num(b)
     if num(a) ~= 0 or not b or b <= 0 then return end -- (0: the start of a battleground)
@@ -385,6 +394,7 @@ function T.OnEvent(event, a, b)
   else
     -- the flag lines (English client; elsewhere the timers just run out)
     local text = FLT.Str(a)
+    if text then cur.lastMsg = { text = text, at = GetTime() } end -- (for the reputation log)
     text = text and text:lower() or ""
     if text:find("flags are now placed", 1, true) then
       if cur.captured then T.Learn(GetTime() - cur.captured); cur.captured = nil end
