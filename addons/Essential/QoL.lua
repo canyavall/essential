@@ -2859,7 +2859,10 @@ local function addTargetLine(tt)
   local name = UnitName(tu)
   if not name or (issecretvalue and issecretvalue(name)) then return end
   local text
-  if UnitIsUnit and UnitIsUnit(tu, "player") then
+  -- (2027-01-01 taint log: in battlegrounds UnitIsUnit answers a secret value - testing it was blocked on every tooltip)
+  local me = UnitIsUnit and UnitIsUnit(tu, "player")
+  if FLT.IsSecret and FLT.IsSecret(me) then return end
+  if me then
     text = "|cffff4040>> " .. L["You"] .. " <<|r"
   elseif UnitIsPlayer(tu) and not (FLT.IsSecret and FLT.IsSecret(UnitIsPlayer(tu))) then
     local _, cls = UnitClass(tu)

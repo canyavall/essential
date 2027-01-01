@@ -72,6 +72,23 @@ do
   end)
 end
 
+-- Esc blocked (2027-01-01, taint log: "(for generator)" in Blizzard_GameMenuEsc's TryHandleGameMenuEsc): its list of handlers is
+-- tainted when a Blizzard window that registers one (Professions, Calendar, TimeManager ...) loads while addon code runs. Every
+-- registration after the login is kept with its stack, so the path that loaded it shows in /ess errors and the SavedVariables.
+do
+  local ev = CreateFrame("Frame")
+  ev:RegisterEvent("PLAYER_LOGIN")
+  ev:SetScript("OnEvent", function()
+    if type(RegisterGameMenuEscHandler) ~= "function" or not hooksecurefunc then return end
+    hooksecurefunc("RegisterGameMenuEscHandler", function()
+      local stack = debugstack and debugstack(2, 30, 0) or ""
+      local who
+      for a in stack:gmatch("AddOns/(Blizzard_[%w_]+)/") do if a ~= "Blizzard_GameMenuEsc" then who = a; break end end
+      pcall(D.Add, "Esc handler registered after login by " .. tostring(who or "?") .. (stack:find("AddOns/Essential") and " (Essential in the stack)" or ""), stack)
+    end)
+  end)
+end
+
 -- Performance log (2026-12-21, user: "set logs to investigate if there are performance issues or bottlenecks"). /ess perf on:
 -- every FLT.SafeCall (the event handlers, timers and ticks of the core and the modules, ~140 places) is timed per tag; a call over
 -- Perf.SLOW ms goes into a list with the time and whether you were in combat. On stays on over /reload, so the login is measured
