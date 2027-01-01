@@ -93,14 +93,48 @@ local function finish(key)
   if t and t.rep and t.till and t.till - GetTime() <= 15 then
     cur.done = cur.done or {}
     cur.done[t.kind] = (cur.done[t.kind] or 0) + 1
+    -- the reputation lines a few seconds around it belong to it (the line can come just before the map changes)
+    local o, now = T.Objectives(), GetTime()
+    cur.claim = { kind = t.kind, at = now, sum = 0 }
+    for _, g in ipairs(cur.pending or {}) do
+      if now - g.at <= T.CLAIM then
+        o.other.rep, cur.un[g.gain] = o.other.rep - g.gain, cur.un[g.gain] - 1
+        T.Claim(g.gain)
+      end
+    end
+    cur.pending = {}
   end
+end
+T.CLAIM = 10
+-- what your side got in Alterac Valley, recorded: { tower = { n, rep }, gy = { n, rep }, other = { rep } } (user 2027-01-01: "record
+-- what we kill and what we get"); shown in the honor window (Ess/BattleTracker.lua)
+function T.Objectives()
+  if not (cur and cur.rules.rep) then return nil end
+  cur.obj = cur.obj or { tower = { n = 0, rep = 0 }, gy = { n = 0, rep = 0 }, other = { rep = 0 } }
+  local d = cur.done or {}
+  cur.obj.tower.n, cur.obj.gy.n = d.tower or 0, d.gy or 0
+  return cur.obj
+end
+-- a gain that belongs to the base just taken; what it gave in all is kept as that kind's value (the timer rows show it)
+function T.Claim(gain)
+  local c, o = cur.claim, T.Objectives()
+  o[c.kind].rep = o[c.kind].rep + gain
+  c.sum = c.sum + gain
+  local s = T.Settings()
+  s.learned = s.learned or {}
+  s.learned[c.kind] = c.sum
+end
+-- the reputation a tower / graveyard gives: what it really gave last time, else the guides' number
+function T.RepFor(kind, guide)
+  local l = T.Settings().learned
+  return l and l[kind] or guide
 end
 -- how many of each objective your side got: towers and graveyards from the timers, the rest from the size of each reputation
 -- gain (the +100s no tower or graveyard explains are the mines)
 function T.RepCounts()
-  local d, g = cur and cur.done or {}, cur and cur.gains or {}
+  local d, g = cur and cur.done or {}, cur and cur.un or {} -- (un: the gains no tower or graveyard took)
   local tw, gy = d.tower or 0, d.gy or 0
-  return { tower = tw, gy = gy, mine = math.max(0, (g[100] or 0) - tw - gy), captain = g[125] or 0, general = g[389] or 0, cmd = g[12] or 0 }
+  return { tower = tw, gy = gy, mine = g[100] or 0, captain = g[125] or 0, general = g[389] or 0, cmd = g[12] or 0 }
 end
 
 -- the bases -------------------------------------------------------------------------------------------------------------------
@@ -123,7 +157,10 @@ function T.ReadBases()
     if b[3] and not (was and was[3] and was[2] == b[2]) then
       -- (seen before this change: the time is known; the first look after coming in: under attack since who knows when)
       start("base:" .. name, L[name], b[2], BANNER[b[2]], cur.seen and R.take or nil)
-      if R.rep and b[2] == mine() then cur.timers["base:" .. name].rep, cur.timers["base:" .. name].kind = R.rep, TOWER[name] and "tower" or "gy" end
+      if R.rep and b[2] == mine() then
+        local kind = TOWER[name] and "tower" or "gy"
+        cur.timers["base:" .. name].rep, cur.timers["base:" .. name].kind = T.RepFor(kind, R.rep), kind
+      end
     end
   end
   for key in pairs(cur.timers) do
@@ -270,7 +307,7 @@ local function build()
       if r.e.repRow then
         GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
         GameTooltip:AddLine(string.format(L["+%d reputation each"], r.e.each) .. (r.e.max and "  " .. string.format(L["(%d there, %d in all)"], r.e.max, r.e.max * r.e.each) or ""), 0.4, 0.88, 0.44)
-        GameTooltip:AddLine(L["Values from WoW Forever guides. The line at the top counts what you really got this battle."], 0.85, 0.85, 0.85, true)
+        GameTooltip:AddLine(L["Towers and graveyards: what the last one really gave you. The others: values from WoW Forever guides. The line at the top counts what you really got this battle."], 0.85, 0.85, 0.85, true)
         return
       end
       GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
@@ -312,11 +349,11 @@ function T.Update()
     -- below the timers: what each objective gives (Alterac Valley)
     local got = T.RepCounts()
     for i, p in ipairs(repList) do
-      local r, k = frame.Row(n + i), got[p[3]]
-      r.e = { name = L[p[1]], repRow = true, each = p[2], max = p[4] }
+      local r, k, each = frame.Row(n + i), got[p[3]], T.RepFor(p[3], p[2])
+      r.e = { name = L[p[1]], repRow = true, each = each, max = p[4] }
       r.icon:SetTexture(REP_ICON[mine() or "A"]); r.Bar(nil)
       r.name:SetText("|cffd8c8a0" .. L[p[1]] .. "|r"); r.qty:SetText(p[4] and k .. "/" .. p[4] or tostring(k))
-      r.val:SetText((k > 0 and "|cff66e070" or "|cff808080") .. "+" .. k * p[2] .. "|r")
+      r.val:SetText((k > 0 and "|cff66e070" or "|cff808080") .. "+" .. k * each .. "|r")
     end
     frame.Finish(n + #repList, n + #repList == 0 and L["Nothing is being taken"] or nil, not (cur and cur.score))
     if cur and cur.score then
@@ -379,6 +416,15 @@ function T.OnEvent(event, a, b)
     cur.earned = (cur.earned or 0) + gain
     cur.gains = cur.gains or {}
     cur.gains[gain] = (cur.gains[gain] or 0) + 1
+    local o, now = T.Objectives(), GetTime()
+    if cur.claim and now - cur.claim.at <= T.CLAIM then T.Claim(gain)
+    else
+      o.other.rep = o.other.rep + gain
+      cur.un = cur.un or {}
+      cur.un[gain] = (cur.un[gain] or 0) + 1
+      cur.pending = cur.pending or {}
+      table.insert(cur.pending, { gain = gain, at = now })
+    end
     -- (2027-01-01, user: "we got 275 when picking the first fort" - the guides' numbers are wrong: every gain is kept with what
     -- happened just before it, so the real values can be read from the SavedVariables, ess.battleTimers.repLog)
     local s, lb, bg = T.Settings(), cur.lastBase, cur.lastMsg

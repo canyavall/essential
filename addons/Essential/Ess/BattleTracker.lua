@@ -158,6 +158,11 @@ local function build()
     closeTip = L["Hide until the next battleground"], closeNote = L["Switch it off in Settings > Modules > Dungeon tracker."],
     rowTip = function(r)
       local f = r.f
+      if r.obj then
+        GameTooltip:AddLine(r.obj[1], 1, 0.82, 0.2)
+        GameTooltip:AddLine(L["The reputation these really gave you this battle (the lines that came with them)."], 0.85, 0.85, 0.85, true)
+        return
+      end
       if not f then return false end
       GameTooltip:AddLine(f.name, 1, 0.82, 0.2)
       GameTooltip:AddLine(standing(f.st) .. (f.of and f.of > 0 and ("  " .. big(f.at) .. " / " .. big(f.of)) or ""), 0.85, 0.85, 0.85)
@@ -180,8 +185,27 @@ function B.Paint(r)
     row.name:SetText(f.name)
     row.qty:SetText((f.gain > 0 and "+" or "") .. big(f.gain))
     row.val:SetText(standing(f.st))
+    row.obj = nil
   end
-  frame.Finish(shown, shown == 0 and L["No reputation gained yet"] or nil)
+  -- Alterac Valley: what your side took and what it gave you, recorded (user 2027-01-01: "record what we kill and what we get ...
+  -- place this info ... in the other one")
+  local BT = FLT.Ess.BattleTimers
+  local o = not r.out and BT and BT.Objectives and BT.Objectives()
+  local n = shown
+  if o then
+    for _, p in ipairs({ { L["Towers and bunkers destroyed"], o.tower, 4, "Interface\\Icons\\INV_BannerPVP_0" .. (side == "Horde" and 1 or 2) },
+        { L["Graveyards taken"], o.gy, nil, "Interface\\Icons\\Spell_Holy_Resurrection" },
+        { L["Mines, captains, kills and more"], o.other, nil, "Interface\\Icons\\Ability_DualWield" } }) do
+      n = n + 1
+      local row = frame.Row(n)
+      row.f, row.obj = nil, p
+      row.icon:SetTexture(p[4])
+      row.name:SetText(p[1])
+      row.qty:SetText(p[2].n and (p[3] and p[2].n .. "/" .. p[3] or tostring(p[2].n)) or "")
+      row.val:SetText((p[2].rep > 0 and "|cff66e070+" or "|cff808080+") .. big(p[2].rep) .. "|r")
+    end
+  end
+  frame.Finish(n, n == 0 and L["No reputation gained yet"] or nil)
   frame.cells[1]:SetText(TW.Clock(sum.secs))
   frame.cells[2]:SetText(big(sum.honor))
   frame.cells[3]:SetText(big(sum.perHour))

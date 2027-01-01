@@ -109,13 +109,35 @@ class BattleTimersTest(unittest.TestCase):
           POI = { [99] = 1, [1378] = 12, [1376] = 1 }; EV("AREA_POIS_UPDATED")  -- Horde: Iceblood Tower and Iceblood Graveyard
           CLOCK = CLOCK + 100; POI = { [99] = 1, [1378] = 12 }; EV("AREA_POIS_UPDATED")  -- the graveyard defended early: not counted
           CLOCK = CLOCK + 201; POI = { [99] = 1 }; EV("AREA_POIS_UPDATED")               -- the tower burns
-          for _, n in ipairs({ 100, 100, 125 }) do EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by " .. n .. ".") end
+          for i, n in ipairs({ 100, 100, 125 }) do                      -- (the first with the tower, the others a minute later)
+            if i == 2 then CLOCK = CLOCK + 60 end
+            EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by " .. n .. ".")
+          end
           T.Update()
           local c, f = T.RepCounts(), T._frame()
           local strip = function(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
           return c.tower, c.gy, c.mine, c.captain, c.general, f.rows[1].qty:GetText(), strip(f.rows[1].val:GetText()), f.rows[3].qty:GetText()
         """)
         self.assertEqual(r, (1, 0, 1, 1, 0, "1/4", "+100", "1/2"))
+
+    def test_alterac_valley_records_what_each_gave(self):
+        """user: "we got 275 when picking the first fort" / "record what we kill and what we get": the reputation lines around a
+        base taken belong to it, its value is learned for the next timers; the rest is "other"."""
+        r = self.env.run("""
+          local T = FLT.Ess.BattleTimers
+          UnitFactionGroup = function() return "Horde" end
+          FACTION_STANDING_INCREASED = "Reputation with %s increased by %d."
+          local function gain(n) EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by " .. n .. ".") end
+          POI = { [99] = 1 }; GO("pvp", 30)
+          POI = { [99] = 1, [1378] = 12 }; EV("AREA_POIS_UPDATED")
+          CLOCK = CLOCK + 300; gain(250)                                 -- the line just before the map
+          CLOCK = CLOCK + 1; POI = { [99] = 1 }; EV("AREA_POIS_UPDATED"); gain(25)   -- the tower burns, one more line
+          CLOCK = CLOCK + 60; gain(125)                                  -- later: something else
+          POI = { [99] = 1, [1406] = 12 }; EV("AREA_POIS_UPDATED")       -- the next tower
+          local o = T.Objectives()
+          return o.tower.n, o.tower.rep, o.gy.rep, o.other.rep, T.Settings().learned.tower, T.Rows()[1].rep
+        """)
+        self.assertEqual(r, (1, 275, 0, 125, 275, 275))
 
     def test_bar_fills_with_the_time(self):
         r = self.env.run("""
