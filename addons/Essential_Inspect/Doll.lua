@@ -136,7 +136,7 @@ function I.NewDoll(parent)
       local diff, up = GS.DiffText(c.key, you, them or 0)
       if diff then GameTooltip:AddDoubleLine(L["Difference"], diff, 0.9, 0.9, 0.9, up and 0.25 or 1, up and 1 or 0.35, up and 0.25 or 0.35) end
     end
-    GameTooltip:AddLine(L[FOOT], 0.6, 0.6, 0.6, true)
+    GS.AddEffect(c.key, them, box.class)
     GameTooltip:Show()
   end
   local foot = FLT.NewFS(child, nil, "OVERLAY", "GameFontDisableSmall"); foot:SetJustifyH("LEFT")
@@ -198,7 +198,7 @@ function I.NewDoll(parent)
     -- his numbers from the gear; yours (your gear, your class) beside them as the difference
     local them = totals(items, rec.class, rec.lv)
     local you = not rec.mine and totals(I.MyItems(), select(2, UnitClass("player")), UnitLevel("player")) or nil
-    box.them, box.you, box.who = them, you, rec.name
+    box.them, box.you, box.who, box.class = them, you, rec.name, rec.class
     local d
     if you then d = {}; for k, n in pairs(them) do d[k] = n - (you[k] or 0) end end
     box:Set({ v = you or them }, false, GS.Role(rec.class, nil, them), nil, d, L["Stats"])

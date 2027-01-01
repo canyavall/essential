@@ -198,6 +198,61 @@ function GS.DiffText(key, old, new)
   return (d > 0 and "+" or "-") .. s, d > 0
 end
 
+-- WHAT A NUMBER DOES (the tooltips of the box; 2027-01-01, user: "the tooltip should be about how it affects damage or hp or
+-- regeneration, not what items affect it"). Level 60 rules of the game (Classic formulas), rounded; class = "WARRIOR", ...
+local STR_AP = { WARRIOR = 2, PALADIN = 2, SHAMAN = 2, DRUID = 2 }
+local AGI_CRIT = { ROGUE = 29, HUNTER = 53 } -- agility for 1 % crit (20 for the others)
+local AGI_DODGE = { ROGUE = 14.5, HUNTER = 26.5 }
+local MANA_USER = { MAGE = true, PRIEST = true, WARLOCK = true, DRUID = true, SHAMAN = true, PALADIN = true, HUNTER = true }
+local function pct(x) return string.format("%.2f%%", x) end
+function GS.Effect(key, v, class)
+  v = tonumber(v) or 0
+  local out = {}
+  local function add(fmt, ...) out[#out + 1] = string.format(L[fmt], ...) end
+  if key == "stat1" then
+    add("+%d attack power (melee).", math.floor(v * (STR_AP[class] or 1)))
+    if class == "WARRIOR" or class == "PALADIN" or class == "SHAMAN" then add("+%d damage blocked with a shield.", math.floor(v / 20)) end
+  elseif key == "stat2" then
+    if class == "ROGUE" or class == "HUNTER" then add("+%d attack power (melee).", math.floor(v)) end
+    if class == "HUNTER" then add("+%d ranged attack power.", math.floor(v * 2)) elseif class == "WARRIOR" or class == "ROGUE" then add("+%d ranged attack power.", math.floor(v)) end
+    add("+%s chance to crit with attacks.", pct(v / (AGI_CRIT[class] or 20)))
+    add("+%s chance to dodge.", pct(v / (AGI_DODGE[class] or 20)))
+    add("+%d armor.", math.floor(v * 2))
+  elseif key == "stat3" then add("+%d health.", math.floor(v * 10))
+  elseif key == "stat4" then
+    if MANA_USER[class] then add("+%d mana.", math.floor(v * 15)); add("+%s chance to crit with spells.", pct(v / (class == "PALADIN" and 54 or 60))) end
+  elseif key == "stat5" then add("More health regeneration out of combat%s.", MANA_USER[class] and L[", and mana regeneration 5 seconds after your last spell"] or "")
+  elseif key == "ap" or key == "rap" then add("+%.1f damage per second (14 attack power = 1 DPS).", v / 14)
+  elseif key == "mdps" or key == "rdps" then add("Your weapon's damage per second, before attack power.")
+  elseif key == "sp" then add("Up to +%d damage per spell: all of it on 3.5 sec casts, less on faster and over-time spells.", math.floor(v))
+  elseif key == "heal" then add("Up to +%d healing per spell: all of it on 3.5 sec casts, less on faster and over-time spells.", math.floor(v))
+  elseif key == "spen" then add("Lowers the target's resistance to your spells by %d.", math.floor(v))
+  elseif key == "mcrit" or key == "rcrit" then add("%s of your attacks hit for double damage.", pct(v))
+  elseif key == "scrit" then add("%s of your spells hit or heal for 1.5 times as much.", pct(v))
+  elseif key == "mhit" or key == "rhit" then add("%s fewer misses. A boss (3 levels higher) needs 9%% with attacks, players 5%%.", pct(v))
+  elseif key == "shit" then add("%s fewer misses and resists. A boss (3 levels higher) needs 16%% with spells.", pct(v))
+  elseif key == "mhaste" or key == "rhaste" then add("Attacks %s faster.", pct(v))
+  elseif key == "shaste" then add("Spells cast %s faster.", pct(v))
+  elseif key == "mp5a" then add("%d mana every 5 seconds, also while casting.", math.floor(v))
+  elseif key == "mp5b" then add("%d mana every 5 seconds while you keep casting.", math.floor(v))
+  elseif key == "armor" then add("%s less physical damage from a level 63 boss (%s from level 60).", pct(100 * v / (v + 5755)), pct(100 * v / (v + 5500)))
+  elseif key == "defense" then
+    local over = math.max(0, v - 300)
+    add("+%s chance to be missed, dodge, parry and block, %s less chance to be crit (from %d over 300).", pct(over * 0.04), pct(over * 0.04), over)
+    add("440 defense: a boss (3 levels higher) can not crit you.")
+  elseif key == "dodge" then add("%s of melee attacks you dodge.", pct(v))
+  elseif key == "parry" then add("%s of melee attacks from the front you parry.", pct(v))
+  elseif key == "block" then add("%s of attacks from the front you block with a shield.", pct(v))
+  elseif key == "blockv" then add("A block stops %d damage.", math.floor(v))
+  elseif key == "health" then add("The damage you can take.")
+  elseif key == "mana" then add("Mana for your spells.")
+  end
+  return out
+end
+function GS.AddEffect(key, v, class)
+  for _, line in ipairs(GS.Effect(key, v, class)) do GameTooltip:AddLine(line, 0.6, 0.85, 1, true) end
+end
+
 -- THE BOX under the character panel: box:Fit(room) shows as many lines as fit (false = none), box:Set fills them
 local ROW_MIN, ROW_MAX, HEAD_H = 14, 18, 18
 function UI.GearStatsBox(parent, panel)
@@ -229,7 +284,7 @@ function UI.GearStatsBox(parent, panel)
       if stat and box.own and not self.new and UI.AttributeTip(self, L[LABEL[self.key]], stat) then return end
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(L[LABEL[self.key]], 1, 0.82, 0.2)
       if self.new then GameTooltip:AddLine(string.format(L["Now %s, with these items %s"], (text(self.key, self.old)), (text(self.key, self.new))), 1, 1, 1) end
-      GameTooltip:AddLine(L["Your number from the character window, talents and buffs included. The change counts the items without enchants; talents that raise a stat by a percentage are not in it."], 0.9, 0.9, 0.9, true)
+      GS.AddEffect(self.key, self.new or self.old, select(2, UnitClass("player")))
       GameTooltip:Show()
     end)
     c:SetScript("OnLeave", function() GameTooltip:Hide() end)
