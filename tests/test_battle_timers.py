@@ -80,6 +80,25 @@ class BattleTimersTest(unittest.TestCase):
         """)
         self.assertEqual(r, "Iceblood TowerH 5:01")
 
+    def test_alterac_valley_reputation(self):
+        """2027-01-01, user: "the repu each thing gives" - below the timers, and what you really got from the game's lines."""
+        r = self.env.run("""
+          local T = FLT.Ess.BattleTimers
+          UnitFactionGroup = function() return "Horde" end
+          FACTION_STANDING_INCREASED = "Reputation with %s increased by %d."
+          POI = {}; GO("pvp", 30)
+          POI = { [1378] = 12, [1353] = 1 }; EV("AREA_POIS_UPDATED")   -- Horde takes Iceblood Tower, Alliance a bunker
+          EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by 100.")
+          EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "You gain 5 honor.")
+          T.Update()
+          local f, reps = T._frame(), {}
+          for _, row in ipairs(T.Rows()) do reps[#reps + 1] = row.name .. "=" .. tostring(row.rep) end
+          table.sort(reps)
+          return table.concat(reps, ","), T.Current().earned, f.sub:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""),
+            f.rows[3].e.repRow, (f.rows[3].val:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+        """)
+        self.assertEqual(r, ("Dun Baldar North Bunker=nil,Iceblood Tower=100", 100, "Reputation this battle: +100", True, "+100"))
+
     def test_bar_fills_with_the_time(self):
         r = self.env.run("""
           local T = FLT.Ess.BattleTimers

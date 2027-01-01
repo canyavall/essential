@@ -38,12 +38,19 @@ for name, p in pairs({
   [N"Stormpike Graveyard"] = { 1399, 1400 }, [N"Stonehearth Graveyard"] = { 1393, 1394 }, [N"Snowfall Graveyard"] = { 1388, 1387 },
   [N"Iceblood Graveyard"] = { 1375, 1376 }, [N"Frostwolf Graveyard"] = { 1369, 1370 }, [N"Frostwolf Relief Hut"] = { 1373, 1372 },
 }) do AV[p[1]] = { name, "A", true }; AV[p[2]] = { name, "H", true } end
+-- Alterac Valley's reputation (Stormpike Guard / Frostwolf Clan) for each objective on WoW Forever (2027-01-01, user: "the repu each
+-- thing gives"; Icy Veins' WoW Forever AV reputation guide: towers, graveyards and mines raised, the General cut in patch 71139).
+-- What you really got is counted from the game's reputation lines (cur.earned).
+local AV_REP = { { N"Tower or bunker destroyed", 100 }, { N"Graveyard taken", 100 }, { N"Mine taken", 100 },
+  { N"Captain killed", 125 }, { N"General killed", 389 }, { N"Commander or lieutenant killed", 12 } }
+T.AV_REP = AV_REP
+local REP_ICON = { A = "Interface\\Icons\\INV_Jewelry_StormPikeInsignia_01", H = "Interface\\Icons\\INV_Jewelry_FrostwolfTrinket_01" }
 
 -- instance ID -> its rules; rate[n] = points a second with n bases
 local RULES = {
   [529] = { map = 1461, take = 61, pictures = AB, score = 7467, rate = { 10 / 12, 10 / 9, 10 / 6, 10 / 3, 30 } },
   [2997] = { map = 2524, take = 60, pictures = DS, score = 7467, rate = { 1, 1.5, 2, 25 }, jump = 70, flag = 23 },
-  [30] = { map = 1459, take = 301, ids = AV },
+  [30] = { map = 1459, take = 301, ids = AV, rep = 100 }, -- rep: what a base taken by your side gives
   [489] = { map = 1460, flags = { A = 1891, H = 1892 }, flag = 12, drop = 12 },
 }
 T.RULES = RULES
@@ -60,6 +67,19 @@ local BANNER = { A = "Interface\\Icons\\INV_BannerPVP_02", H = "Interface\\Icons
 -- total: how long it takes from its beginning (sec, unless it is already on its way)
 local function start(key, name, side, icon, sec, total)
   cur.timers[key] = { name = name, side = side, icon = icon, till = sec and GetTime() + sec or nil, total = total or sec }
+end
+local function mine()
+  local f = UnitFactionGroup and FLT.Str(call(UnitFactionGroup, "player"))
+  return f == "Alliance" and "A" or f == "Horde" and "H" or nil
+end
+
+-- "Reputation with Stormpike Guard increased by 100." -> 100 (the game's own text, so every language)
+function T.Gained(text)
+  if type(text) ~= "string" then return nil end
+  local fmt = type(FACTION_STANDING_INCREASED) == "string" and FACTION_STANDING_INCREASED or "Reputation with %s increased by %d."
+  local pat = "^" .. fmt:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.-)"):gsub("%%d", "(%%d+)")
+  local _, n = text:match(pat)
+  return tonumber(n)
 end
 
 -- the bases -------------------------------------------------------------------------------------------------------------------
@@ -82,6 +102,7 @@ function T.ReadBases()
     if b[3] and not (was and was[3] and was[2] == b[2]) then
       -- (seen before this change: the time is known; the first look after coming in: under attack since who knows when)
       start("base:" .. name, L[name], b[2], BANNER[b[2]], cur.seen and R.take or nil)
+      if R.rep and b[2] == mine() then cur.timers["base:" .. name].rep = R.rep end
     end
   end
   for key in pairs(cur.timers) do
@@ -179,7 +200,7 @@ function T.Rows()
     for key, t in pairs(cur and cur.timers or {}) do
       local left = t.till and t.till - GetTime()
       if left and left <= 0 then cur.timers[key] = nil
-      else out[#out + 1] = { name = t.name, side = t.side, icon = t.icon, left = left, val = left and TW.Clock(math.ceil(left)) or "?",
+      else out[#out + 1] = { name = t.name, side = t.side, icon = t.icon, rep = t.rep, left = left, val = left and TW.Clock(math.ceil(left)) or "?",
         part = left and math.max(0, math.min(1, 1 - left / t.total)) or 0 } end
     end
     local heal = num(call(GetAreaSpiritHealerTime))
@@ -225,9 +246,16 @@ local function build()
     closeTip = L["Hide until the next battleground"], closeNote = L["Switch it off in Settings > Modules > Dungeon tracker."],
     rowTip = function(r)
       if not r.e then return false end
+      if r.e.repRow then
+        GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
+        GameTooltip:AddLine(L["Reputation for your side, from WoW Forever guides. The line at the top counts what you really got this battle."], 0.85, 0.85, 0.85, true)
+        return
+      end
       GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
       if r.e.val == "?" then GameTooltip:AddLine(L["It was already under attack when you came in: its time is not known."], 0.85, 0.85, 0.85, true)
-      elseif r.e.side then GameTooltip:AddLine(r.e.side == "A" and L["Alliance"] or L["Horde"], 0.85, 0.85, 0.85)
+      elseif r.e.side then
+        GameTooltip:AddLine(r.e.side == "A" and L["Alliance"] or L["Horde"], 0.85, 0.85, 0.85)
+        if r.e.rep then GameTooltip:AddLine(string.format(L["+%d reputation when it falls to your side"], r.e.rep), 0.4, 0.88, 0.44) end
       elseif r.e.about then GameTooltip:AddLine(string.format(L["The game expects about %s."], r.e.about:sub(2)), 0.85, 0.85, 0.85) end
     end })
 end
@@ -246,7 +274,9 @@ function T.Update()
     frame.stop:SetShown(cur ~= nil) -- (in a battleground; not for the queue alone)
     frame.title:SetText(cur and cur.zone or L["Battleground queue"])
     local a, h = T.Held()
-    frame.sub:SetText(cur and ((cur.rules.rate and string.format(L["Bases: %s%d|r to %s%d|r"], SIDE.A, a, SIDE.H, h)) or L["Timers"]) or L["Time waited"])
+    local repList = cur and not test and cur.rules.rep and AV_REP or {}
+    frame.sub:SetText(cur and ((cur.rules.rate and string.format(L["Bases: %s%d|r to %s%d|r"], SIDE.A, a, SIDE.H, h))
+      or (cur.rules.rep and string.format(L["Reputation this battle: |cff66e070+%d|r"], cur.earned or 0)) or L["Timers"]) or L["Time waited"])
     local n = math.min(#rows, T.MAX_ROWS)
     for i = 1, n do
       local r, e = frame.Row(i), rows[i]
@@ -255,9 +285,16 @@ function T.Update()
       local c = BAR[e.side or "none"]
       r.Bar(e.part, c[1], c[2], c[3])
       r.name:SetText("|cffffffff" .. e.name .. "|r") -- (the bar and the banner tell the side)
-      r.qty:SetText(e.about or ""); r.val:SetText(e.val)
+      r.qty:SetText(e.about or (e.rep and "+" .. e.rep .. " " .. L["rep"]) or ""); r.val:SetText(e.val)
     end
-    frame.Finish(n, n == 0 and L["Nothing is being taken"] or nil, not (cur and cur.score))
+    -- below the timers: what each objective gives (Alterac Valley)
+    for i, p in ipairs(repList) do
+      local r = frame.Row(n + i)
+      r.e = { name = L[p[1]], repRow = true }
+      r.icon:SetTexture(REP_ICON[mine() or "A"]); r.Bar(nil)
+      r.name:SetText("|cffd8c8a0" .. L[p[1]] .. "|r"); r.qty:SetText(""); r.val:SetText("|cff66e070+" .. p[2] .. "|r")
+    end
+    frame.Finish(n + #repList, n + #repList == 0 and L["Nothing is being taken"] or nil, not (cur and cur.score))
     if cur and cur.score then
       frame.cells[1]:SetText(SIDE.A .. cur.score.A .. "|r"); frame.cells[2]:SetText(SIDE.H .. cur.score.H .. "|r")
       local sec, who = T.Ends()
@@ -281,7 +318,8 @@ end
 
 -- events ----------------------------------------------------------------------------------------------------------------------
 local ev = CreateFrame("Frame")
-local INSIDE = { "AREA_POIS_UPDATED", "UPDATE_UI_WIDGET", "START_TIMER", "CHAT_MSG_BG_SYSTEM_NEUTRAL", "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORDE" }
+local INSIDE = { "AREA_POIS_UPDATED", "UPDATE_UI_WIDGET", "START_TIMER", "CHAT_MSG_BG_SYSTEM_NEUTRAL", "CHAT_MSG_BG_SYSTEM_ALLIANCE", "CHAT_MSG_BG_SYSTEM_HORDE",
+  "CHAT_MSG_COMBAT_FACTION_CHANGE" }
 function T.Enter()
   test = nil
   local inside = IsInInstance and select(2, IsInInstance()) == "pvp"
@@ -311,6 +349,10 @@ function T.OnEvent(event, a, b)
     local id, R = type(a) == "table" and num(a.widgetID), cur.rules
     if not id or not (id == R.score or R.flags and (id == R.flags.A or id == R.flags.H)) then return end
     T.ReadScore()
+  elseif event == "CHAT_MSG_COMBAT_FACTION_CHANGE" then
+    local gain = cur.rules.rep and T.Gained(FLT.Str(a))
+    if not gain then return end
+    cur.earned = (cur.earned or 0) + gain
   elseif event == "START_TIMER" then
     b = num(b)
     if num(a) ~= 0 or not b or b <= 0 then return end -- (0: the start of a battleground)
