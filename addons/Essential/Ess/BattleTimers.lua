@@ -38,11 +38,14 @@ for name, p in pairs({
   [N"Stormpike Graveyard"] = { 1399, 1400 }, [N"Stonehearth Graveyard"] = { 1393, 1394 }, [N"Snowfall Graveyard"] = { 1388, 1387 },
   [N"Iceblood Graveyard"] = { 1375, 1376 }, [N"Frostwolf Graveyard"] = { 1369, 1370 }, [N"Frostwolf Relief Hut"] = { 1373, 1372 },
 }) do AV[p[1]] = { name, "A", true }; AV[p[2]] = { name, "H", true } end
+local TOWER = { ["Dun Baldar North Bunker"] = true, ["Dun Baldar South Bunker"] = true, ["Icewing Bunker"] = true, ["Stonehearth Bunker"] = true,
+  ["Iceblood Tower"] = true, ["Tower Point"] = true, ["West Frostwolf Tower"] = true, ["East Frostwolf Tower"] = true }
 -- Alterac Valley's reputation (Stormpike Guard / Frostwolf Clan) for each objective on WoW Forever (2027-01-01, user: "the repu each
 -- thing gives"; Icy Veins' WoW Forever AV reputation guide: towers, graveyards and mines raised, the General cut in patch 71139).
--- What you really got is counted from the game's reputation lines (cur.earned).
-local AV_REP = { { N"Tower or bunker destroyed", 100 }, { N"Graveyard taken", 100 }, { N"Mine taken", 100 },
-  { N"Captain killed", 125 }, { N"General killed", 389 }, { N"Commander or lieutenant killed", 12 } }
+-- What you really got is counted from the game's reputation lines (cur.earned). { name, rep each, key, how many there are for
+-- your side (4 enemy towers, 2 mines, 1 captain, 1 general; graveyards change hands again and again) } (user: "set the number")
+local AV_REP = { { N"Tower or bunker destroyed", 100, "tower", 4 }, { N"Graveyard taken", 100, "gy" }, { N"Mine taken", 100, "mine", 2 },
+  { N"Captain killed", 125, "captain", 1 }, { N"General killed", 389, "general", 1 }, { N"Commander or lieutenant killed", 12, "cmd" } }
 T.AV_REP = AV_REP
 local REP_ICON = { A = "Interface\\Icons\\INV_Jewelry_StormPikeInsignia_01", H = "Interface\\Icons\\INV_Jewelry_FrostwolfTrinket_01" }
 
@@ -82,6 +85,23 @@ function T.Gained(text)
   return tonumber(n)
 end
 
+-- a base's timer is gone: one of ours that ran out (give or take the map's lag) was taken / destroyed - counted for the list
+local function finish(key)
+  local t = cur.timers[key]
+  cur.timers[key] = nil
+  if t and t.rep and t.till and t.till - GetTime() <= 15 then
+    cur.done = cur.done or {}
+    cur.done[t.kind] = (cur.done[t.kind] or 0) + 1
+  end
+end
+-- how many of each objective your side got: towers and graveyards from the timers, the rest from the size of each reputation
+-- gain (the +100s no tower or graveyard explains are the mines)
+function T.RepCounts()
+  local d, g = cur and cur.done or {}, cur and cur.gains or {}
+  local tw, gy = d.tower or 0, d.gy or 0
+  return { tower = tw, gy = gy, mine = math.max(0, (g[100] or 0) - tw - gy), captain = g[125] or 0, general = g[389] or 0, cmd = g[12] or 0 }
+end
+
 -- the bases -------------------------------------------------------------------------------------------------------------------
 function T.ReadBases()
   local R = cur and cur.rules
@@ -102,7 +122,7 @@ function T.ReadBases()
     if b[3] and not (was and was[3] and was[2] == b[2]) then
       -- (seen before this change: the time is known; the first look after coming in: under attack since who knows when)
       start("base:" .. name, L[name], b[2], BANNER[b[2]], cur.seen and R.take or nil)
-      if R.rep and b[2] == mine() then cur.timers["base:" .. name].rep = R.rep end
+      if R.rep and b[2] == mine() then cur.timers["base:" .. name].rep, cur.timers["base:" .. name].kind = R.rep, TOWER[name] and "tower" or "gy" end
     end
   end
   for key in pairs(cur.timers) do
@@ -110,7 +130,7 @@ function T.ReadBases()
     if name then
       local still = false
       for n, b in pairs(now) do still = still or n == name and b[3] and true end
-      if not still then cur.timers[key] = nil end
+      if not still then finish(key) end
     end
   end
   cur.bases, cur.seen = now, true
@@ -199,7 +219,7 @@ function T.Rows()
   if test or cur then
     for key, t in pairs(cur and cur.timers or {}) do
       local left = t.till and t.till - GetTime()
-      if left and left <= 0 then cur.timers[key] = nil
+      if left and left <= 0 then finish(key)
       else out[#out + 1] = { name = t.name, side = t.side, icon = t.icon, rep = t.rep, left = left, val = left and TW.Clock(math.ceil(left)) or "?",
         part = left and math.max(0, math.min(1, 1 - left / t.total)) or 0 } end
     end
@@ -248,7 +268,8 @@ local function build()
       if not r.e then return false end
       if r.e.repRow then
         GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
-        GameTooltip:AddLine(L["Reputation for your side, from WoW Forever guides. The line at the top counts what you really got this battle."], 0.85, 0.85, 0.85, true)
+        GameTooltip:AddLine(string.format(L["+%d reputation each"], r.e.each) .. (r.e.max and "  " .. string.format(L["(%d there, %d in all)"], r.e.max, r.e.max * r.e.each) or ""), 0.4, 0.88, 0.44)
+        GameTooltip:AddLine(L["Values from WoW Forever guides. The line at the top counts what you really got this battle."], 0.85, 0.85, 0.85, true)
         return
       end
       GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
@@ -288,11 +309,13 @@ function T.Update()
       r.qty:SetText(e.about or (e.rep and "+" .. e.rep .. " " .. L["rep"]) or ""); r.val:SetText(e.val)
     end
     -- below the timers: what each objective gives (Alterac Valley)
+    local got = T.RepCounts()
     for i, p in ipairs(repList) do
-      local r = frame.Row(n + i)
-      r.e = { name = L[p[1]], repRow = true }
+      local r, k = frame.Row(n + i), got[p[3]]
+      r.e = { name = L[p[1]], repRow = true, each = p[2], max = p[4] }
       r.icon:SetTexture(REP_ICON[mine() or "A"]); r.Bar(nil)
-      r.name:SetText("|cffd8c8a0" .. L[p[1]] .. "|r"); r.qty:SetText(""); r.val:SetText("|cff66e070+" .. p[2] .. "|r")
+      r.name:SetText("|cffd8c8a0" .. L[p[1]] .. "|r"); r.qty:SetText(p[4] and k .. "/" .. p[4] or tostring(k))
+      r.val:SetText((k > 0 and "|cff66e070" or "|cff808080") .. "+" .. k * p[2] .. "|r")
     end
     frame.Finish(n + #repList, n + #repList == 0 and L["Nothing is being taken"] or nil, not (cur and cur.score))
     if cur and cur.score then
@@ -353,6 +376,8 @@ function T.OnEvent(event, a, b)
     local gain = cur.rules.rep and T.Gained(FLT.Str(a))
     if not gain then return end
     cur.earned = (cur.earned or 0) + gain
+    cur.gains = cur.gains or {}
+    cur.gains[gain] = (cur.gains[gain] or 0) + 1
   elseif event == "START_TIMER" then
     b = num(b)
     if num(a) ~= 0 or not b or b <= 0 then return end -- (0: the start of a battleground)

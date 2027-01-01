@@ -97,7 +97,25 @@ class BattleTimersTest(unittest.TestCase):
           return table.concat(reps, ","), T.Current().earned, f.sub:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""),
             f.rows[3].e.repRow, (f.rows[3].val:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
         """)
-        self.assertEqual(r, ("Dun Baldar North Bunker=nil,Iceblood Tower=100", 100, "Reputation this battle: +100", True, "+100"))
+        self.assertEqual(r, ("Dun Baldar North Bunker=nil,Iceblood Tower=100", 100, "Reputation this battle: +100", True, "+0"))
+
+    def test_alterac_valley_counts(self):
+        """user: "set the number, and then we can calculate it with the gain" - towers from the timers, the rest from the gains."""
+        r = self.env.run("""
+          local T = FLT.Ess.BattleTimers
+          UnitFactionGroup = function() return "Horde" end
+          FACTION_STANDING_INCREASED = "Reputation with %s increased by %d."
+          POI = { [99] = 1 }; GO("pvp", 30)                             -- ([99]: an empty list is not read)
+          POI = { [99] = 1, [1378] = 12, [1376] = 1 }; EV("AREA_POIS_UPDATED")  -- Horde: Iceblood Tower and Iceblood Graveyard
+          CLOCK = CLOCK + 100; POI = { [99] = 1, [1378] = 12 }; EV("AREA_POIS_UPDATED")  -- the graveyard defended early: not counted
+          CLOCK = CLOCK + 201; POI = { [99] = 1 }; EV("AREA_POIS_UPDATED")               -- the tower burns
+          for _, n in ipairs({ 100, 100, 125 }) do EV("CHAT_MSG_COMBAT_FACTION_CHANGE", "Reputation with Frostwolf Clan increased by " .. n .. ".") end
+          T.Update()
+          local c, f = T.RepCounts(), T._frame()
+          local strip = function(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+          return c.tower, c.gy, c.mine, c.captain, c.general, f.rows[1].qty:GetText(), strip(f.rows[1].val:GetText()), f.rows[3].qty:GetText()
+        """)
+        self.assertEqual(r, (1, 0, 1, 1, 0, "1/4", "+100", "1/2"))
 
     def test_bar_fills_with_the_time(self):
         r = self.env.run("""
