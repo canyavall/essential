@@ -335,10 +335,22 @@ local function build()
   frame = TW.New({ name = "EssentialBattleTimers", place = { -760, -220 }, settings = T.Settings, foot = { "Alliance", "Horde", "Ends in" },
     stop = { label = L["Leave"], fn = function() T.Leave() end, tip = L["Leave the battleground"],
       note = L["Asks first while the battle goes on (Deserter)."] },
-    onClose = function() if test then T.Test() else closed = true; T.Update() end end,
+    onClose = function()
+      if test then return T.Test() end
+      closed = true
+      local run = FLT.Ess.BattleTracker and FLT.Ess.BattleTracker.Current()
+      if run then run.closed = true end
+      T.Update()
+    end,
     closeTip = L["Hide until the next battleground"], closeNote = L["Switch it off in Settings > Modules > Dungeon tracker."],
     rowTip = function(r)
       if not r.e then return false end
+      if r.e.faction then
+        local f = r.e.faction
+        GameTooltip:AddLine(f.name, 1, 0.82, 0.2)
+        GameTooltip:AddLine((f.st and _G["FACTION_STANDING_LABEL" .. f.st] or "") .. (f.of and f.of > 0 and ("  " .. f.at .. " / " .. f.of) or ""), 0.85, 0.85, 0.85)
+        return
+      end
       if r.e.repRow then
         GameTooltip:AddLine(r.e.name, 1, 0.82, 0.2)
         GameTooltip:AddLine(string.format(L["+%d reputation each"], r.e.each) .. (r.e.max and "  " .. string.format(L["(%d there, %d in all)"], r.e.max, r.e.max * r.e.each) or ""), 0.4, 0.88, 0.44)
@@ -353,24 +365,44 @@ local function build()
       elseif r.e.about then GameTooltip:AddLine(string.format(L["The game expects about %s."], r.e.about:sub(2)), 0.85, 0.85, 0.85) end
     end })
 end
+-- one window for all of it (2027-01-01, user: "merge the 2 dialogs in one dialog ... repu, honor, timer, all together"): the queue,
+-- then in the battleground its timers, the reputation of each objective, the factions you gained with, kills and honor (the numbers
+-- are kept by Ess/BattleTracker.lua, which has no window of its own any more), and a while after it the result
+local function run()
+  local B = FLT.Ess.BattleTracker
+  local r = not test and B and B.Wanted and B.Wanted()
+  return r, r and B.Summary(r)
+end
 function T.Wanted()
   if test then return true end
   local s = T.Settings()
   if closed or not s.enabled then return false end
-  return cur ~= nil or (s.queue and #queue > 0)
+  return cur ~= nil or (s.queue and #queue > 0) or run() ~= nil
 end
+local function big(n) n = math.floor(n + 0.5); return BreakUpLargeNumbers and BreakUpLargeNumbers(n) or tostring(n) end
+local FOOT_SCORE, FOOT_HONOR = { "Alliance", "Horde", "Ends in" }, { "Time", "Honor", "Per hour" }
 function T.Update()
   local on = T.Wanted()
   if on then
     if not frame then build() end
     local rows = T.Rows()
-    frame.icon:SetTexture(HOURGLASS)
+    local r0, sum = run()
+    local side = mine()
+    frame.icon:SetTexture((cur or not r0) and HOURGLASS or BANNER[side or "A"])
     frame.stop:SetShown(cur ~= nil) -- (in a battleground; not for the queue alone)
-    frame.title:SetText(cur and cur.zone or L["Battleground queue"])
+    frame.title:SetText(cur and cur.zone or r0 and r0.zone or L["Battleground queue"])
     local a, h = T.Held()
     local repList = cur and not test and cur.rules.rep and AV_REP or {}
-    frame.sub:SetText(cur and ((cur.rules.rate and string.format(L["Bases: %s%d|r to %s%d|r"], SIDE.A, a, SIDE.H, h))
-      or (cur.rules.rep and string.format(L["Reputation this battle: |cff66e070+%d|r"], cur.earned or 0)) or L["Timers"]) or L["Time waited"])
+    local score = cur and cur.score
+    local parts = {}
+    if cur and cur.rules.rate then parts[#parts + 1] = string.format(L["Bases: %s%d|r to %s%d|r"], SIDE.A, a, SIDE.H, h) end
+    if sum then
+      parts[#parts + 1] = string.format(sum.kills == 1 and L["%d honorable kill"] or L["%d honorable kills"], sum.kills)
+      if score then parts[#parts + 1] = big(sum.honor) .. " " .. L["honor"] end -- (the foot shows the score then)
+    end
+    if cur and cur.rules.rep then parts[#parts + 1] = string.format(L["Reputation this battle: |cff66e070+%d|r"], cur.earned or 0) end
+    if r0 and r0.out then parts[#parts + 1] = L["finished"] end
+    frame.sub:SetText(#parts > 0 and table.concat(parts, "  ·  ") or cur and L["Timers"] or L["Time waited"])
     local n = math.min(#rows, T.MAX_ROWS)
     for i = 1, n do
       local r, e = frame.Row(i), rows[i]
@@ -386,15 +418,30 @@ function T.Update()
     for i, p in ipairs(repList) do
       local r, k, each = frame.Row(n + i), got[p[3]], T.RepFor(p[3], p[2])
       r.e = { name = L[p[1]], repRow = true, each = each, max = p[4] }
-      r.icon:SetTexture(REP_ICON[mine() or "A"]); r.Bar(nil)
+      r.icon:SetTexture(REP_ICON[side or "A"]); r.Bar(nil)
       r.name:SetText("|cffd8c8a0" .. L[p[1]] .. "|r"); r.qty:SetText(p[4] and k .. "/" .. p[4] or tostring(k))
       r.val:SetText((k > 0 and "|cff66e070" or "|cff808080") .. "+" .. k * each .. "|r")
     end
-    frame.Finish(n + #repList, n + #repList == 0 and L["Nothing is being taken"] or nil, not (cur and cur.score))
-    if cur and cur.score then
-      frame.cells[1]:SetText(SIDE.A .. cur.score.A .. "|r"); frame.cells[2]:SetText(SIDE.H .. cur.score.H .. "|r")
+    n = n + #repList
+    -- then the factions you gained with
+    for i = 1, sum and math.min(#sum.rows, 6) or 0 do
+      local f, r = sum.rows[i], frame.Row(n + 1)
+      n = n + 1
+      r.e = { name = f.name, faction = f }
+      r.icon:SetTexture("Interface\\Icons\\INV_Misc_Note_02"); r.Bar(nil)
+      r.name:SetText(f.name)
+      r.qty:SetText((f.gain > 0 and "+" or "") .. big(f.gain))
+      r.val:SetText(f.st and _G["FACTION_STANDING_LABEL" .. f.st] or "")
+    end
+    frame.Finish(n, n == 0 and cur and L["Nothing is being taken"] or nil, not (score or sum))
+    local foot = score and FOOT_SCORE or FOOT_HONOR
+    for i, l in ipairs(frame.labels or {}) do l:SetText(L[foot[i]]) end
+    if score then
+      frame.cells[1]:SetText(SIDE.A .. score.A .. "|r"); frame.cells[2]:SetText(SIDE.H .. score.H .. "|r")
       local sec, who = T.Ends()
       frame.cells[3]:SetText(sec and (SIDE[who] .. TW.Clock(sec) .. "|r") or "-")
+    elseif sum then
+      frame.cells[1]:SetText(TW.Clock(sum.secs)); frame.cells[2]:SetText(big(sum.honor)); frame.cells[3]:SetText(big(sum.perHour))
     end
   end
   TW.Run(holder, frame, on, "BattleTimers", T.Update)

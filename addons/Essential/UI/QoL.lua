@@ -501,7 +501,7 @@ local function createQoLPanel(parent)
   end
   if FLT.Ess and FLT.Ess.BattleTracker then -- Ess/BattleTracker.lua
     local B = FLT.Ess.BattleTracker
-    check(g, N"Battleground tracker", N"A small window in battlegrounds: honor and reputation gained.", N"It opens when you enter a battleground and stays 3 minutes after you leave. Drag to move it.",
+    check(g, N"Battleground honor and reputation", N"The battleground window also shows honor, kills and reputation gained.", N"In the same window as the timers: honorable kills, honor, honor per hour and every reputation you gained. It stays 3 minutes after you leave, with the result.",
       nil, nil, function() return B.Settings().enabled end, function(v) B.Settings().enabled = v; B.Update() end)
   end
   if FLT.Ess and FLT.Ess.BattleTimers then -- Ess/BattleTimers.lua

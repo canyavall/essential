@@ -6,7 +6,7 @@
 --   reputation: every faction's standing now against the one at the start
 local _, FLT = ...
 local L = FLT.L or setmetatable({}, { __index = function(_, k) return k end })
-local TW = FLT.Ess.TrackerWindow
+
 
 local B = { STAY = 180, RESUME = 600, MAX_ROWS = 6 }
 FLT.Ess.BattleTracker = B
@@ -147,79 +147,15 @@ function B.Summary(r, now)
   return { secs = secs, honor = honor, perHour = honor * 3600 / math.max(60, secs), kills = r.kills or 0, rows = rows }
 end
 
--- the window --------------------------------------------------------------------------------------------------------------
-local frame, holder = nil, {}
-local function big(n) n = math.floor(n + 0.5); return BreakUpLargeNumbers and BreakUpLargeNumbers(n) or tostring(n) end
-local function standing(st) return st and _G["FACTION_STANDING_LABEL" .. st] or "" end
-
-local function build()
-  frame = TW.New({ name = "EssentialBattleTracker", place = { -500, -220 }, settings = B.Settings, foot = { "Time", "Honor", "Per hour" },
-    onClose = function() local r = B.Current(); if r then r.closed = true end; B.Update() end,
-    closeTip = L["Hide until the next battleground"], closeNote = L["Switch it off in Settings > Modules > Dungeon tracker."],
-    rowTip = function(r)
-      local f = r.f
-      if r.obj then
-        GameTooltip:AddLine(r.obj[1], 1, 0.82, 0.2)
-        GameTooltip:AddLine(L["The reputation these really gave you this battle (the lines that came with them)."], 0.85, 0.85, 0.85, true)
-        return
-      end
-      if not f then return false end
-      GameTooltip:AddLine(f.name, 1, 0.82, 0.2)
-      GameTooltip:AddLine(standing(f.st) .. (f.of and f.of > 0 and ("  " .. big(f.at) .. " / " .. big(f.of)) or ""), 0.85, 0.85, 0.85)
-    end })
-end
-
-function B.Paint(r)
-  if not frame then build() end
-  local sum = B.Summary(r)
-  local side = UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "Horde" or "Alliance"
-  frame.icon:SetTexture("Interface\\Icons\\INV_BannerPVP_0" .. (side == "Horde" and 1 or 2))
-  frame.title:SetText(r.zone)
-  frame.sub:SetText(string.format(sum.kills == 1 and L["%d honorable kill"] or L["%d honorable kills"], sum.kills)
-    .. (r.out and ("  ·  " .. L["finished"]) or ""))
-  local shown = math.min(#sum.rows, B.MAX_ROWS)
-  for i = 1, shown do
-    local f, row = sum.rows[i], frame.Row(i)
-    row.f = f
-    row.icon:SetTexture("Interface\\Icons\\INV_Misc_Note_02")
-    row.name:SetText(f.name)
-    row.qty:SetText((f.gain > 0 and "+" or "") .. big(f.gain))
-    row.val:SetText(standing(f.st))
-    row.obj = nil
-  end
-  -- Alterac Valley: what your side took and what it gave you, recorded (user 2027-01-01: "record what we kill and what we get ...
-  -- place this info ... in the other one")
-  local BT = FLT.Ess.BattleTimers
-  local o = not r.out and BT and BT.Objectives and BT.Objectives()
-  local n = shown
-  if o then
-    for _, p in ipairs({ { L["Towers and bunkers destroyed"], o.tower, 4, "Interface\\Icons\\INV_BannerPVP_0" .. (side == "Horde" and 1 or 2) },
-        { L["Graveyards taken"], o.gy, nil, "Interface\\Icons\\Spell_Holy_Resurrection" },
-        { L["Mines, captains, kills and more"], o.other, nil, "Interface\\Icons\\Ability_DualWield" } }) do
-      n = n + 1
-      local row = frame.Row(n)
-      row.f, row.obj = nil, p
-      row.icon:SetTexture(p[4])
-      row.name:SetText(p[1])
-      row.qty:SetText(p[2].n and (p[3] and p[2].n .. "/" .. p[3] or tostring(p[2].n)) or "")
-      row.val:SetText((p[2].rep > 0 and "|cff66e070+" or "|cff808080+") .. big(p[2].rep) .. "|r")
-    end
-  end
-  frame.Finish(n, n == 0 and L["No reputation gained yet"] or nil)
-  frame.cells[1]:SetText(TW.Clock(sum.secs))
-  frame.cells[2]:SetText(big(sum.honor))
-  frame.cells[3]:SetText(big(sum.perHour))
-end
-
+-- the window: the battleground timers' (Ess/BattleTimers.lua) shows these numbers too (2027-01-01, user: "merge the 2 dialogs in one")
 function B.Wanted()
   local r = B.Current()
   if not r or r.closed or not B.Settings().enabled or (r.out and time() - r.out > B.STAY) then return nil end
   return r
 end
 function B.Update()
-  local r = B.Wanted()
-  if r then B.Paint(r) end
-  TW.Run(holder, frame, r ~= nil, "BattleTracker", B.Update)
+  local T = FLT.Ess.BattleTimers
+  if T and T.Update then T.Update() end
 end
 
 -- events: the chat and reputation ones only inside a battleground
@@ -248,4 +184,3 @@ function B.OnEvent(event, ...)
 end
 pcall(ev.RegisterEvent, ev, "PLAYER_ENTERING_WORLD")
 ev:SetScript("OnEvent", function(_, event, ...) FLT.SafeCall("BattleTracker", B.OnEvent, event, ...) end)
-B._frame = function() return frame end -- (tests)

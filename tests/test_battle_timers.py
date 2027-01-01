@@ -142,6 +142,26 @@ class BattleTimersTest(unittest.TestCase):
         """)
         self.assertEqual(r, (1, 275, 0, 125, 275, 275))
 
+    def test_one_window_with_honor_and_reputation(self):
+        """2027-01-01, user: "merge the 2 dialogs in one dialog ... repu, honor, timer, all together"."""
+        r = self.env.run("""
+          local T = FLT.Ess.BattleTimers
+          local RUN = { zone = "Warsong Gulch" }
+          FLT.Ess.BattleTracker = { Wanted = function() return RUN end, Current = function() return RUN end,
+            Summary = function() return { secs = 600, honor = 240, perHour = 1440, kills = 3,
+              rows = { { name = "Warsong Outriders", gain = 50, st = 5 } } } end }
+          FLAGS = { [1891] = { 0, 1 }, [1892] = { 0, 1 } }; GO("pvp", 489)
+          T.Update()
+          local f = T._frame()
+          local inside = { f.sub:GetText(), f.rows[1].name:GetText(), f.rows[1].qty:GetText(), f.labels[2]:GetText(), f.cells[2]:GetText() }
+          RUN.out = 1; GO("none", 0)                                  -- left: the result stays
+          local after = { T.Wanted(), f.title:GetText(), f.sub:GetText() }
+          return table.concat(inside, "|"), tostring(after[1]) .. "|" .. after[2] .. "|" .. after[3]
+        """)
+        # (Warsong has a score: the foot keeps it, the honor goes up to the line below the title)
+        self.assertEqual(r, ("3 honorable kills  ·  240 honor|Warsong Outriders|+50|Horde||cffff50400|r",
+                             "true|Warsong Gulch|3 honorable kills  ·  finished"))
+
     def test_bar_fills_with_the_time(self):
         r = self.env.run("""
           local T = FLT.Ess.BattleTimers

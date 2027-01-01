@@ -101,7 +101,7 @@ function TW.New(o)
   local line = f.foot:CreateTexture(nil, "ARTWORK"); line:SetColorTexture(FLT.SkinC(0.50, 0.38, 0.19, 0.55)); line:SetHeight(1)
   line:SetPoint("TOPLEFT", 5, 0); line:SetPoint("TOPRIGHT", -5, 0)
   local cw = (W - 8) / 3
-  f.cells = {}
+  f.cells, f.labels = {}, {}
   for i, label in ipairs(o.foot) do
     local x = 4 + (i - 1) * cw
     local l = FLT.NewFS(f.foot, nil, "OVERLAY", "GameFontNormalSmall"); l:SetText(L[label]); l:SetTextColor(FLT.TextC(1, 0.82, 0.2))
@@ -111,7 +111,7 @@ function TW.New(o)
       local sep = f.foot:CreateTexture(nil, "ARTWORK"); sep:SetColorTexture(FLT.SkinC(0.50, 0.38, 0.19, 0.40)); sep:SetWidth(1)
       sep:SetPoint("TOPLEFT", f.foot, "TOPLEFT", x, -4); sep:SetPoint("BOTTOMLEFT", f.foot, "BOTTOMLEFT", x, 4)
     end
-    f.cells[i] = v
+    f.cells[i], f.labels[i] = v, l
   end
 
   -- row i: icon, name, qty (gold, 74 from the right) and val (right), placed below the rows before it
