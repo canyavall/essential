@@ -628,20 +628,13 @@ add({ key = "guild", label = N"Guild", icon = "Interface\\Icons\\INV_Shirt_Guild
   end,
   click = function() if ToggleGuildFrame then call(ToggleGuildFrame) end end })
 
--- your layer; a click opens the dialog to swap it (Ess/LayersUI.lua, 2026-12-29)
+-- your layer (Ess/Layers.lua, 2026-12-29); swapping is left to the LayerSwap addon
 add({ key = "layer", label = N"Layer", icon = "Interface\\Icons\\Spell_Arcane_PortalDalaran",
-  text = function()
-    local Y = FLT.Ess.Layers
-    local phase = Y and Y.State()
-    if phase then return phase == "moved" and "|cff73e680" .. L["swapped"] .. "|r" or "|cffffd161" .. L["swapping..."] .. "|r" end
-    return Y and Y.Layer() or grey("?")
-  end,
+  text = function() return FLT.Ess.Layers and FLT.Ess.Layers.Layer() or grey("?") end,
   tip = function(tt)
     local Y = FLT.Ess.Layers
     if Y and not Y.Layer() then tt:AddLine(L["Your layer is not known yet: target or point at any NPC."], 0.8, 0.8, 0.8, true) end
-    tt:AddLine(L["Click: swap layer with your guild"], 0.8, 0.8, 0.8)
-  end,
-  click = function() if FLT.Ess.Layers then FLT.Ess.Layers.Toggle() end end })
+  end })
 
 -- friends online: the game's friend list and Battle.net friends who are online (user 09.11.: "zeigt 0 an sind aber
 -- welche online" - they were Battle.net friends); the server is asked for a fresh list when the element is shown

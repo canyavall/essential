@@ -25,7 +25,6 @@ local ACTIONS = {
   guide = function() if FLT.SkillUp and FLT.SkillUp.ToggleLastGuide then FLT.SkillUp.ToggleLastGuide() end end,
   skillup = function() openSub("skillup") end,
   profit = function() openSub("profit") end,
-  layers = function() if FLT.Ess.Layers then FLT.Ess.Layers.Toggle() end end, -- (Ess/LayersUI.lua)
 }
 for key in pairs(TABS) do ACTIONS[key] = function() openTab(key) end end
 
@@ -42,7 +41,6 @@ local function names()
   _G.BINDING_NAME_ONEFORALL_SKILLUP = L["Skill-Up Helper"]
   _G.BINDING_NAME_ONEFORALL_GUIDE = L["Skill-Up Helper"] .. ": " .. L["Open guide"]
   _G.BINDING_NAME_ONEFORALL_PROFIT = L["Profit"]
-  _G.BINDING_NAME_ONEFORALL_LAYERS = L["Swap layer"]
 end
 names()
 local ev = CreateFrame("Frame")

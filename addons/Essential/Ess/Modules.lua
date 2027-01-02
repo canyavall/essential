@@ -117,8 +117,6 @@ SlashCmdList.ESSENTIAL = function(msg)
     if FLT.Ess.Guild and FLT.Ess.Guild.Open then FLT.Ess.Guild.Open(rest ~= "" and rest or nil) else M.Missing("guild") end
   elseif verb == "pvp" then
     if FLT.Ess.PvP and FLT.Ess.PvP.Slash then FLT.Ess.PvP.Slash(rest) else M.Missing("pvp") end
-  elseif verb == "layer" or verb == "layers" then
-    FLT.Ess.Layers.Slash(rest)
   elseif verb == "buttons" then
     M.DumpButtons()
   elseif verb == "mobs" or verb == "mob" then

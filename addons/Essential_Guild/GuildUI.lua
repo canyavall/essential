@@ -378,11 +378,9 @@ local function createPanel(parent)
   local head = UI.PageHeader(f, { x = 0, y = 0, right = 46, placeholder = L["Name, class, zone, profession, recipe..."],
     onSearch = function(t) text = t or ""; if f.Refresh then f:Refresh() end end })
 
-  local swap = UI.GoldButton(f, L["Swap layer"], 96, 22, nil, 11); swap:SetPoint("RIGHT", head.box, "LEFT", -16, 0)
-  swap:SetScript("OnClick", function() FLT.Ess.Layers.Toggle() end)
   -- Stats (GuildStats.lua, user 2026-12-31): the guild by class, profession and raid attunement in place of the member
   local statsOn = false
-  local statsBtn = UI.GoldButton(f, L["Stats"], 70, 22, nil, 11); statsBtn:SetPoint("RIGHT", swap, "LEFT", -6, 0)
+  local statsBtn = UI.GoldButton(f, L["Stats"], 70, 22, nil, 11); statsBtn:SetPoint("RIGHT", head.box, "LEFT", -16, 0)
   statsBtn:SetScript("OnClick", function() statsOn = not statsOn; f:Refresh() end)
 
   -- the member's pages across the top, his guild below them on the left (UI.PageNav)

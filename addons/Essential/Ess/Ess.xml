@@ -21,6 +21,5 @@
   <Script file="ModuleManager.lua"/>
   <Script file="Modules.lua"/>
   <Script file="Layers.lua"/>
-  <Script file="LayersUI.lua"/>
   <Script file="LoadDone.lua"/>
 </Ui>
