@@ -5,8 +5,7 @@
 ## Author: canya (based on OneForAll by Smoergi)
 ## X-License: GPL-3.0-or-later
 ## Version: @project-version@
-# X-Curse-Project-ID: fill in the number after creating the CurseForge project
-## X-Curse-Project-ID: 0
+## X-Curse-Project-ID: 1930040
 ## IconTexture: Interface\AddOns\Essential\Assets\minimap_icon
 ## OptionalDeps: Baganator
 ## SavedVariables: OneForAllDB, ForeverCompanionDB, ForeverLibraryTrackerDB, EssAuctionDB, EssSparklesDB, EssGatherDB, EssMobsDB, EssPvPDB
