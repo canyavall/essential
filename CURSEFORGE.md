@@ -1,47 +1,43 @@
 # Essentials Forever
 
-An all-in-one companion for **WoW Forever**, in one window. You get dungeons, quests, gear, professions, your guild and more. Every part beyond the core is its own addon, so you can turn off what you don't use (Settings > Modules).
+**Stop alt-tabbing. Everything you look up for WoW Forever, in one window.**
+
+Which upgrade is next? What does this boss drop? Where is that quest item, what is this herb worth, who in your guild can craft it? Essentials Forever answers all of it in game, in one window you open with `/ess`.
 
 <!-- screenshot: the Armory with the Gear Planner -->
 
-## What's inside
+## Why you'll keep it
 
-**Essentials Forever (core)**
-- **Armory and Gear Planner:** your gear, suggested upgrades per slot in categories (raid, dungeon, PvP, auction, quests, reputation, crafted, world drops). Ranks gear for Raids & dungeons, PvP or World farming. Includes a wishlist, cheap upgrades and a BiS list.
-- **Talents:** plan and share builds.
-- **Dungeons & Raids:** bosses, loot, quests, maps, boss tactics, your runs and a "Worth it?" view.
-- **Reputation:** factions in the game's groups, with their rewards.
-- **Statistics, Calendar** and **Hunter Pets**.
-- **Quality of Life:** many small helpers.
-- **Four looks** for the windows: Ember, Grove, Onyx and Classic, with your own colours.
+- **Know your next upgrade.** The Armory ranks gear for every slot from raids, dungeons, PvP, the auction house, quests, reputation and crafting. Pick what you rank for: Raids & dungeons, PvP or World farming. You also get a wishlist, cheap upgrades and a BiS list.
+- **Walk into any dungeon ready.** Bosses, loot, quests, maps, boss tactics, and a "Worth it?" view that tells you whether a run pays off.
+- **Never lose a quest again.** Every quest and its chain, quest items in your bags, attunements, and quest lines right on item tooltips.
+- **Farm smarter.** Gold per hour, herb, ore and fish nodes on your map and minimap, a tracking ring, sparkles on what you can loot, and one-button fishing.
+- **Know your auction prices.** Prices from your scans on the Auction tab and on every tooltip.
+- **See your whole guild.** Who plays what and where, their professions and recipes, guild stats, and the gear and talents of members you inspected.
+- **Carry your bank everywhere.** The bags and bank of all your characters, with one search.
+- **Remember every grudge.** See who killed you and whom you killed, get a warning when you meet them again, and battleground timers with the reputation each objective gives.
+- **Plus:** a talent planner, reputation rewards, library books, writs, pets and mounts, statistics, a calendar, clear coloured tooltips and many small quality of life helpers.
 
 <!-- screenshot: Dungeons & Raids -->
 
-**Modules** (each one can be turned off)
-- **Quests:** every quest, chains, quest items in your bags, attunements, and quest lines on item tooltips.
-- **Auction:** prices from your scans, on the Auction tab and on tooltips.
-- **Bank:** the bags and bank of all your characters, anywhere, with one search.
-- **Collections:** library books, writs, pets and mounts.
-- **Gathering:** gold per hour, herb, ore and fish nodes on the map and minimap, and a tracking ring.
-- **Mobs:** what the mobs you kill drop and are worth, and how to get any item.
-- **Guild:** who plays what and where, their professions and recipes, guild stats, and the gear and talents of members you inspected.
-- **Inspect:** an inspected player's gear with enchants, their stats next to yours, and their talents.
-- **PvP:** who killed you and whom you killed, warnings when you meet them again, and battleground timers.
-- **Fishing:** one-button fishing and an automatic lure.
-- **Loot sparkles:** sparkles on quest items, herbs, ore, and lootable or skinnable corpses.
-- **Tooltips:** item, spell, player and creature tooltips as clear, coloured panels.
-- **Languages:** German, Spanish, French and Portuguese.
+## Only what you want
+
+Every part beyond the core is its own addon. You can turn off anything you don't use in Settings > Modules, and it stops loading.
+
+You can pick one of four looks for the window: Ember, Grove, Onyx or Classic, in your own colours. If you use EllesmereUI, Essentials Forever takes its font and accent colour.
+
+The addon is available in English, German, Spanish, French and Portuguese.
 
 <!-- screenshot: Quests -->
 <!-- screenshot: Guild member armory -->
 
-## Requirements
-- WoW Forever.
-- Optional: EllesmereUI (Essentials Forever takes its font and accent colour), Baganator.
+## Get started
 
-## Commands
-- `/ess` opens the window.
-- `/ess look ember|grove|onyx|classic` changes the look.
+1. Install it and log in.
+2. Type `/ess`.
+3. That's it.
+
+`/ess look ember|grove|onyx|classic` changes the look. Baganator is supported but not required.
 
 ## Credits and licence
 Essentials Forever is based on **OneForAll** by Smoergi and is released under the **GPL-3.0-or-later**. The tooltips come from **PrettyTooltip** by FallenShard (MIT). Quest data comes from QuestieDB. The full list of sources and their licences is in `Essential/THIRD_PARTY_LICENSES.txt`, and the GPL text is in `Essential/LICENSE.txt`.
