@@ -1,5 +1,12 @@
 # Essentials Forever
 
+## 2027-01-02
+- Battlegrounds: one window with the queue, timers, objective reputation, factions gained, kills and honor, and the result after the battle. Alterac Valley shows the reputation each objective really gave.
+- The name shown in game is now Essentials Forever (folders, `/ess` and saved data stay).
+- Armory: quest rewards open the quest in Quests; the "Rank for" button says what it ranks for. Stat tooltips say what a stat does.
+- PvP laid out in three columns like Professions.
+- Layers: the guild layer swap was removed (the LayerSwap addon does it). The info bar still shows your layer, now read from the right number.
+
 ## 2026-12-31
 - Armory: rank your gear for Raids & dungeons, PvP or World farming. The PvP ranking follows each spec's PvP stat order from WoW Forever class guides.
 - Armory: the Gear Planner's views are tabs across the top. Suggested items come in categories (Raid, Dungeon, PvP, Auction, Quests, Reputation, Crafted, World drops), the 5 best of each.
